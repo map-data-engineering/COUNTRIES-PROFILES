@@ -68,55 +68,18 @@ section.level3 hr:last-child {
 
 // Quarto's "article" layout keeps the content column fairly narrow
 // (good for reading dense prose, but leaves a lot of unused margin now
-// that content is broken into cards). Reclaim the left margin — named
-// grid lines Quarto already defines for every breakpoint that has one
-// (page-start-inset, body-end) — so cards run closer to the screen
-// edges while the TOC on the right keeps its own position untouched.
-// On breakpoints where the TOC collapses and these named lines aren't
-// defined, this silently has no effect and main.content just keeps
-// its normal default width — never broken, just not widened there.
-main.content {
-  grid-column: screen-start-inset / body-end !important;
-}
-
-// Pages with no TOC (About, Data Sources, Help) have no sidebar to stop
-// short of, so widen symmetrically on both sides instead of stopping at
-// "body-end" (which, with no TOC reserving space after it, would leave
-// the whole right-hand margin empty and the page looking lopsided).
-body:not(:has(#TOC)) main.content {
+// that content is broken into cards) — widen it toward both screen
+// edges using Quarto's own named grid lines, so it degrades safely on
+// breakpoints that don't define them (main.content just keeps its
+// normal default width there — never broken, just not widened).
+// Excludes the homepage: its hero is full-bleed via :::{.column-screen},
+// which only works because main.content is itself ALSO a nested grid
+// container there (page-layout: full gives it class "page-columns" on
+// main.content, not just on the outer #quarto-content) — overriding
+// main.content's own grid-column on that page shrinks the box the
+// hero's full-bleed trick is measured against, undoing it.
+body:not(:has(.hero-dark)) main.content {
   grid-column: screen-start-inset / screen-end-inset !important;
-}
-
-/* ---------- Table of contents ----------
-   Quarto's floating per-page TOC (country profiles only — see their
-   front matter) ties into the site's own palette instead of Bootstrap's
-   generic muted-gray default, and highlights the active section as you
-   scroll (Quarto's own scrollspy already adds .active; this just makes
-   it visible). */
-#TOC {
-  font-size: 0.85rem;
-}
-
-#TOC .toc-actions,
-#TOC > h2, #TOC > .toc-title {
-  color: $primary-dark;
-  font-weight: 700;
-}
-
-#TOC a.nav-link {
-  color: $body-color;
-  border-left: 2px solid #e2e8f0;
-  padding: 0.25rem 0 0.25rem 0.75rem;
-}
-
-#TOC a.nav-link:hover {
-  color: $primary-dark;
-}
-
-#TOC a.nav-link.active {
-  color: $primary-dark;
-  font-weight: 700;
-  border-left-color: $navy;
 }
 
 /* ---------- Title block ----------
