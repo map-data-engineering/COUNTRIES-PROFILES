@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c3ca02e9e43639d91afdfef39f99b20a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-bd6ed0eee4722817f39b1b8c99369a4a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,6 +76,25 @@ ul.task-list li input[type="checkbox"] {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script>
+// kableExtra ships a tiny kePrint.js on every table-bearing page that
+// calls jQuery's $(document).ready(...) to wire up Bootstrap
+// tooltips/popovers on table cells that opt in via
+// data-toggle="tooltip"/"popover" — a kableExtra feature none of our
+// profiles currently use, but the script still runs unconditionally.
+// We don't load jQuery (one more dependency for a feature nobody uses),
+// so without this shim it throws "$ is not defined" on every country
+// profile page. A no-op stand-in keeps the call harmless either way.
+if (typeof window.$ === 'undefined') {
+  window.$ = function () {
+    return {
+      ready: function (fn) { document.addEventListener('DOMContentLoaded', fn); },
+      tooltip: function () {},
+      popover: function () {},
+    };
+  };
+}
+</script>
 
 
 </head>
