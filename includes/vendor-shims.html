@@ -1,0 +1,19 @@
+<script>
+// kableExtra ships a tiny kePrint.js on every table-bearing page that
+// calls jQuery's $(document).ready(...) to wire up Bootstrap
+// tooltips/popovers on table cells that opt in via
+// data-toggle="tooltip"/"popover" — a kableExtra feature none of our
+// profiles currently use, but the script still runs unconditionally.
+// We don't load jQuery (one more dependency for a feature nobody uses),
+// so without this shim it throws "$ is not defined" on every country
+// profile page. A no-op stand-in keeps the call harmless either way.
+if (typeof window.$ === 'undefined') {
+  window.$ = function () {
+    return {
+      ready: function (fn) { document.addEventListener('DOMContentLoaded', fn); },
+      tooltip: function () {},
+      popover: function () {},
+    };
+  };
+}
+</script>

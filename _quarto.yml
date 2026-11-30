@@ -51,7 +51,9 @@ website:
 format:
   html:
     theme: [cosmo, styles.scss, custom.scss]
-    include-in-header: includes/fonts.html
+    include-in-header:
+      - includes/fonts.html
+      - includes/vendor-shims.html
     toc: false
     anchor-sections: false
     link-external-newwindow: true

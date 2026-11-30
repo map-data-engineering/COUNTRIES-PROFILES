@@ -31,6 +31,73 @@ h2 {
   margin-top: 2.5rem;
 }
 
+h3 {
+  margin-top: 1.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid $navy;
+}
+
+/* ---------- Section cards ----------
+   Quarto wraps every heading in its own <section> (section-divs, on by
+   default); style each top-level (## / h2) section as its own card
+   instead of one long undifferentiated page of text — this is what
+   actually reads as "11 sections" rather than a wall of markdown.
+   Scoped to main.content so it never touches the homepage's own
+   raw-HTML <section> elements (hero, etc.), none of which carry the
+   pandoc-generated "level2" class. */
+main.content > section.level2 {
+  background: #ffffff;
+  border-radius: $card-border-radius;
+  box-shadow: 0 0.3rem 1rem rgba(20, 40, 63, 0.05);
+  padding: 0.5rem 2rem 2rem;
+  margin-bottom: 2rem;
+}
+
+main.content > section.level2 > h2:first-child {
+  margin-top: 1.5rem;
+}
+
+// The trailing <hr> some generated profiles end each section with was a
+// separator for the old plain-markdown layout; redundant now that the
+// card's own edge does that job, and sits awkwardly right above the
+// card's bottom padding.
+section.level2 hr:last-child,
+section.level3 hr:last-child {
+  display: none;
+}
+
+/* ---------- Table of contents ----------
+   Quarto's floating per-page TOC (country profiles only — see their
+   front matter) ties into the site's own palette instead of Bootstrap's
+   generic muted-gray default, and highlights the active section as you
+   scroll (Quarto's own scrollspy already adds .active; this just makes
+   it visible). */
+#TOC {
+  font-size: 0.85rem;
+}
+
+#TOC .toc-actions,
+#TOC > h2, #TOC > .toc-title {
+  color: $primary-dark;
+  font-weight: 700;
+}
+
+#TOC a.nav-link {
+  color: $body-color;
+  border-left: 2px solid #e2e8f0;
+  padding: 0.25rem 0 0.25rem 0.75rem;
+}
+
+#TOC a.nav-link:hover {
+  color: $primary-dark;
+}
+
+#TOC a.nav-link.active {
+  color: $primary-dark;
+  font-weight: 700;
+  border-left-color: $navy;
+}
+
 /* ---------- Title block ----------
    A light tinted card behind every content page's title (country profiles,
    About, Data Sources, Help) instead of a bare heading on the page
@@ -88,6 +155,8 @@ img:not(.navbar-logo):not(.country-flag-sm) {
 table {
   margin: 1.5rem 0;
   font-size: 0.95rem;
+  border-radius: $card-border-radius;
+  overflow: hidden;
 }
 
 table thead th {
@@ -98,6 +167,35 @@ table thead th {
 
 table tbody tr:nth-child(even) {
   background-color: #F7F9FB;
+}
+
+// kableExtra wraps every generated table (Table 1, the DHIS2/survey
+// indicator tables, etc.) in .cell-output-display — give that a
+// horizontal-scroll safety net instead of letting a wide table with long
+// citation text overflow on mobile.
+.cell-output-display {
+  overflow-x: auto;
+}
+
+// The Abbreviations table (and any other bare markdown table a profile
+// adds) isn't wrapped in .cell-output-display and has no kableExtra
+// sizing — on its own its "auto" table layout grows every column wide
+// enough to avoid wrapping long cell text ("Artemisinin-based
+// Combination Therapy" etc.), overflowing narrow screens. Force it to
+// respect its container and actually wrap. Scoped to tables that are a
+// section's direct content, not ones nested inside .cell-output-display.
+section.level2 > table,
+section.level3 > table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+section.level2 > table td,
+section.level2 > table th,
+section.level3 > table td,
+section.level3 > table th {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* ---------- Source lines ----------

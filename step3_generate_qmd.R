@@ -593,7 +593,9 @@ replace_figure_block <- function(lines, replacement, match = NA, drop_para = FAL
 
 # ---------- 7. Assemble ----------
 yaml_header <- paste0("---\n", "title: \"", country_name, " Malaria Epidemiology Summary\"\n",
-                      "format: html\n", "---\n\n")
+                      "format: html\n",
+                      "toc: true\n", "toc-depth: 2\n", "toc-title: \"On this page\"\n",
+                      "anchor-sections: true\n", "---\n\n")
 setup_scripts <- unique(c("text_utils.R", if (length(fig_ok)) fig_rows$script[fig_ok],
                           if (use_res || use_vsum) "sec10_vector_profile.R", if (use_refs) "references.R"))
 if (length(setup_scripts)) yaml_header <- paste0(yaml_header, make_setup_chunk(setup_scripts))
