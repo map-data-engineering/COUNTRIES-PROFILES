@@ -66,6 +66,27 @@ section.level3 hr:last-child {
   display: none;
 }
 
+// Quarto's "article" layout keeps the content column fairly narrow
+// (good for reading dense prose, but leaves a lot of unused margin now
+// that content is broken into cards). Reclaim the left margin — named
+// grid lines Quarto already defines for every breakpoint that has one
+// (page-start-inset, body-end) — so cards run closer to the screen
+// edges while the TOC on the right keeps its own position untouched.
+// On breakpoints where the TOC collapses and these named lines aren't
+// defined, this silently has no effect and main.content just keeps
+// its normal default width — never broken, just not widened there.
+main.content {
+  grid-column: screen-start-inset / body-end !important;
+}
+
+// Pages with no TOC (About, Data Sources, Help) have no sidebar to stop
+// short of, so widen symmetrically on both sides instead of stopping at
+// "body-end" (which, with no TOC reserving space after it, would leave
+// the whole right-hand margin empty and the page looking lopsided).
+body:not(:has(#TOC)) main.content {
+  grid-column: screen-start-inset / screen-end-inset !important;
+}
+
 /* ---------- Table of contents ----------
    Quarto's floating per-page TOC (country profiles only — see their
    front matter) ties into the site's own palette instead of Bootstrap's
