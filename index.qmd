@@ -241,28 +241,6 @@ title-block-banner: false
   </section>
 </div>
 
-<section class="sections-strip">
-  <div class="sections-strip-inner">
-    <div class="sections-strip-intro">
-      <h3>What's in each country profile?</h3>
-      <p>Every profile follows the same 11 sections, built from the DET submission template.</p>
-    </div>
-    <div class="sections-chip-row">
-      <div class="section-chip"><span class="chip-icon" style="background:#eef2ff;color:#4f46e5;">📝</span>Introduction</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#eff6ff;color:#2563eb;">📊</span>Summary Statistics</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#ecfeff;color:#0891b2;">🗺️</span>Admin Boundaries</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fff1f2;color:#e11d48;">🦟</span>Malaria Situation</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fff7ed;color:#c2410c;">📜</span>History</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fefce8;color:#a16207;">📈</span>Indicator Summary</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f0fdf4;color:#15803d;">🏥</span>Health System</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f5f3ff;color:#6d28d9;">🧭</span>Stratification / SNT</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#ecfdf5;color:#059669;">🌦️</span>Environment</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fdf2f8;color:#be185d;">🧬</span>Vector Profile</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f1f5f9;color:#475569;">🔗</span>References</div>
-    </div>
-  </div>
-</section>
-
 <script>
 (function () {
   var input = document.getElementById('country-search');
