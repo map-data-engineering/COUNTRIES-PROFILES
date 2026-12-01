@@ -26,7 +26,7 @@ h1, h2, h3, h4 {
 }
 
 h2 {
-  border-bottom: 2px solid $navy;
+  border-bottom: 2px solid $map-gold;
   padding-bottom: 0.3rem;
   margin-top: 2.5rem;
 }
@@ -47,6 +47,7 @@ h3 {
    pandoc-generated "level2" class. */
 main.content > section.level2 {
   background: #ffffff;
+  border-top: 3px solid $map-gold;
   border-radius: $card-border-radius;
   box-shadow: 0 0.3rem 1rem rgba(20, 40, 63, 0.05);
   padding: 0.5rem 2rem 2rem;
@@ -83,32 +84,60 @@ body:not(:has(.hero-dark)) main.content {
 }
 
 /* ---------- Title block ----------
-   A light tinted card behind every content page's title (country profiles,
-   About, Data Sources, Help) instead of a bare heading on the page
-   background — ties these pages visually to the homepage's tinted hero
-   without needing per-page markup. The homepage hides this block entirely
-   (see styles.scss) since it has its own hero instead. */
+   A dark "mini-hero" banner behind every content page's title (country
+   profiles, About, Data Sources, Help), echoing the homepage's own dark
+   hero (same gradient, same gold dash above the heading) instead of a
+   bare heading — or the old light-blue card, a leftover from before the
+   MAP gold/charcoal rebrand that made these pages read as a different,
+   disconnected product from the homepage. The homepage hides this block
+   entirely (see styles.scss) since it has its own, bigger hero instead. */
 #title-block-header {
-  background: linear-gradient(180deg, #eef3fb 0%, #f6f8fb 100%);
+  background: linear-gradient(135deg, #1b1b1b 0%, #2b2b2b 55%, #1a1a1a 100%);
   border-radius: $card-border-radius;
-  padding: 2rem 2rem 1.5rem;
+  padding: 2.25rem 2rem 2rem;
   margin-bottom: 2rem;
 }
 
+#title-block-header::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 0.3rem;
+  border-radius: 0.2rem;
+  background: $map-gold;
+  margin-bottom: 1.25rem;
+}
+
 #title-block-header .title {
-  color: $primary-dark;
+  color: #ffffff;
 }
 
 #title-block-header .subtitle {
-  color: $body-color;
+  color: #a9b3c4;
 }
 
 /* ---------- Callouts ----------
    Match the soft rounded-card language used on the homepage instead of
-   Bootstrap/Quarto's flat default callout box. */
+   Bootstrap/Quarto's flat default callout box. Also recolors the
+   .callout-note left border/header tint away from Quarto's default
+   Bootstrap blue (#2780e3) — the only built-in callout type these
+   profiles currently use — to the site's own navy instead. */
 .callout {
   border-radius: $card-border-radius;
   box-shadow: 0 0.4rem 1rem rgba(20, 40, 63, 0.06);
+}
+
+div.callout-note.callout {
+  border-left-color: $navy;
+}
+
+// The "simple" callout style (the only one these profiles currently
+// use) has no separate header bar to tint — just the left border above
+// and this icon, whose blue fill is baked into Quarto's own SVG
+// data-URI and can't be reached with a plain CSS color property, so
+// it's redrawn here with the same path at the site's navy instead.
+div.callout-note:not(.callout-titled) .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="fill: %231F3A5F" class="bi bi-info-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>');
 }
 
 /* ---------- Images / figures ----------

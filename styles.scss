@@ -17,7 +17,12 @@ $map-gold:      #ebbc40;
 
 $body-bg:       #f6f8fb;
 $body-color:    #44546b;
-$link-color:    $primary;
+
+// A dark, legible gold/bronze for inline text links (citations in the
+// country-profile tables, mostly) — passes WCAG AA on white (~5:1)
+// unlike the brand gold itself, while still reading as part of the same
+// gold family instead of the generic blue every other site uses.
+$link-color:    #8a6a14;
 
 // White navbar with the MAP logo + charcoal text/active-pill, matching
 // malariaatlas.org's own white header instead of a colored bar.
