@@ -209,17 +209,113 @@ if (typeof window.$ === 'undefined') {
 </header>
 
 
-<p>Each country profile draws on the sources below. Because profiles are submitted by individual country teams, not every profile cites every source — check a profile’s own <strong>References</strong> section (section 11) for what was actually used there.</p>
+<p>Each country profile draws on the sources below. Because profiles are submitted by individual country teams, not every profile cites every source. Check a profile’s own <strong>References</strong> section (section 11) for what was actually used there.</p>
+<section id="which-source-is-used-for-what" class="level2">
+<h2 data-anchor-id="which-source-is-used-for-what">Which source is used for what</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>What it provides</th>
+<th>Used in sections</th>
+<th>Typical coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.who.int/teams/global-malaria-programme/reports">WHO World Malaria Report</a></td>
+<td>Estimated cases, deaths, incidence, funding, policy adoption and commodity coverage</td>
+<td>2 Summary Statistics, 4 Malaria Situation</td>
+<td>Annual, national</td>
+</tr>
+<tr class="even">
+<td><a href="http://www.statcompiler.com">DHS Program STATcompiler</a> and DHS surveys</td>
+<td>Household survey indicators: prevalence, mortality, net use, treatment-seeking</td>
+<td>6 Indicator Summary</td>
+<td>Survey years, national and regional</td>
+</tr>
+<tr class="odd">
+<td><a href="https://mics.unicef.org">MICS</a></td>
+<td>Survey indicators alongside DHS, where available</td>
+<td>6 Indicator Summary</td>
+<td>Survey years, national and regional</td>
+</tr>
+<tr class="even">
+<td>DHIS2 (national routine reporting)</td>
+<td>Routine incidence, testing and health-system indicators</td>
+<td>7 Health System</td>
+<td>Annual, district level where available</td>
+</tr>
+<tr class="odd">
+<td>Malaria Atlas Project (MAP)</td>
+<td>Modelled surfaces and administrative boundary layers</td>
+<td>3 Admin Boundaries, 8 Stratification / SNT, 10 Vector Profile</td>
+<td>Varies by layer</td>
+</tr>
+<tr class="even">
+<td>Published vector distribution maps (<em>An. arabiensis</em>, Sinka et al.&nbsp;2010; <em>An. funestus</em>, <em>An. gambiae s.s.</em> and <em>An. merus</em>, Wiebe et al.&nbsp;2017)</td>
+<td>Long-term modelled vector distributions</td>
+<td>10 Vector Profile</td>
+<td>Long-term surfaces, not a single year</td>
+</tr>
+<tr class="odd">
+<td>[[CONFIRM: climate and environment source, e.g.&nbsp;MERRA-2]]</td>
+<td>Rainfall, temperature and other climate variables</td>
+<td>9 Environment</td>
+<td>[[CONFIRM]]</td>
+</tr>
+<tr class="even">
+<td>[[CONFIRM: population source and year, e.g.&nbsp;WorldPop or UN WPP]]</td>
+<td>Population denominators</td>
+<td>2 Summary Statistics</td>
+<td>[[CONFIRM]]</td>
+</tr>
+<tr class="odd">
+<td>National strategic plans, Global Fund and PMI documents</td>
+<td>Policy, funding and programme history</td>
+<td>5 History</td>
+<td>Varies by country</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.naturalearthdata.com">Natural Earth</a></td>
+<td>Boundary data behind this site’s Africa map on the home page</td>
+<td>Home page only</td>
+<td>Static</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-we-handle-sources" class="level2">
+<h2 data-anchor-id="how-we-handle-sources">How we handle sources</h2>
 <ul>
-<li><strong>DHS StatCompiler / DHS surveys</strong> — household survey indicators such as prevalence, mortality, and intervention coverage.</li>
-<li><strong>MICS</strong> — Multiple Indicator Cluster Surveys, used alongside DHS for survey-derived indicators where available.</li>
-<li><strong>DHIS2</strong> — routine health information system data behind the incidence and health-system indicators.</li>
-<li><strong>Malaria Atlas Project (MAP)</strong> — modeled surfaces and administrative boundary layers used in stratification and admin-boundary maps.</li>
-<li><strong>Natural Earth</strong> — the boundary data behind this site’s own Africa map on the homepage.</li>
+<li><strong>One source per number.</strong> Each indicator is shown once, from the chosen source. If sources disagree, the profile says which one was chosen.</li>
+<li><strong>Headline figures</strong> use the most recent WHO estimate. Routine DHIS2 data appears only in the health-system section and is labelled.</li>
+<li><strong>Survey citations</strong> follow the DHS Program’s recommended wording for STATcompiler, and the survey’s own final report for each round.</li>
+<li><strong>Every table and figure</strong> has a source line. A dash means the indicator was not measured in that survey.</li>
 </ul>
-<p>Questions about a specific number or map in a profile belong with that country’s own team — see the profile’s References section for citations and contacts.</p>
+</section>
+<section id="things-to-keep-in-mind" class="level2">
+<h2 data-anchor-id="things-to-keep-in-mind">Things to keep in mind</h2>
+<ul>
+<li><strong>Years differ between sources.</strong> Check the year beside each figure before comparing.</li>
+<li><strong>Modelled surfaces are not single-year estimates.</strong> Vector and environmental layers show long-term patterns.</li>
+<li><strong>Some sources change over time.</strong> WHO estimates are revised between reports, and DHIS2 data can be updated retrospectively.</li>
+<li><strong>Licences and terms differ.</strong> Check each source’s terms before reusing its data. [[CONFIRM: add a line on the reuse terms for figures on this site.]]</li>
+</ul>
+</section>
+<section id="where-to-find-the-original-data" class="level2">
+<h2 data-anchor-id="where-to-find-the-original-data">Where to find the original data</h2>
+<ul>
+<li><strong>WHO:</strong> the World Malaria Report and its annexes</li>
+<li><strong>DHS:</strong> STATcompiler and the DHS Program website</li>
+<li><strong>MAP:</strong> the Malaria Atlas Project website</li>
+<li><strong>National data:</strong> the country’s malaria programme or ministry of health</li>
+</ul>
+<p>Questions about a specific number or map belong with that country’s team. See the profile’s References section for citations and contacts.</p>
+<p><em>Data sources last reviewed: [[CONFIRM DATE]].</em></p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

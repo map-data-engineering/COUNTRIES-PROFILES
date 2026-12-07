@@ -11,7 +11,35 @@
     "href": "data-sources.html",
     "title": "Data Sources",
     "section": "",
-    "text": "Each country profile draws on the sources below. Because profiles are submitted by individual country teams, not every profile cites every source — check a profile’s own References section (section 11) for what was actually used there.\n\nDHS StatCompiler / DHS surveys — household survey indicators such as prevalence, mortality, and intervention coverage.\nMICS — Multiple Indicator Cluster Surveys, used alongside DHS for survey-derived indicators where available.\nDHIS2 — routine health information system data behind the incidence and health-system indicators.\nMalaria Atlas Project (MAP) — modeled surfaces and administrative boundary layers used in stratification and admin-boundary maps.\nNatural Earth — the boundary data behind this site’s own Africa map on the homepage.\n\nQuestions about a specific number or map in a profile belong with that country’s own team — see the profile’s References section for citations and contacts."
+    "text": "Each country profile draws on the sources below. Because profiles are submitted by individual country teams, not every profile cites every source. Check a profile’s own References section (section 11) for what was actually used there."
+  },
+  {
+    "objectID": "data-sources.html#which-source-is-used-for-what",
+    "href": "data-sources.html#which-source-is-used-for-what",
+    "title": "Data Sources",
+    "section": "Which source is used for what",
+    "text": "Which source is used for what\n\n\n\nSource\nWhat it provides\nUsed in sections\nTypical coverage\n\n\n\n\nWHO World Malaria Report\nEstimated cases, deaths, incidence, funding, policy adoption and commodity coverage\n2 Summary Statistics, 4 Malaria Situation\nAnnual, national\n\n\nDHS Program STATcompiler and DHS surveys\nHousehold survey indicators: prevalence, mortality, net use, treatment-seeking\n6 Indicator Summary\nSurvey years, national and regional\n\n\nMICS\nSurvey indicators alongside DHS, where available\n6 Indicator Summary\nSurvey years, national and regional\n\n\nDHIS2 (national routine reporting)\nRoutine incidence, testing and health-system indicators\n7 Health System\nAnnual, district level where available\n\n\nMalaria Atlas Project (MAP)\nModelled surfaces and administrative boundary layers\n3 Admin Boundaries, 8 Stratification / SNT, 10 Vector Profile\nVaries by layer\n\n\nPublished vector distribution maps (An. arabiensis, Sinka et al. 2010; An. funestus, An. gambiae s.s. and An. merus, Wiebe et al. 2017)\nLong-term modelled vector distributions\n10 Vector Profile\nLong-term surfaces, not a single year\n\n\n[[CONFIRM: climate and environment source, e.g. MERRA-2]]\nRainfall, temperature and other climate variables\n9 Environment\n[[CONFIRM]]\n\n\n[[CONFIRM: population source and year, e.g. WorldPop or UN WPP]]\nPopulation denominators\n2 Summary Statistics\n[[CONFIRM]]\n\n\nNational strategic plans, Global Fund and PMI documents\nPolicy, funding and programme history\n5 History\nVaries by country\n\n\nNatural Earth\nBoundary data behind this site’s Africa map on the home page\nHome page only\nStatic"
+  },
+  {
+    "objectID": "data-sources.html#how-we-handle-sources",
+    "href": "data-sources.html#how-we-handle-sources",
+    "title": "Data Sources",
+    "section": "How we handle sources",
+    "text": "How we handle sources\n\nOne source per number. Each indicator is shown once, from the chosen source. If sources disagree, the profile says which one was chosen.\nHeadline figures use the most recent WHO estimate. Routine DHIS2 data appears only in the health-system section and is labelled.\nSurvey citations follow the DHS Program’s recommended wording for STATcompiler, and the survey’s own final report for each round.\nEvery table and figure has a source line. A dash means the indicator was not measured in that survey."
+  },
+  {
+    "objectID": "data-sources.html#things-to-keep-in-mind",
+    "href": "data-sources.html#things-to-keep-in-mind",
+    "title": "Data Sources",
+    "section": "Things to keep in mind",
+    "text": "Things to keep in mind\n\nYears differ between sources. Check the year beside each figure before comparing.\nModelled surfaces are not single-year estimates. Vector and environmental layers show long-term patterns.\nSome sources change over time. WHO estimates are revised between reports, and DHIS2 data can be updated retrospectively.\nLicences and terms differ. Check each source’s terms before reusing its data. [[CONFIRM: add a line on the reuse terms for figures on this site.]]"
+  },
+  {
+    "objectID": "data-sources.html#where-to-find-the-original-data",
+    "href": "data-sources.html#where-to-find-the-original-data",
+    "title": "Data Sources",
+    "section": "Where to find the original data",
+    "text": "Where to find the original data\n\nWHO: the World Malaria Report and its annexes\nDHS: STATcompiler and the DHS Program website\nMAP: the Malaria Atlas Project website\nNational data: the country’s malaria programme or ministry of health\n\nQuestions about a specific number or map belong with that country’s team. See the profile’s References section for citations and contacts.\nData sources last reviewed: [[CONFIRM DATE]]."
   },
   {
     "objectID": "countries/tanzania.html",
@@ -130,21 +158,70 @@
     "href": "about.html",
     "title": "About this platform",
     "section": "",
-    "text": "Malaria Country Profiles is built by the MAP Data Engineering Team (DET) to give malaria modelers a fast, standardized starting point before they build a model for a given country.\nEvery profile — regardless of which country team wrote it — follows the same source-backed template: 11 sections covering administrative boundaries, the malaria situation, history, indicator summaries, the health system, stratification/SNT, environment, vector profile, and references. That consistency is the point: you can move from one country’s profile to another and know exactly where to find what you need."
+    "text": "Malaria Country Profiles gives malaria modelers and country teams a fast, standardized starting point before they build a model or plan work for a given country. It is built by the Data Engineering Team (DET) at the Malaria Atlas Project (MAP), Dar Node, Ifakara Health Institute."
   },
   {
-    "objectID": "about.html#how-profiles-are-built",
-    "href": "about.html#how-profiles-are-built",
+    "objectID": "about.html#who-this-is-for",
+    "href": "about.html#who-this-is-for",
     "title": "About this platform",
-    "section": "How profiles are built",
-    "text": "How profiles are built\nCountry teams complete a shared submission template — a filled-in content file plus an epi table and supporting exports — and hand it to DET, who format it into the page you’re reading.\nSee Data Sources for what feeds the template itself, or Help if you’re submitting a profile and have a question."
+    "section": "Who this is for",
+    "text": "Who this is for\n\nModelers who need to know what data exists for a country, at what resolution, and where it came from.\nCountry and programme teams who want one place that shows the full malaria picture.\nNew team members who need context on a country before they start working on it."
   },
   {
-    "objectID": "about.html#whats-in-each-country-profile",
-    "href": "about.html#whats-in-each-country-profile",
+    "objectID": "about.html#what-you-get-in-every-profile",
+    "href": "about.html#what-you-get-in-every-profile",
     "title": "About this platform",
-    "section": "What’s in each country profile?",
-    "text": "What’s in each country profile?\nEvery profile follows the same 11 sections, built from the DET submission template.\n\n  \n    \n      📝Introduction\n      📊Summary Statistics\n      🗺️Admin Boundaries\n      🦟Malaria Situation\n      📜History\n      📈Indicator Summary\n      🏥Health System\n      🧭Stratification / SNT\n      🌦️Environment\n      🧬Vector Profile\n      🔗References"
+    "section": "What you get in every profile",
+    "text": "What you get in every profile\nEvery profile follows the same 11 sections, so you can move from one country to another and know where to find what you need.\n\n\n\n\n\n\n\nSection\nWhat it answers\n\n\n\n\nIntroduction\nWhat this profile covers and how current it is\n\n\nSummary Statistics\nHeadline population and malaria figures at a glance\n\n\nAdmin Boundaries\nThe administrative units used, and which boundary source\n\n\nMalaria Situation\nBurden, trends and transmission patterns\n\n\nHistory\nTimeline of control policy, interventions and programme milestones\n\n\nIndicator Summary\nSurvey and routine indicators over time, with confidence intervals\n\n\nHealth System\nHow care is organized, from community level to hospitals\n\n\nStratification / SNT\nHow the country classifies areas by risk and targets interventions\n\n\nEnvironment\nClimate and land drivers of transmission\n\n\nVector Profile\nMain vector species, their distribution and insecticide resistance\n\n\nReferences\nEvery source used, with links"
+  },
+  {
+    "objectID": "about.html#how-we-choose-and-show-numbers",
+    "href": "about.html#how-we-choose-and-show-numbers",
+    "title": "About this platform",
+    "section": "How we choose and show numbers",
+    "text": "How we choose and show numbers\nThese rules apply to all countries, so profiles can be compared.\n\nHeadline figures use the most recent WHO estimate. Routine surveillance (DHIS2) data appears only in the health-system and routine-data section, and is labelled as such.\nOne population source and year per profile. This keeps rates consistent from section to section.\nEach indicator appears once. If two sources disagree, we show the chosen source and explain the choice.\nEvery table and figure carries a source line. A dash means the indicator was not measured in that survey.\nSurvey indicators come from the DHS Program STATcompiler, and we cite it in the form the DHS Program recommends."
+  },
+  {
+    "objectID": "about.html#how-profiles-are-built-and-checked",
+    "href": "about.html#how-profiles-are-built-and-checked",
+    "title": "About this platform",
+    "section": "How profiles are built and checked",
+    "text": "How profiles are built and checked\n\nA country team fills in a shared submission template: a content file, an epidemiology workbook and supporting exports.\nThe DET runs automated checks for missing entries, missing references and unsourced rows, then generates the page.\nA researcher from the country team reviews the draft, then a senior MAP reviewer signs it off.\nThe page is published, and the version date is shown at the top of the profile.\n\nNew to this? See Data Sources for what feeds the template, and Help if you are submitting a profile."
+  },
+  {
+    "objectID": "about.html#data-sources-at-a-glance",
+    "href": "about.html#data-sources-at-a-glance",
+    "title": "About this platform",
+    "section": "Data sources at a glance",
+    "text": "Data sources at a glance\n\nWHO World Malaria Report (burden estimates, funding, policy)\nDHS Program STATcompiler and national surveys (coverage and prevalence)\nNational routine reporting through DHIS2 (health-system data)\nMAP modelled surfaces and published vector distribution maps (vectors and environment)\nNational strategic plans, Global Fund and PMI documents (policy and history)\n\nThe full list, with versions and dates, is on the Data Sources page."
+  },
+  {
+    "objectID": "about.html#limits-you-should-know-about",
+    "href": "about.html#limits-you-should-know-about",
+    "title": "About this platform",
+    "section": "Limits you should know about",
+    "text": "Limits you should know about\n\nProfiles summarize published and submitted evidence. They do not replace the original sources.\nData years differ between sections. The year is always stated beside the figure.\nModelled surfaces, for example vector distributions, show long-term patterns, not a single year.\nSome indicators are not available for every country. We show these as gaps rather than filling them in."
+  },
+  {
+    "objectID": "about.html#how-to-cite",
+    "href": "about.html#how-to-cite",
+    "title": "About this platform",
+    "section": "How to cite",
+    "text": "How to cite\nMAP Data Engineering Team. Malaria Country Profiles: [Country]. Malaria Atlas Project, Dar Node, Ifakara Health Institute. [[Year]]. Available at: https://map-data-engineering.github.io/COUNTRIES-PROFILES/"
+  },
+  {
+    "objectID": "about.html#updates-and-corrections",
+    "href": "about.html#updates-and-corrections",
+    "title": "About this platform",
+    "section": "Updates and corrections",
+    "text": "Updates and corrections\nProfiles are reviewed once a year. If you spot an error or have newer data, contact [[email to be provided]]."
+  },
+  {
+    "objectID": "about.html#acknowledgements",
+    "href": "about.html#acknowledgements",
+    "title": "About this platform",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\nCountry profile content was prepared by country researchers and reviewed by senior management team. [[ADD FUNDERS AND PARTNER LOGOS]]"
   },
   {
     "objectID": "countries/benin.html",
@@ -354,27 +431,34 @@
     "href": "help.html",
     "title": "Help",
     "section": "",
-    "text": "Each profile follows the same 11-section template, so if you’re looking for something specific, jump straight to its section: 3. Administrative Boundaries, 6. Malaria Indicator Summary, 8. Stratification Maps / SNT, and 11. References are usually the fastest way in."
+    "text": "Find your situation below. If your question is not covered, see Something wrong on a page? at the end."
   },
   {
     "objectID": "help.html#for-modelers-using-these-profiles",
     "href": "help.html#for-modelers-using-these-profiles",
     "title": "Help",
-    "section": "",
-    "text": "Each profile follows the same 11-section template, so if you’re looking for something specific, jump straight to its section: 3. Administrative Boundaries, 6. Malaria Indicator Summary, 8. Stratification Maps / SNT, and 11. References are usually the fastest way in."
+    "section": "For modelers using these profiles",
+    "text": "For modelers using these profiles\n\nWhere do I start?\nEach profile has the same 11 sections, so you always know where to look.\n\n\n\n\n\n\n\nIf you need\nGo to\n\n\n\n\nThe boundaries used for mapping or joining data\n3. Administrative Boundaries\n\n\nSurvey coverage and prevalence over time\n6. Indicator Summary\n\n\nHow the country targets interventions by area\n8. Stratification / SNT\n\n\nThe original source of any number\n11. References\n\n\n\n\n\nCommon questions\nWhy does a number differ from the one I saw elsewhere? Headline figures use the most recent WHO estimate. Routine surveillance (DHIS2) figures appear only in the health-system section and are labelled. Different sources, years and population denominators give different values. Each table says which source and year it uses.\nWhat does a dash in a table mean? The indicator was not measured in that survey. It does not mean zero.\nWhich year does a figure refer to? The year is stated beside the figure or in its source line. Modelled surfaces, such as vector distributions, show long-term patterns, not a single year.\nCan I download the data behind a table or figure? [[CONFIRM: say how, for example the download link under each table, or the Data Sources page. Remove this question if downloads are not available yet.]]\nHow do I cite a profile? See How to cite on the About page. Please also cite the original sources listed in the profile’s References section.\nA profile I need is marked “Soon”. It is still being prepared or reviewed. Contact us if you need it urgently, and tell us what you need it for."
   },
   {
     "objectID": "help.html#for-country-teams-submitting-a-profile",
     "href": "help.html#for-country-teams-submitting-a-profile",
     "title": "Help",
     "section": "For country teams submitting a profile",
-    "text": "For country teams submitting a profile\nSee the submission guide for how to package and upload your country’s profile — no git experience needed, just a GitHub account."
+    "text": "For country teams submitting a profile\nYou do not need git experience, only a GitHub account. The full steps are in the submission guide.\n\nWhat to send\n\nThe content file (profile text)\nThe epidemiology workbook, with all tabs filled in\nThe DHS StatCompiler export, if surveys are used\nImages and maps, if you have them\nA list of references, with links where they exist\n\n\n\nBefore you submit, check that\n\nThe Country name in the workbook is spelled the same way everywhere.\nEvery row in the timeline and every figure has a source. Rows marked “Source needed” will be sent back.\nCells are either filled or left blank. Please do not type “N/A” or “-” unless you mean “not measured”.\nEvery reference cited in the text appears in the reference list.\nThe workbook is closed before you send it.\nYou use one population source and year throughout.\n\n\n\nWhat happens next\n\nThe DET runs automated checks and sends you a list of questions.\nYou answer, and we generate a draft page.\nA researcher from your team reviews the draft. Please reply with comments in one list, referring to section numbers.\nAfter sign-off, the page is published.\n\nWe aim to return the first draft within 7 working days.\n\n\nCommon reasons a submission is sent back\n\nCountry name does not match\nMissing sources or broken links\nAbbreviations used but not explained\nTwo different figures for the same indicator, with no explanation\nText copied from another country’s profile"
   },
   {
     "objectID": "help.html#something-wrong-on-a-page",
     "href": "help.html#something-wrong-on-a-page",
     "title": "Help",
     "section": "Something wrong on a page?",
-    "text": "Something wrong on a page?\nOpen an issue on the GitHub repo or contact the MAP Data Engineering Team directly."
+    "text": "Something wrong on a page?\nPlease tell us. The fastest way is to open an issue on the GitHub repo, or contact the MAP Data Engineering Team at [[To be shared]].\nPlease include:\n\nThe country and the section number\nWhat you saw, and what you expected\nA link to the source, if you know the correct value"
+  },
+  {
+    "objectID": "help.html#glossary",
+    "href": "help.html#glossary",
+    "title": "Help",
+    "section": "Glossary",
+    "text": "Glossary\n\n\n\n\n\n\n\nTerm\nMeaning\n\n\n\n\nDET\nData Engineering Team, MAP Dar Node\n\n\nDHIS2\nDistrict Health Information Software 2, the national routine reporting system\n\n\nDHS\nDemographic and Health Surveys\n\n\nIRS\nIndoor residual spraying\n\n\nITN\nInsecticide-treated net\n\n\nMAP\nMalaria Atlas Project\n\n\nSMC\nSeasonal malaria chemoprevention\n\n\nSNT\nSubnational tailoring of malaria interventions\n\n\nWHO\nWorld Health Organization"
   }
 ]

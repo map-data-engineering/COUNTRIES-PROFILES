@@ -209,17 +209,160 @@ if (typeof window.$ === 'undefined') {
 </header>
 
 
+<p>Find your situation below. If your question is not covered, see <strong>Something wrong on a page?</strong> at the end.</p>
 <section id="for-modelers-using-these-profiles" class="level2">
 <h2 data-anchor-id="for-modelers-using-these-profiles">For modelers using these profiles</h2>
-<p>Each profile follows the same 11-section template, so if you’re looking for something specific, jump straight to its section: <strong>3. Administrative Boundaries</strong>, <strong>6. Malaria Indicator Summary</strong>, <strong>8. Stratification Maps / SNT</strong>, and <strong>11. References</strong> are usually the fastest way in.</p>
+<section id="where-do-i-start" class="level3">
+<h3 data-anchor-id="where-do-i-start">Where do I start?</h3>
+<p>Each profile has the same 11 sections, so you always know where to look.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you need</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The boundaries used for mapping or joining data</td>
+<td><strong>3. Administrative Boundaries</strong></td>
+</tr>
+<tr class="even">
+<td>Survey coverage and prevalence over time</td>
+<td><strong>6. Indicator Summary</strong></td>
+</tr>
+<tr class="odd">
+<td>How the country targets interventions by area</td>
+<td><strong>8. Stratification / SNT</strong></td>
+</tr>
+<tr class="even">
+<td>The original source of any number</td>
+<td><strong>11. References</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="common-questions" class="level3">
+<h3 data-anchor-id="common-questions">Common questions</h3>
+<p><strong>Why does a number differ from the one I saw elsewhere?</strong> Headline figures use the most recent WHO estimate. Routine surveillance (DHIS2) figures appear only in the health-system section and are labelled. Different sources, years and population denominators give different values. Each table says which source and year it uses.</p>
+<p><strong>What does a dash in a table mean?</strong> The indicator was not measured in that survey. It does not mean zero.</p>
+<p><strong>Which year does a figure refer to?</strong> The year is stated beside the figure or in its source line. Modelled surfaces, such as vector distributions, show long-term patterns, not a single year.</p>
+<p><strong>Can I download the data behind a table or figure?</strong> [[CONFIRM: say how, for example the download link under each table, or the Data Sources page. Remove this question if downloads are not available yet.]]</p>
+<p><strong>How do I cite a profile?</strong> See <strong>How to cite</strong> on the About page. Please also cite the original sources listed in the profile’s References section.</p>
+<p><strong>A profile I need is marked “Soon”.</strong> It is still being prepared or reviewed. Contact us if you need it urgently, and tell us what you need it for.</p>
+</section>
 </section>
 <section id="for-country-teams-submitting-a-profile" class="level2">
 <h2 data-anchor-id="for-country-teams-submitting-a-profile">For country teams submitting a profile</h2>
-<p>See the <a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES/tree/main/submissions">submission guide</a> for how to package and upload your country’s profile — no git experience needed, just a GitHub account.</p>
+<p>You do not need git experience, only a GitHub account. The full steps are in the <a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES/blob/main/submissions/README.md" target="_blank">submission guide</a>.</p>
+<section id="what-to-send" class="level3">
+<h3 data-anchor-id="what-to-send">What to send</h3>
+<ul>
+<li>The content file (profile text)</li>
+<li>The epidemiology workbook, with all tabs filled in</li>
+<li>The DHS StatCompiler export, if surveys are used</li>
+<li>Images and maps, if you have them</li>
+<li>A list of references, with links where they exist</li>
+</ul>
+</section>
+<section id="before-you-submit-check-that" class="level3">
+<h3 data-anchor-id="before-you-submit-check-that">Before you submit, check that</h3>
+<ul>
+<li>The <strong>Country</strong> name in the workbook is spelled the same way everywhere.</li>
+<li>Every row in the timeline and every figure has a <strong>source</strong>. Rows marked “Source needed” will be sent back.</li>
+<li>Cells are either filled or <strong>left blank</strong>. Please do not type “N/A” or “-” unless you mean “not measured”.</li>
+<li>Every reference cited in the text appears in the reference list.</li>
+<li>The workbook is <strong>closed</strong> before you send it.</li>
+<li>You use one population source and year throughout.</li>
+</ul>
+</section>
+<section id="what-happens-next" class="level3">
+<h3 data-anchor-id="what-happens-next">What happens next</h3>
+<ol type="1">
+<li>The DET runs automated checks and sends you a list of questions.</li>
+<li>You answer, and we generate a draft page.</li>
+<li>A researcher from your team reviews the draft. Please reply with comments in one list, referring to section numbers.</li>
+<li>After sign-off, the page is published.</li>
+</ol>
+<p>We aim to return the first draft within 7 working days.</p>
+</section>
+<section id="common-reasons-a-submission-is-sent-back" class="level3">
+<h3 data-anchor-id="common-reasons-a-submission-is-sent-back">Common reasons a submission is sent back</h3>
+<ul>
+<li>Country name does not match</li>
+<li>Missing sources or broken links</li>
+<li>Abbreviations used but not explained</li>
+<li>Two different figures for the same indicator, with no explanation</li>
+<li>Text copied from another country’s profile</li>
+</ul>
+</section>
 </section>
 <section id="something-wrong-on-a-page" class="level2">
 <h2 data-anchor-id="something-wrong-on-a-page">Something wrong on a page?</h2>
-<p>Open an issue on the <a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES/issues">GitHub repo</a> or contact the MAP Data Engineering Team directly.</p>
+<p>Please tell us. The fastest way is to open an issue on the <a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES/issues">GitHub repo</a>, or contact the MAP Data Engineering Team at [[To be shared]].</p>
+<p>Please include:</p>
+<ul>
+<li>The country and the section number</li>
+<li>What you saw, and what you expected</li>
+<li>A link to the source, if you know the correct value</li>
+</ul>
+</section>
+<section id="glossary" class="level2">
+<h2 data-anchor-id="glossary">Glossary</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DET</td>
+<td>Data Engineering Team, MAP Dar Node</td>
+</tr>
+<tr class="even">
+<td>DHIS2</td>
+<td>District Health Information Software 2, the national routine reporting system</td>
+</tr>
+<tr class="odd">
+<td>DHS</td>
+<td>Demographic and Health Surveys</td>
+</tr>
+<tr class="even">
+<td>IRS</td>
+<td>Indoor residual spraying</td>
+</tr>
+<tr class="odd">
+<td>ITN</td>
+<td>Insecticide-treated net</td>
+</tr>
+<tr class="even">
+<td>MAP</td>
+<td>Malaria Atlas Project</td>
+</tr>
+<tr class="odd">
+<td>SMC</td>
+<td>Seasonal malaria chemoprevention</td>
+</tr>
+<tr class="even">
+<td>SNT</td>
+<td>Subnational tailoring of malaria interventions</td>
+</tr>
+<tr class="odd">
+<td>WHO</td>
+<td>World Health Organization</td>
+</tr>
+</tbody>
+</table>
 
 
 </section>

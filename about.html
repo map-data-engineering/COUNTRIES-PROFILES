@@ -209,33 +209,129 @@ if (typeof window.$ === 'undefined') {
 </header>
 
 
-<p>Malaria Country Profiles is built by the MAP Data Engineering Team (DET) to give malaria modelers a fast, standardized starting point before they build a model for a given country.</p>
-<p>Every profile — regardless of which country team wrote it — follows the same source-backed template: 11 sections covering administrative boundaries, the malaria situation, history, indicator summaries, the health system, stratification/SNT, environment, vector profile, and references. That consistency is the point: you can move from one country’s profile to another and know exactly where to find what you need.</p>
-<section id="how-profiles-are-built" class="level2">
-<h2 data-anchor-id="how-profiles-are-built">How profiles are built</h2>
-<p>Country teams complete a shared submission template — a filled-in content file plus an epi table and supporting exports — and hand it to DET, who format it into the page you’re reading.</p>
-<p>See <a href="./data-sources.html">Data Sources</a> for what feeds the template itself, or <a href="./help.html">Help</a> if you’re submitting a profile and have a question.</p>
+<p>Malaria Country Profiles gives malaria modelers and country teams a fast, standardized starting point before they build a model or plan work for a given country. It is built by the Data Engineering Team (DET) at the Malaria Atlas Project (MAP), Dar Node, Ifakara Health Institute.</p>
+<section id="who-this-is-for" class="level2">
+<h2 data-anchor-id="who-this-is-for">Who this is for</h2>
+<ul>
+<li><strong>Modelers</strong> who need to know what data exists for a country, at what resolution, and where it came from.</li>
+<li><strong>Country and programme teams</strong> who want one place that shows the full malaria picture.</li>
+<li><strong>New team members</strong> who need context on a country before they start working on it.</li>
+</ul>
 </section>
-<section id="whats-in-each-country-profile" class="level2">
-<h2 data-anchor-id="whats-in-each-country-profile">What’s in each country profile?</h2>
-<p>Every profile follows the same 11 sections, built from the DET submission template.</p>
-<section class="sections-strip">
-  <div class="sections-strip-inner">
-    <div class="sections-chip-row">
-      <div class="section-chip"><span class="chip-icon" style="background:#eef2ff;color:#4f46e5;">📝</span>Introduction</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#eff6ff;color:#2563eb;">📊</span>Summary Statistics</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#ecfeff;color:#0891b2;">🗺️</span>Admin Boundaries</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fff1f2;color:#e11d48;">🦟</span>Malaria Situation</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fff7ed;color:#c2410c;">📜</span>History</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fefce8;color:#a16207;">📈</span>Indicator Summary</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f0fdf4;color:#15803d;">🏥</span>Health System</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f5f3ff;color:#6d28d9;">🧭</span>Stratification / SNT</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#ecfdf5;color:#059669;">🌦️</span>Environment</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fdf2f8;color:#be185d;">🧬</span>Vector Profile</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f1f5f9;color:#475569;">🔗</span>References</div>
-    </div>
-  </div>
+<section id="what-you-get-in-every-profile" class="level2">
+<h2 data-anchor-id="what-you-get-in-every-profile">What you get in every profile</h2>
+<p>Every profile follows the same 11 sections, so you can move from one country to another and know where to find what you need.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Introduction</td>
+<td>What this profile covers and how current it is</td>
+</tr>
+<tr class="even">
+<td>Summary Statistics</td>
+<td>Headline population and malaria figures at a glance</td>
+</tr>
+<tr class="odd">
+<td>Admin Boundaries</td>
+<td>The administrative units used, and which boundary source</td>
+</tr>
+<tr class="even">
+<td>Malaria Situation</td>
+<td>Burden, trends and transmission patterns</td>
+</tr>
+<tr class="odd">
+<td>History</td>
+<td>Timeline of control policy, interventions and programme milestones</td>
+</tr>
+<tr class="even">
+<td>Indicator Summary</td>
+<td>Survey and routine indicators over time, with confidence intervals</td>
+</tr>
+<tr class="odd">
+<td>Health System</td>
+<td>How care is organized, from community level to hospitals</td>
+</tr>
+<tr class="even">
+<td>Stratification / SNT</td>
+<td>How the country classifies areas by risk and targets interventions</td>
+</tr>
+<tr class="odd">
+<td>Environment</td>
+<td>Climate and land drivers of transmission</td>
+</tr>
+<tr class="even">
+<td>Vector Profile</td>
+<td>Main vector species, their distribution and insecticide resistance</td>
+</tr>
+<tr class="odd">
+<td>References</td>
+<td>Every source used, with links</td>
+</tr>
+</tbody>
+</table>
 </section>
+<section id="how-we-choose-and-show-numbers" class="level2">
+<h2 data-anchor-id="how-we-choose-and-show-numbers">How we choose and show numbers</h2>
+<p>These rules apply to all countries, so profiles can be compared.</p>
+<ol type="1">
+<li><strong>Headline figures use the most recent WHO estimate.</strong> Routine surveillance (DHIS2) data appears only in the health-system and routine-data section, and is labelled as such.</li>
+<li><strong>One population source and year per profile.</strong> This keeps rates consistent from section to section.</li>
+<li><strong>Each indicator appears once.</strong> If two sources disagree, we show the chosen source and explain the choice.</li>
+<li><strong>Every table and figure carries a source line.</strong> A dash means the indicator was not measured in that survey.</li>
+<li><strong>Survey indicators come from the DHS Program STATcompiler,</strong> and we cite it in the form the DHS Program recommends.</li>
+</ol>
+</section>
+<section id="how-profiles-are-built-and-checked" class="level2">
+<h2 data-anchor-id="how-profiles-are-built-and-checked">How profiles are built and checked</h2>
+<ol type="1">
+<li>A country team fills in a shared submission template: a content file, an epidemiology workbook and supporting exports.</li>
+<li>The DET runs automated checks for missing entries, missing references and unsourced rows, then generates the page.</li>
+<li>A researcher from the country team reviews the draft, then a senior MAP reviewer signs it off.</li>
+<li>The page is published, and the version date is shown at the top of the profile.</li>
+</ol>
+<p>New to this? See <strong>Data Sources</strong> for what feeds the template, and <strong>Help</strong> if you are submitting a profile.</p>
+</section>
+<section id="data-sources-at-a-glance" class="level2">
+<h2 data-anchor-id="data-sources-at-a-glance">Data sources at a glance</h2>
+<ul>
+<li>WHO World Malaria Report (burden estimates, funding, policy)</li>
+<li>DHS Program STATcompiler and national surveys (coverage and prevalence)</li>
+<li>National routine reporting through DHIS2 (health-system data)</li>
+<li>MAP modelled surfaces and published vector distribution maps (vectors and environment)</li>
+<li>National strategic plans, Global Fund and PMI documents (policy and history)</li>
+</ul>
+<p>The full list, with versions and dates, is on the <strong>Data Sources</strong> page.</p>
+</section>
+<section id="limits-you-should-know-about" class="level2">
+<h2 data-anchor-id="limits-you-should-know-about">Limits you should know about</h2>
+<ul>
+<li>Profiles summarize published and submitted evidence. They do not replace the original sources.</li>
+<li>Data years differ between sections. The year is always stated beside the figure.</li>
+<li>Modelled surfaces, for example vector distributions, show long-term patterns, not a single year.</li>
+<li>Some indicators are not available for every country. We show these as gaps rather than filling them in.</li>
+</ul>
+</section>
+<section id="how-to-cite" class="level2">
+<h2 data-anchor-id="how-to-cite">How to cite</h2>
+<p>MAP Data Engineering Team. <em>Malaria Country Profiles: [Country]</em>. Malaria Atlas Project, Dar Node, Ifakara Health Institute. [[Year]]. Available at: https://map-data-engineering.github.io/COUNTRIES-PROFILES/</p>
+</section>
+<section id="updates-and-corrections" class="level2">
+<h2 data-anchor-id="updates-and-corrections">Updates and corrections</h2>
+<p>Profiles are reviewed once a year. If you spot an error or have newer data, contact [[email to be provided]].</p>
+</section>
+<section id="acknowledgements" class="level2">
+<h2 data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>Country profile content was prepared by country researchers and reviewed by senior management team. [[ADD FUNDERS AND PARTNER LOGOS]]</p>
 
 
 </section>
