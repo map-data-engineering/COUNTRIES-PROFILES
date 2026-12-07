@@ -37,6 +37,8 @@ website:
             text: Mozambique
           - href: countries/angola.qmd
             text: Angola
+          - href: countries/uganda.qmd
+            text: Uganda
       - href: about.qmd
         text: About
       - href: data-sources.qmd
