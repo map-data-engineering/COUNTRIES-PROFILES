@@ -28,6 +28,23 @@ read_statcompiler <- function(path) {
   hdr_cells <- as.character(unlist(x[hdr, ]))
   top_cells <- as.character(unlist(x[1, ]))
 
+  # Subnational layout: a 'Characteristic' column after Survey (Total, then regions).
+  # Only the national 'Total' rows are used; the regional rows are ignored.
+  char_col <- which(hdr_cells == "Characteristic")
+  if (length(char_col) == 1) {
+    blank <- which((is.na(x[[1]]) | x[[1]] == "") & seq_along(x[[1]]) > hdr)
+    last  <- if (length(blank) > 0) blank[1] - 1 else nrow(x)
+    rows  <- (hdr + 1):last
+    rows  <- rows[!is.na(x[[char_col]][rows]) & trimws(x[[char_col]][rows]) == "Total"]
+    if (length(rows) == 0) stop("No national 'Total' rows found in ", basename(path), ".")
+    x <- x[c(seq_len(hdr), rows, if (last < nrow(x)) (last + 1):nrow(x)), , drop = FALSE]
+    x[[char_col]] <- NULL
+    # In this layout the indicator names sit in the header row itself.
+    top_cells <- hdr_cells[-char_col]
+    hdr_cells <- ifelse(seq_along(top_cells) <= 2, top_cells,
+                        ifelse(is.na(top_cells) | top_cells == "", NA, "Total"))
+  }
+
   # In the current layout the header row says 'Total' for every indicator.
   # Anything else (Urban, Rural, a wealth group) means a breakdown, not national figures.
   if (hdr > 1) {
@@ -78,6 +95,42 @@ read_statcompiler <- function(path) {
   long
 }
 
+# ---- A raw DHS Program API download (CSV, national breakdown), read only -------------
+# Used when the StatCompiler export lacks indicators. Save the API response unedited as
+# dhs_api_<slug>_<yyyymmdd>.csv; the date in the name is the retrieval date.
+# Only the preferred estimate is used (IsPreferred = 1), as StatCompiler shows by default.
+read_dhs_api <- function(path) {
+  a <- read.csv(path, stringsAsFactors = FALSE, na.strings = "", fileEncoding = "UTF-8-BOM")
+  need <- c("Indicator", "Value", "CountryName", "SurveyYearLabel", "SurveyType", "IsTotal", "IsPreferred", "CILow", "CIHigh")
+  if (!all(need %in% names(a))) stop(basename(path), " is not a DHS API CSV download (missing: ",
+                                     paste(setdiff(need, names(a)), collapse = ", "), ").")
+  a <- a[a$IsTotal == 1 & a$IsPreferred == 1, ]
+  long <- data.frame(Country = a$CountryName, Survey = paste(a$SurveyYearLabel, a$SurveyType),
+                     Indicator = trimws(a$Indicator), Value = as.numeric(a$Value),
+                     Lo = as.numeric(a$CILow), Hi = as.numeric(a$CIHigh), Row = 1L, stringsAsFactors = FALSE)
+  long$Year <- suppressWarnings(as.integer(substr(long$Survey, 1, 4)))
+  long$Type <- a$SurveyType
+  d <- regmatches(basename(path), regexpr("[0-9]{8}", basename(path)))
+  d <- if (length(d)) format(as.Date(d, "%Y%m%d"), "%d %B %Y") else "date not recorded"
+  attr(long, "citation") <- paste0("ICF. The DHS Program API, https://api.dhsprogram.com, retrieved ", d)
+  attr(long, "file") <- basename(path)
+  long
+}
+
+# One or more survey files: StatCompiler exports (.xlsx) and/or DHS API downloads (.csv).
+# Where two files give the same indicator for the same survey, the first file listed wins.
+read_survey_sources <- function(paths) {
+  parts <- lapply(paths, function(p) if (grepl("\\.csv$", p, ignore.case = TRUE)) read_dhs_api(p) else read_statcompiler(p))
+  cites <- unique(na.omit(vapply(parts, function(z) attr(z, "citation"), "")))
+  files <- vapply(parts, function(z) attr(z, "file"), "")
+  long <- do.call(rbind, parts)
+  long <- long[order(is.na(long$Value), seq_len(nrow(long))), ]   # a blank cell never hides a value
+  long <- long[!duplicated(paste(long$Country, .key(long$Indicator), long$Survey)), ]
+  attr(long, "citation") <- if (length(cites)) cites else NA_character_
+  attr(long, "file") <- paste(files, collapse = " + ")
+  long
+}
+
 .read_display <- function(display_csv) {
   disp <- read.csv(display_csv, stringsAsFactors = FALSE, na.strings = "")
   need <- c("Group", "Indicator", "Label", "Unit", "ShowCI")
@@ -102,15 +155,15 @@ read_statcompiler <- function(path) {
   s <- sc[.key(sc$Indicator) %in% .key(disp$Indicator) & !is.na(sc$Value), ]
   r <- unique(s[, c("Survey", "Year", "Row")])
   r <- r[order(-r$Year, r$Row), ]
-  head(r$Survey, n)
+  head(unique(r$Survey), n)
 }
 
 # ---- Plain-words report used when the page is generated --------------------------
 check_statcompiler <- function(path, country, display_csv, n_rounds = 5) {
-  sc <- read_statcompiler(path)
-  cat("StatCompiler file:", basename(path), "\n")
-  cat("Citation in file: ", if (is.na(attr(sc, "citation"))) "NOT FOUND" else attr(sc, "citation"), "\n")
-  if (is.na(attr(sc, "citation"))) warning("No citation row found. The source line will be generic.")
+  sc <- read_survey_sources(path)
+  cat("Survey file(s):", attr(sc, "file"), "\n")
+  cat("Citation(s): ", if (all(is.na(attr(sc, "citation")))) "NOT FOUND" else paste(attr(sc, "citation"), collapse = " | "), "\n")
+  if (all(is.na(attr(sc, "citation")))) warning("No citation row found. The source line will be generic.")
   if (any(is.na(sc$Year))) warning("Some survey labels do not start with a year: ",
                                    paste(unique(sc$Survey[is.na(sc$Year)]), collapse = ", "))
   countries <- unique(sc$Country)
@@ -148,17 +201,17 @@ survey_table <- function(path, country, display_csv, n_rounds = 5) {
   suppressPackageStartupMessages(library(kableExtra))
   esc <- function(x) { x <- gsub("&", "&amp;", x, fixed = TRUE); x <- gsub("<", "&lt;", x, fixed = TRUE); gsub(">", "&gt;", x, fixed = TRUE) }
 
-  sc <- read_statcompiler(path)
+  sc <- read_survey_sources(path)
   cite <- attr(sc, "citation")
   sc <- sc[sc$Country == country, ]
-  if (nrow(sc) == 0) stop("'", country, "' not found in ", basename(path))
+  if (nrow(sc) == 0) stop("'", country, "' not found in ", attr(sc, "file"))
   disp <- .read_display(display_csv)
   disp <- disp[disp$Show != "no", ]
   rounds <- .pick_rounds(sc, disp, n_rounds)
 
   # keep indicators to be shown that are in the file, in the DET list's order
   disp <- disp[.key(disp$Indicator) %in% .key(sc$Indicator), ]
-  if (nrow(disp) == 0) stop("No indicators to show for ", country, " in ", basename(path))
+  if (nrow(disp) == 0) stop("No indicators to show for ", country, " in ", attr(sc, "file"))
   .check_groups(disp)
 
   fmt1 <- function(v, unit) if (unit == "%") sprintf("%.1f", v) else format(round(v, 1), nsmall = 0, trim = TRUE)
@@ -185,8 +238,9 @@ survey_table <- function(path, country, display_csv, n_rounds = 5) {
 
   # The DHS Program's own recommended citation, taken exactly as the export gives it
   # (ICF, year. The DHS Program STATcompiler. Funded by USAID. URL. Accessed date).
-  src <- if (is.na(cite)) "The DHS Program STATcompiler. http://www.statcompiler.com." else esc(trimws(cite))
-  src <- sub("([^.])$", "\\1.", src)
+  src <- if (all(is.na(cite))) "The DHS Program STATcompiler. http://www.statcompiler.com." else
+    paste(sub("([^.])$", "\\1.", esc(trimws(cite))), collapse = " ")
+  src <- sub("https://api.dhsprogram.com", "<a href='https://api.dhsprogram.com'>api.dhsprogram.com</a>", src, fixed = TRUE)
   src <- sub("http://www.statcompiler.com", "<a href='http://www.statcompiler.com'>www.statcompiler.com</a>", src, fixed = TRUE)
   note <- paste0("<p class='det-source'><strong>Source:</strong> ", src, " ",
                  "Confidence intervals are shown for prevalence and mortality. ",

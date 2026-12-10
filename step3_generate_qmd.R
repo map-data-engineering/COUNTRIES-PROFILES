@@ -49,15 +49,21 @@ sc_file       <- pick_one("^STATcompilerExport.*\\.xlsx$", "StatCompiler export 
 profile_path   <- file.path(sub_dir, profile_file)
 epi_table_path <- file.path(sub_dir, epi_file)
 sc_path        <- file.path(sub_dir, sc_file)
+# Optional: raw DHS Program API download(s) for indicators the export lacks, saved unedited
+# as dhs_api_<slug>_<yyyymmdd>.csv. Where both give a value, the StatCompiler export wins.
+api_files      <- list.files(sub_dir, pattern = "^dhs_api_.*\\.csv$")
+sc_path        <- c(sc_path, file.path(sub_dir, api_files))
 
 # Paths as seen from INSIDE countries/, where the generated .qmd lives and runs
 images_rel_path    <- paste0("../submissions/", slug, "/Images/")
 epi_table_rel_path <- paste0("../submissions/", slug, "/", epi_file)
-sc_rel_path        <- paste0("../submissions/", slug, "/", sc_file)
+sc_rel_path        <- paste0("../submissions/", slug, "/", c(sc_file, api_files))
 
 cat("Profile:    ", profile_path, "\n")
 cat("Epi table:  ", epi_table_path, "\n")
-cat("StatCompiler:", sc_path, " (raw file, read only)\n\n")
+cat("StatCompiler:", sc_path[1], " (raw file, read only)\n")
+if (length(api_files)) cat("DHS API:     ", paste(api_files, collapse = ", "), " (raw download, read only)\n")
+cat("\n")
 
 # ---------- 3. Check the epi table before using it ----------
 epi_check <- read.xlsx(epi_table_path, sheet = "Data")
@@ -336,12 +342,14 @@ survey_template <- r"---(
 #| echo: false
 #| message: false
 source("../R/statcompiler.R")
-survey_table("@@SC@@", "@@COUNTRY@@", "../config/display_survey.csv", n_rounds = @@ROUNDS@@)
+survey_table(@@SC@@, "@@COUNTRY@@", "../config/display_survey.csv", n_rounds = @@ROUNDS@@)
 ```
 )---"
 make_survey_chunk <- function() {
   out <- survey_template
-  out <- gsub("@@SC@@", sc_rel_path, out, fixed = TRUE)
+  sc_arg <- if (length(sc_rel_path) == 1) paste0('"', sc_rel_path, '"') else
+    paste0("c(", paste0('"', sc_rel_path, '"', collapse = ", "), ")")
+  out <- gsub("@@SC@@", sc_arg, out, fixed = TRUE)
   out <- gsub("@@COUNTRY@@", country_name, out, fixed = TRUE)
   out <- gsub("@@ROUNDS@@", as.character(survey_rounds), out, fixed = TRUE)
   out
@@ -700,7 +708,9 @@ writeLines(final_qmd, output_path, useBytes = TRUE)
 cat("Wrote", output_path, "\n")
 cat("Section 2 table read from epi table: Types = KCI\n")
 if (use_dhis2) cat("Section 6a table read from epi table: Types = DHIS2, Year =", dhis2_year, ", arranged by", display_path, "\n") else cat("Section 6a: researcher's own table kept (no DHIS2 rows).\n")
-cat("Section 6b table read from the raw StatCompiler file:", sc_file, ", most recent", survey_rounds, "rounds\n")
+cat("Section 6b table read from the raw StatCompiler file:", sc_file,
+    if (length(api_files)) paste("plus DHS API file(s):", paste(api_files, collapse = ", ")),
+    ", most recent", survey_rounds, "rounds\n")
 cat("Path baked into the chunks (should start with '../'):", epi_table_rel_path, "\n")
 if (any(fig_ok)) cat("Script-built figures in this page:", paste(fig_rows$fig_id[fig_ok], collapse = ", "), "\n")
 if (use_res || use_refs) {
