@@ -1,0 +1,560 @@
+---
+title: "Madagascar Malaria Epidemiology Summary"
+format: html
+anchor-sections: true
+---
+
+```{r}
+#| include: false
+with_root <- function(expr) { old <- setwd(".."); on.exit(setwd(old)); expr }
+with_root({
+  source("R/text_utils.R")
+  source("R/fig_admin_map.R")
+  source("R/fig_timeline.R")
+  source("R/fig_health_system.R")
+  source("R/fig_facility_map.R")
+  source("R/fig_facility_rank.R")
+  source("R/sec10_vector_profile.R")
+  source("R/references.R")
+})
+```
+
+## 1. Introduction
+
+Madagascar, an island in the Indian Ocean within the WHO African Region, had a population of 30.8 million in 2024, all of it at risk of malaria (WHO, 2025). Malaria transmission varies across the island: 85.6% of the population (26.4 million people) live in high-transmission areas and 14.4% in low-transmission areas. No part of the island is malaria-free, and *Plasmodium falciparum* accounts for all reported cases (WHO, 2025).
+
+Transmission is highest along the eastern and western coasts and generally lower in the central highlands and south, although outbreaks occur. It is year-round on the eastern coast and lasts approximately six months annually on the western coast (Howes et al., 2016; PNLP, 2023). Studies have also documented transmission in Mampikony and Makira (Rice et al., 2016; Kołodziej et al., 2025).
+
+Reported malaria incidence increased between 2018 and 2021, followed by a further estimated increase between 2022 and 2023 (Ramboarina et al., 2026). Madagascar also contributed substantially to the global increase in estimated cases between 2023 and 2024 (WHO, 2025).
+
+Studies indicate that metabolic resistance is more prominent than target-site kdr mutations in *Anopheles gambiae* s.l., while An. mascarensis remains susceptible (Rakotoson et al., 2017; Ramboarina et al., 2026).
+
+---
+
+
+
+## 2. Summary Statistics
+
+**Table 1:** Statistical summary of Madagascar.
+
+---
+
+
+```{r}
+#| echo: false
+#| message: false
+suppressPackageStartupMessages({ library(dplyr); library(openxlsx); library(kableExtra) })
+
+epi_data <- read.xlsx("../submissions/madagascar/epi_table_madagascar.xlsx", sheet = "Data")
+
+esc <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+
+# Whole numbers get thousands separators; decimals get one decimal place;
+# words (for example a city) are left as they are.
+fmt <- function(v) {
+  n <- suppressWarnings(as.numeric(v))
+  out <- as.character(v)
+  whole <- !is.na(n) & abs(n - round(n)) < 1e-9
+  dec <- !is.na(n) & !whole
+  out[whole] <- formatC(n[whole], format = "f", digits = 0, big.mark = ",")
+  out[dec] <- formatC(round(n[dec], 1), format = "f", digits = 1, big.mark = ",")
+  out
+}
+
+tbl <- epi_data %>%
+  filter(Types == "KCI", Country == "Madagascar")
+
+tbl <- tbl %>%
+  transmute(
+    Indicator = esc(Metric),
+    Value = fmt(Value),
+    Unit = ifelse(Unit == "text", "", esc(Unit)),
+    Year = as.character(Year),
+    Source = ifelse(is.na(Link) | Link == "", esc(Source),
+                    paste0("<a href='", Link, "'>", esc(Source), "</a>")),
+    `Retrieved via` = esc(Retrieved_via)
+  ) %>%
+  mutate(across(everything(), ~ ifelse(is.na(.x), "", .x)))
+tbl <- tbl %>% select(-`Retrieved via`)
+kbl(tbl, escape = FALSE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = TRUE, font_size = 13) %>%
+  row_spec(0, bold = TRUE, background = "#1F3A5F", color = "white") %>%
+  column_spec(1, bold = TRUE)
+```
+
+
+
+
+## 3. Administrative Boundaries
+
+Madagascar is divided into regions (*faritra*, Admin 1), districts (*distrika*,
+Admin 2), communes (*kaominina*, Admin 3) and *fokontany* (Admin 4), of which 
+there are 24, 119, 1693 and 18,251 respectively. Health planning does not use 
+the administrative districts: the National Malaria Control Programme works on 
+114 health districts, and it is these that carry the stratification and the 
+intervention packages (PNLP, 2023). Every dataset mapped in this profile 
+reports on 22 regions, because Vatovavy-Fitovinany was split in 2021 and 
+Ambatosoa was created in 2025, after the surveys and the facility inventory 
+were collected.
+
+```{r}
+#| include: false
+txt_admin_map <- with_root(fig_admin_map_text("madagascar"))
+```
+
+```{r}
+#| label: fig-admin-map
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_admin_map$caption
+#| fig-width: 9
+#| fig-height: 6.5
+with_root(fig_admin_map("madagascar"))
+```
+
+**Source:** `r italicise_species(txt_admin_map$source)`
+
+
+---
+
+
+
+## 4. Malaria Situation
+
+WHO estimated 8,200,000 malaria cases and 20,900 deaths in Madagascar in 2024, 
+an estimated incidence of 255 per 1,000 population at risk (WHO, 2025). 
+The national programme reported 3,900,000 confirmed cases and 564 deaths 
+in the same year, so routine reporting captures 47.6% of estimated cases and 
+2.7% of estimated deaths (WHO, 2025). Part of that difference is care sought 
+outside reporting facilities: a study in four sites found that the usual
+response to fever is self-medication or recourse to traditional caregivers 
+(Mattern et al., 2016), and an analysis in Ifanadiana district that adjusted
+for rapid diagnostic test stock-outs and distance to care estimated that passive
+surveillance missed about four in every five cases (Hyde et al., 2021). 
+Deaths are harder still, because Madagascar has no complete national 
+death registration. Reported incidence more than doubled between 2018 and 2021, 
+from 36.9 to 81.3 per 1,000 (PNLP, 2023).
+
+---
+
+
+
+## 5. History of Malaria
+
+Malaria was eliminated from the Central Highlands by 
+an eradication campaign that ran from 1949, and returned after control
+was relaxed, with the epidemic of 1984 to 1987 the deadliest (Rabarijaona et al., 2006).
+The programme was rebuilt through the 2000s with free nets from 2004, free 
+diagnosis and artemisinin-based combination therapy from 2006, and 
+artesunate-amodiaquine as first-line treatment from 2009; the 2009 
+political crisis marks the point at which that progress reversed. 
+The current mix is mass net campaigns, indoor residual spraying in the Central 
+Highlands and part of the east coast, intermittent preventive treatment in 
+pregnancy, community case management and a first phase of the RTS,S vaccine 
+planned for five districts. The National Malaria Strategic Plan 2023-2027 sets 
+targets against a 2021 baseline: cut mortality by 98%, cut incidence by 50%, 
+and eliminate malaria in 90% of the 9 districts already below 1 case per
+1,000 (PNLP, 2023).
+
+```{r}
+#| include: false
+txt_timeline <- with_root(fig_timeline_text("madagascar"))
+```
+
+```{r}
+#| label: fig-timeline
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_timeline$caption
+#| fig-width: 12
+#| fig-height: !expr with_root(fig_timeline_height("madagascar"))
+with_root(fig_timeline("madagascar"))
+```
+
+**Source:** `r italicise_species(txt_timeline$source)`
+
+```{r}
+#| echo: false
+#| results: asis
+cat("<details><summary>Timeline sources</summary>\n\n")
+print(knitr::kable(with_root(timeline_sources("madagascar"))))
+cat("\n\n</details>\n")
+```
+
+
+---
+
+
+
+## 6. Malaria Indicator Summary
+
+### 6a. DHIS2-derived indicators
+
+Test positivity rose from 42.1% in 2018 to 51.2% in 2021 and the strategic plan
+reports that it exceeded 60% in high-incidence areas (PNLP, 2023). Positivity 
+rising alongside reported cases is consistent with a growing burden, although
+changes in testing and reporting may also affect it. Reporting completeness is
+the main limitation: only 60 to 75% of health facility reports reached central 
+level each month over 2010 to 2015, and no more recent measure has been 
+published (Howes et al., 2016).
+
+**Table 2:** Malaria indicators from routine reporting, Madagascar, 2021.
+
+
+
+```{r}
+#| echo: false
+#| message: false
+suppressPackageStartupMessages({ library(dplyr); library(openxlsx); library(kableExtra) })
+
+epi_data <- read.xlsx("../submissions/madagascar/epi_table_madagascar.xlsx", sheet = "Data")
+disp <- read.csv("../config/display_dhis2.csv", stringsAsFactors = FALSE, na.strings = "")
+
+esc <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+fmt <- function(v) {
+  n <- suppressWarnings(as.numeric(v))
+  out <- as.character(v)
+  whole <- !is.na(n) & abs(n - round(n)) < 1e-9
+  dec <- !is.na(n) & !whole
+  out[whole] <- formatC(n[whole], format = "f", digits = 0, big.mark = ",")
+  out[dec] <- formatC(round(n[dec], 1), format = "f", digits = 1, big.mark = ",")
+  out
+}
+key <- function(x) tolower(trimws(x))
+
+d <- epi_data %>%
+  filter(Types == "DHIS2", Country == "Madagascar", as.character(Year) == "2021")
+
+# Group, label and order come from the display list. Anything not on the
+# list goes to the end under 'Other'; rows marked 'hidden' are left out.
+pos <- match(key(d$Metric), key(disp$Metric))
+d$Group <- ifelse(is.na(pos), "Other", disp$Group[pos])
+d$Label <- ifelse(is.na(pos) | is.na(disp$Label[pos]), d$Metric, disp$Label[pos])
+d$Order <- ifelse(is.na(pos), 1e6 + seq_len(nrow(d)), pos)
+d <- d[d$Group != "hidden", ]
+group_levels <- unique(c(disp$Group[disp$Group != "hidden"], "Other"))
+d <- d[order(match(d$Group, group_levels), d$Order), ]
+
+# One shared source? Then say it once under the table.
+base <- trimws(sub(",?\\s*Table\\s+\\d+\\s*$", "", d$Source))
+ref  <- ifelse(grepl("Table\\s+\\d+\\s*$", d$Source), sub("^.*(Table\\s+\\d+)\\s*$", "\\1", d$Source), "")
+lnk  <- ifelse(is.na(d$Link), "", d$Link)
+one_source <- length(unique(base)) == 1 && length(unique(lnk)) == 1 &&
+  length(unique(d$Retrieved_via)) == 1
+
+tbl <- data.frame(Indicator = esc(d$Label), Value = fmt(d$Value),
+                  Unit = ifelse(d$Unit == "text", "", esc(d$Unit)),
+                  stringsAsFactors = FALSE)
+if (one_source) {
+  if (any(ref != "")) tbl$`Table in source` <- ref
+} else {
+  tbl$Source <- ifelse(lnk == "", esc(d$Source), paste0("<a href='", lnk, "'>", esc(d$Source), "</a>"))
+  tbl$`Retrieved via` <- esc(d$Retrieved_via)
+}
+tbl[is.na(tbl)] <- ""
+
+idx <- table(factor(d$Group, levels = unique(d$Group)))
+k <- kbl(tbl, escape = FALSE) %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = TRUE, font_size = 13) %>%
+  row_spec(0, bold = TRUE, background = "#1F3A5F", color = "white") %>%
+  pack_rows(index = setNames(as.integer(idx), names(idx)),
+            label_row_css = "background-color: #EEF2F7; color: #1F3A5F; font-weight: 600;")
+
+note <- ""
+if (one_source) {
+  src <- if (lnk[1] == "") esc(base[1]) else paste0("<a href='", lnk[1], "'>", esc(base[1]), "</a>")
+  note <- paste0("<p class='det-source'><strong>Source:</strong> ", src, " (2021 data). Retrieved via: ",
+                 esc(d$Retrieved_via[1]), ".",
+                 if (any(ref != "")) " The column 'Table in source' gives the table number in the source report, not a table on this page." else "",
+                 "</p>")
+}
+knitr::asis_output(paste0(as.character(k), note))
+```
+
+### 6b. Survey-derived indicators
+
+Prevalence in children aged 6 to 59 months by rapid diagnostic test was 7.5% in
+the 2021 DHS, against 5.1% in the 2016 MIS and 10.0% in the 2013 MIS, so the 
+national figure has moved without a clear direction. Net indicators fell over 
+the same period: the share of the population sleeping under an insecticide-treated
+net the previous night was 68.2% in the 2016 MIS and 48.8% in the 2021 DHS, 
+while the share of existing nets that were used stayed above 77%, so the fall 
+is in access rather than willingness to use. Intermittent preventive treatment 
+in pregnancy improved, with three or more doses of SP reaching 31.0% in the 2021 DHS 
+against 10.6% in the 2016 MIS.
+
+**Table 3:** Malaria survey indicators, Madagascar, DHS and MIS rounds 2008-09 to 2021.
+
+---
+
+
+```{r}
+#| echo: false
+#| message: false
+source("../R/statcompiler.R")
+survey_table(c("../submissions/madagascar/STATcompilerExport20261123_7217.xlsx", "../submissions/madagascar/dhs_api_madagascar_20261210.csv"), "Madagascar", "../config/display_survey.csv", n_rounds = 5)
+```
+
+
+
+
+## 7. Health System
+
+The health system has four levels. At national level the Ministère de la Santé
+Publique sets policy and runs the university hospitals (*Centre Hospitalier Universitaire*, CHU).
+Each of the 22 regions has a regional health directorate and a regional 
+referral hospital (*Centre Hospitalier de Référence Régionale*, CHRR). 
+Each health district has a district health service and a district hospital (*Centre Hospitalier de Référence de District*, CHRD),
+with health centres (*Centre de Santé de Base*, CSB II) and health posts (CSB I)
+below it, and these are where uncomplicated malaria is diagnosed and treated. 
+Below the facility network, community health volunteers test and treat uncomplicated 
+malaria in the *fokontany*.
+
+```{r}
+#| include: false
+txt_health_system <- with_root(fig_health_system_text("madagascar"))
+```
+
+```{r}
+#| label: fig-health-system
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_health_system$caption
+#| fig-width: 12.4
+#| fig-height: !expr with_root(fig_health_system_height("madagascar"))
+with_root(fig_health_system("madagascar"))
+```
+
+**Source:** `r italicise_species(txt_health_system$source)`
+
+
+### Community health workers (CHWs)
+
+Community health volunteers carry rapid diagnostic tests and artemisinin-based combination therapy and report into the routine system; community-level reporting accounted for 451,600 of the confirmed cases in 2024 (WHO, 2025). The strategic plan adopted community-based intermittent preventive treatment in pregnancy in 2023 (PNLP, 2023).
+
+### Geographic location of health facilities
+
+```{r}
+#| echo: false
+#| results: asis
+#| message: false
+#| warning: false
+cat(with_root(facility_text_map("madagascar")))
+```
+
+```{r}
+#| include: false
+txt_facility_map <- with_root(fig_facility_map_text("madagascar"))
+```
+
+```{r}
+#| label: fig-facility-map
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_facility_map$caption
+#| fig-width: 9
+#| fig-height: 7
+with_root(fig_facility_map("madagascar"))
+```
+
+**Source:** `r italicise_species(txt_facility_map$source)`
+
+
+```{r}
+#| echo: false
+#| results: asis
+#| message: false
+#| warning: false
+cat(with_root(facility_text_rank("madagascar")))
+```
+
+```{r}
+#| include: false
+txt_facility_rank <- with_root(fig_facility_rank_text("madagascar"))
+```
+
+```{r}
+#| label: fig-facility-rank
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_facility_rank$caption
+#| fig-width: 9
+#| fig-height: !expr with_root(fig_facility_rank_height("madagascar"))
+with_root(fig_facility_rank("madagascar"))
+```
+
+**Source:** `r italicise_species(txt_facility_rank$source)`
+
+
+---
+
+
+
+## 8. Stratification Maps / SNT
+
+The National Malaria Strategic Plan 2023-2027 stratifies all 114 health districts into 4 levels, DNRS1 to DNRS4, and assigns a different intervention package to each (PNLP, 2023). The stratification is built on reported incidence per 1,000 at district level, and it replaces an earlier approach in which interventions were applied uniformly across the country. Indoor residual spraying and next-generation nets are reserved for the districts with proven resistance and the highest transmission.
+
+![Subnational tailoring strata DNRS1 to DNRS4 across the 114 health districts, with the number of districts in each stratum, 2023 to 2027.](../submissions/madagascar/Images/madagascar_snt_stratification.png){#fig-r1}
+
+::: {.det-source}
+**Source:** Programme National de Lutte contre le Paludisme, 2023, Plan Stratégique National de lutte contre le paludisme 2023-2027, stratification pages 29 to 30 and district list Annexe 7. https://mesamalaria.org/resource-hub/national-malaria-strategic-plan-nmsp-of-madagascar-2023-2027/
+:::
+
+
+---
+
+
+
+## 9. Environment and Seasonality
+
+Transmission follows four bioclimatic *faciès* that the national programme uses 
+to describe the country, with a fifth class for the highland fringes (*marges*) where the Central Highlands meet the coasts. The east coast is equatorial with perennial transmission; 
+the west is tropical with roughly six months of transmission from October to April;
+the Central Highlands above 1,000 metres are an epidemic-prone zone where
+transmission is unstable; and the far south is sub-desert with episodic transmission 
+tied to rainfall (PNLP, 2023). Rainfall sets the timing in the west and the south, 
+while the east is warm and wet enough year-round for the thermal and water
+constraints on the vector to be rarely binding. Cyclones are the main 
+extreme weather event, and they interrupt services and displace people 
+during the transmission season.
+
+![The four bioclimatic transmission *faciès* and the highland fringes across the 114 health districts, with the number of districts in each, and the transmission pattern of each.](../submissions/madagascar/Images/madagascar_transmission_facies.png){#fig-r2}
+
+::: {.det-source}
+**Source:** Programme National de Lutte contre le Paludisme, 2023, Plan Stratégique National de lutte contre le paludisme 2023-2027, Annexe 6 page 85 and Annexe 7. https://mesamalaria.org/resource-hub/national-malaria-strategic-plan-nmsp-of-madagascar-2023-2027/
+:::
+
+
+---
+
+
+
+## 10. Vector Profile
+
+The primary vectors are *Anopheles gambiae* sensu lato, *An. funestus*, *An. arabiensis* and *An. mascarensis*; the last is endemic to Madagascar and the Comoros Archipelago, is the main vector on the east and south-east coasts, and may be a complex of sibling species (Goupeyou-Youmsi et al., 2026). *An. coustani* is reported as widespread and *An. squamosus* is emerging in the south-east, and biting in the 2018 Farafangana outbreak was predominantly outdoors, which limits what nets and indoor spraying can reach (Ramboarina et al., 2026). National monitoring over 2020 to 2024 confirmed pyrethroid resistance at 13 of 37 sites, 35.1%, in *An. gambiae* s.l., with no resistance found to organophosphates at 33 sites or to neonicotinoids at 14, and pyrethroids remained in use for vector control throughout (WHO, 2025). Resistance is metabolic rather than target-site: no *kdr* or *ace-1R* mutation has been detected, and piperonyl butoxide restores susceptibility (Rakotoson et al., 2017).
+
+```{r}
+#| include: false
+txt_vectors <- with_root(fig_vectors_text("madagascar"))
+```
+
+```{r}
+#| label: fig-vectors
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_vectors$caption
+#| fig-width: 11
+#| fig-height: !expr with_root(fig_vectors_height("madagascar"))
+with_root(fig_vectors("madagascar"))
+```
+
+**Source:** `r italicise_species(txt_vectors$source)`
+
+
+### Vector and parasite species
+
+All reported malaria in Madagascar is caused by *Plasmodium falciparum* (WHO, 2025). The vector species are described above, and Table 4 summarises the parasite and vector facts.
+
+**Table 4:** Vector and parasite species summary.
+
+```{r}
+#| echo: false
+#| message: false
+suppressPackageStartupMessages(library(kableExtra))
+kableExtra::kbl(with_root(tbl_vector_summary("madagascar")), format = "html", escape = FALSE, align = "l") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = TRUE, font_size = 13) %>%
+  row_spec(0, bold = TRUE, background = "#1F3A5F", color = "white") %>%
+  column_spec(1, bold = TRUE)
+```
+
+At Tsararano in Marovoay district, piperonyl butoxide restored full susceptibility of *An. funestus* to permethrin and bendiocarb, and cytochrome P450 and alpha-esterase activity were raised against the susceptible reference strain, which points to metabolic resistance in this species as well (Rakotondranaivo et al., 2018).
+
+**Table 5:** Insecticide susceptibility of malaria vectors, Madagascar, 2013–2024.
+
+```{r}
+#| echo: false
+#| message: false
+suppressPackageStartupMessages(library(kableExtra))
+kableExtra::kbl(with_root(tbl_susceptibility("madagascar")), format = "html", escape = FALSE, align = "l") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = TRUE, font_size = 13) %>%
+  row_spec(0, bold = TRUE, background = "#1F3A5F", color = "white")
+```
+
+---
+
+
+
+## 11. References
+
+```{r}
+#| echo: false
+#| results: asis
+cat(with_root(render_references("madagascar", c("boundaries", "facilities", "vectors"))), sep = "\n")
+```
+
+
+
+
+## Abbreviations
+
+| Abbreviation | Meaning |
+|---|---|
+| ACT | Artemisinin-based combination therapy |
+| AL | Artemether-lumefantrine |
+| AQ | Amodiaquine |
+| AS | Artesunate |
+| BNGRC | Bureau National de Gestion des Risques et des Catastrophes (national disaster management office) |
+| CHRD | Centre Hospitalier de Référence de District (district referral hospital) |
+| CHRR | Centre Hospitalier de Référence Régionale (regional referral hospital) |
+| CHU | Centre Hospitalier Universitaire (university hospital) |
+| CHW | Community health worker |
+| CI | Confidence interval |
+| COD | Common Operational Dataset |
+| COVID-19 | Coronavirus disease 2019 |
+| CSB | Centre de Santé de Base (basic health centre: CSB I health post, CSB II health centre) |
+| DDT | Dichlorodiphenyltrichloroethane |
+| DHIS2 | District Health Information Software 2 |
+| DHS | Demographic and Health Survey |
+| DNRS | Strata of the subnational tailoring in the National Malaria Strategic Plan 2023-2027 (DNRS1 to DNRS4). Full form to be confirmed by the researcher. |
+| DRSP | Direction Régionale de la Santé Publique (regional health directorate) |
+| EDS-MICS | Enquête Démographique et de Santé et à Indicateurs Multiples (the 2021 DHS) |
+| GPS | Global Positioning System |
+| IPTp | Intermittent preventive treatment of malaria in pregnancy |
+| IRS | Indoor residual spraying |
+| ITN | Insecticide-treated net |
+| KEMRI | Kenya Medical Research Institute |
+| MAP | Malaria Atlas Project |
+| MIS | Malaria Indicator Survey |
+| OCHA | United Nations Office for the Coordination of Humanitarian Affairs |
+| PBO | Piperonyl butoxide |
+| PCR | Polymerase chain reaction |
+| PMI | US President's Malaria Initiative |
+| PNLP | Programme National de Lutte contre le Paludisme (National Malaria Control Programme) |
+| PSN | Plan Stratégique National (National Strategic Plan) |
+| RDT | Rapid diagnostic test |
+| RTS,S | RTS,S/AS01 malaria vaccine |
+| SDSP | Service de District de la Santé Publique (district health service) |
+| SMC | Seasonal malaria chemoprevention |
+| SNT | Subnational tailoring |
+| SP | Sulfadoxine-pyrimethamine |
+| UN | United Nations |
+| UNICEF | United Nations Children's Fund |
+| USD | United States dollar |
+| WHO | World Health Organization |
+| WMR | World Malaria Report |
+
