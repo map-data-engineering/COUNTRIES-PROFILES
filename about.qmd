@@ -2,48 +2,76 @@
 title: "About this platform"
 ---
 
-Malaria Country Profiles is built by the MAP Data Engineering Team (DET)
-to give malaria modelers a fast, standardized starting point before they
-build a model for a given country.
+Malaria Country Profiles gives malaria modelers and country teams a fast, standardized starting point before they build a model or plan work for a given country. It is built by the Data Engineering Team (DET) at the Malaria Atlas Project (MAP), Dar Node, Ifakara Health Institute.
 
-Every profile — regardless of which country team wrote it — follows the
-same source-backed template: 11 sections covering administrative
-boundaries, the malaria situation, history, indicator summaries, the
-health system, stratification/SNT, environment, vector profile, and
-references. That consistency is the point: you can move from one
-country's profile to another and know exactly where to find what you
-need.
+## Who this is for
 
-## How profiles are built
+- **Modelers** who need to know what data exists for a country, at what resolution, and where it came from.
+- **Country and programme teams** who want one place that shows the full malaria picture.
+- **New team members** who need context on a country before they start working on it.
 
-Country teams complete a shared submission template — a filled-in
-content file plus an epi table and supporting exports — and hand it to
-DET, who format it into the page you're reading.
+## What you get in every profile
 
-See [Data Sources](data-sources.qmd) for what feeds the template itself,
-or [Help](help.qmd) if you're submitting a profile and have a question.
+Every profile follows the same 11 sections, so you can move from one country to another and know where to find what you need.
 
-## What's in each country profile?
+| Section | What it answers |
+|---|---|
+| Introduction | What this profile covers and how current it is |
+| Summary Statistics | Headline population and malaria figures at a glance |
+| Admin Boundaries | The administrative units used, and which boundary source |
+| Malaria Situation | Burden, trends and transmission patterns |
+| History | Timeline of control policy, interventions and programme milestones |
+| Indicator Summary | Survey and routine indicators over time, with confidence intervals |
+| Health System | How care is organized, from community level to hospitals |
+| Stratification / SNT | How the country classifies areas by risk and targets interventions |
+| Environment | Climate and land drivers of transmission |
+| Vector Profile | Main vector species, their distribution and insecticide resistance |
+| References | Every source used, with links |
 
-Every profile follows the same 11 sections, built from the DET
-submission template.
+## How we choose and show numbers
 
-```{=html}
-<section class="sections-strip">
-  <div class="sections-strip-inner">
-    <div class="sections-chip-row">
-      <div class="section-chip"><span class="chip-icon" style="background:#eef2ff;color:#4f46e5;">📝</span>Introduction</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#eff6ff;color:#2563eb;">📊</span>Summary Statistics</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#ecfeff;color:#0891b2;">🗺️</span>Admin Boundaries</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fff1f2;color:#e11d48;">🦟</span>Malaria Situation</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fff7ed;color:#c2410c;">📜</span>History</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fefce8;color:#a16207;">📈</span>Indicator Summary</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f0fdf4;color:#15803d;">🏥</span>Health System</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f5f3ff;color:#6d28d9;">🧭</span>Stratification / SNT</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#ecfdf5;color:#059669;">🌦️</span>Environment</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#fdf2f8;color:#be185d;">🧬</span>Vector Profile</div>
-      <div class="section-chip"><span class="chip-icon" style="background:#f1f5f9;color:#475569;">🔗</span>References</div>
-    </div>
-  </div>
-</section>
-```
+These rules apply to all countries, so profiles can be compared.
+
+1. **Headline figures use the most recent WHO estimate.** Routine surveillance (DHIS2) data appears only in the health-system and routine-data section, and is labelled as such.
+2. **One population source and year per profile.** This keeps rates consistent from section to section.
+3. **Each indicator appears once.** If two sources disagree, we show the chosen source and explain the choice.
+4. **Every table and figure carries a source line.** A dash means the indicator was not measured in that survey.
+5. **Survey indicators come from the DHS Program STATcompiler,** and we cite it in the form the DHS Program recommends.
+
+## How profiles are built and checked
+
+1. A country team fills in a shared submission template: a content file, an epidemiology workbook and supporting exports.
+2. The DET runs automated checks for missing entries, missing references and unsourced rows, then generates the page.
+3. A researcher from the country team reviews the draft, then a senior MAP reviewer signs it off.
+4. The page is published, and the version date is shown at the top of the profile.
+
+New to this? See **Data Sources** for what feeds the template, and **Help** if you are submitting a profile.
+
+## Data sources at a glance
+
+- WHO World Malaria Report (burden estimates, funding, policy)
+- DHS Program STATcompiler and national surveys (coverage and prevalence)
+- National routine reporting through DHIS2 (health-system data)
+- MAP modelled surfaces and published vector distribution maps (vectors and environment)
+- National strategic plans, Global Fund and PMI documents (policy and history)
+
+The full list, with versions and dates, is on the **Data Sources** page.
+
+## Limits you should know about
+
+- Profiles summarize published and submitted evidence. They do not replace the original sources.
+- Data years differ between sections. The year is always stated beside the figure.
+- Modelled surfaces, for example vector distributions, show long-term patterns, not a single year.
+- Some indicators are not available for every country. We show these as gaps rather than filling them in.
+
+## How to cite
+
+ MAP Data Engineering Team. *Malaria Country Profiles: [Country]*. Malaria Atlas Project, Dar Node, Ifakara Health Institute. [[Year]]. Available at: https://map-data-engineering.github.io/COUNTRIES-PROFILES/
+
+## Updates and corrections
+
+Profiles are reviewed  once a year. If you spot an error or have newer data, contact [[email to be provided]].
+
+## Acknowledgements
+
+Country profile content was prepared by country researchers and reviewed by senior management team. [[ADD FUNDERS AND PARTNER LOGOS]]

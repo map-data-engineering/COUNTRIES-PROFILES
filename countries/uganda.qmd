@@ -1,0 +1,577 @@
+---
+title: "Uganda Malaria Epidemiology Summary"
+format: html
+anchor-sections: true
+---
+
+```{r}
+#| include: false
+with_root <- function(expr) { old <- setwd(".."); on.exit(setwd(old)); expr }
+with_root({
+  source("R/text_utils.R")
+  source("R/fig_admin_map.R")
+  source("R/fig_timeline.R")
+  source("R/fig_health_system.R")
+  source("R/fig_facility_map.R")
+  source("R/fig_facility_rank.R")
+  source("R/sec10_vector_profile.R")
+  source("R/references.R")
+})
+```
+
+## 1. Introduction
+
+<!-- YOU WRITE: 3 to 5 sentences. Where the country sits, population,
+     why malaria control matters here. -->
+
+Uganda is a landlocked East Afrian nation in the WHO African Region, bordered by Kenya, South Sudan, the Democratic Republic of the Congo, Rwanda, and Tanzania. With a population of approximately 45.9 million of 2024 (National Census, 2024) and 51.4 million of 2025 (World Bank projection, 2026), the entire country falls within high-transmission malaria zones (>1 case per 1,000 population), and *Plasmodium falciparum* accounts for essentially 100% of infections. Malaria control remains a national priority because the disease is Uganda's leading cause of morbidity and mortality driving an estimated 13.2 million cases and over 16,000 deaths annually (WHO, 2025), with the heaviest burden falling on children under five and pregnant women.
+
+---
+
+
+
+## 2. Summary Statistics
+
+<!-- YOU WRITE: nothing here.
+     DET BUILDS: the summary table from the Data tab (rows with Types = KCI). -->
+
+---
+
+
+```{r}
+#| echo: false
+#| message: false
+suppressPackageStartupMessages({ library(dplyr); library(openxlsx); library(kableExtra) })
+
+epi_data <- read.xlsx("../submissions/uganda/epi_table_uganda.xlsx", sheet = "Data")
+
+esc <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+
+# Whole numbers get thousands separators; decimals get one decimal place;
+# words (for example a city) are left as they are.
+fmt <- function(v) {
+  n <- suppressWarnings(as.numeric(v))
+  out <- as.character(v)
+  whole <- !is.na(n) & abs(n - round(n)) < 1e-9
+  dec <- !is.na(n) & !whole
+  out[whole] <- formatC(n[whole], format = "f", digits = 0, big.mark = ",")
+  out[dec] <- formatC(round(n[dec], 1), format = "f", digits = 1, big.mark = ",")
+  out
+}
+
+tbl <- epi_data %>%
+  filter(Types == "KCI", Country == "Uganda")
+
+tbl <- tbl %>%
+  transmute(
+    Indicator = esc(Metric),
+    Value = fmt(Value),
+    Unit = ifelse(Unit == "text", "", esc(Unit)),
+    Year = as.character(Year),
+    Source = ifelse(is.na(Link) | Link == "", esc(Source),
+                    paste0("<a href='", Link, "'>", esc(Source), "</a>")),
+    `Retrieved via` = esc(Retrieved_via)
+  ) %>%
+  mutate(across(everything(), ~ ifelse(is.na(.x), "", .x)))
+tbl <- tbl %>% select(-`Retrieved via`)
+kbl(tbl, escape = FALSE) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"),
+                full_width = TRUE, font_size = 13) %>%
+  row_spec(0, bold = TRUE, background = "#1F3A5F", color = "white") %>%
+  column_spec(1, bold = TRUE)
+```
+
+
+
+
+## 3. Administrative Boundaries
+
+<!-- YOU WRITE: 2 to 3 sentences. The administrative tiers, how many units at
+     each level, and which level is used for health planning. Tell DET the
+     local names of the levels (for example Admin 1 = Province, Admin 2 =
+     District) under "Anything else DET should know" at the end.
+     DET BUILDS: the administrative map from MAP boundary data. -->
+
+Uganda is a landlocked country in the Great Lakes region of East and Central Africa, located between latitudes 1.5°S and 4.2°N and longitudes 29.6°E and 35.0°E. It shares Lake Victoria with Kenya and Tanzania, and Lakes Albert and Edward with the Democratic Republic of Congo. Its total area is *241,550.7 km²*, with 43.6% agricultural land, 21.1% grassland, 15.3% open water, 8.2% bushland, 8.1% forest, 3.2% wetlands, and 0.6% built-up areas (UMRESP, 2023; UBOS, 2018). The climate is equatorial, moderated by an elevation of 1,200–1,600 m above sea level. Temperatures range from 20 to 30°C, and most of the country has two rainy seasons, a pattern that is shifting with climate change. Uganda is divided into 4 regions, 17 sub-regions, and 135 districts, 11 cities, 302 counties, 31 Municipalities, 2197 sub-counties, 10717 Parishes, and 71,227 villages (UBOS, 2026).
+
+
+```{r}
+#| include: false
+txt_admin_map <- with_root(fig_admin_map_text("uganda"))
+```
+
+```{r}
+#| label: fig-admin-map
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_admin_map$caption
+#| fig-width: 9
+#| fig-height: 6.5
+with_root(fig_admin_map("uganda"))
+```
+
+**Source:** `r italicise_species(txt_admin_map$source)`
+
+
+---
+
+
+
+## 4. Malaria Situation
+
+<!-- YOU WRITE: 3 to 5 sentences. Cases, deaths, share of regional or global
+     burden, recent trend and main threats. Cite as (WHO, 2025). -->
+
+In 2024, Uganda accounted for 4.7% of all malaria cases and 2.7% of all deaths worldwide (WHO, 2025). It is one of five countries (Nigeria, DRC, Ethiopia, and Mozambique) that together account for almost half of global cases. It is also one of the 11 High Burden to High Impact countries, which together carry 64% of the global malaria burden (WHO, 2025). Malaria accounts for an estimated 30–50% of outpatient visits and 15–20% of hospital admissions in Uganda (MoH, 2024). In 2024, the national programme reported 13.3 million cases, 12.7 million of them confirmed. WHO’s modelled estimate for the same year is 13.2 million cases and 16,204 deaths, compared with 2,793 malaria deaths recorded in health facilities in 2023 (WHO, 2025). Progress is uneven, reported confirmed cases fell 20% between 2023 and 2024, yet WHO’s estimated cases and deaths each rose about 1.5%, and estimated incidence has fallen only 8.5% since 2015. The main threats are resurgence where indoor spraying is withdrawn, as seen in northern Uganda after 2014. Other threats include mosquito resistance to pyrethroids, emerging partial artemisinin resistance in parasites, climate-driven epidemics (over 40 districts in 2021–22), and the health needs of more than 1.5 million refugees (WHO., 2025; PMI., 2023).
+
+---
+
+
+
+## 5. History of Malaria
+
+<!-- YOU WRITE: 3 to 5 sentences on the last 20 years: key interventions,
+     policy changes and the current intervention mix.
+     DET BUILDS: the timeline from the Timeline tab. Do not send a timeline image. -->
+
+Organised malaria control in Uganda began with a WHO–Ministry of Health eradication pilot in northern Kigezi (1959–64), which combined indoor residual spraying (IRS) using dichlorodiphenyltrichloroethane (DDT) with mass drug administration (MDA) and cut parasite prevalence in children from 16.6% to 0.3%; field trials of DDT, dieldrin and malathion in Masaka followed in the early 1960s (NMCP, 2013; Cullen & de Zulueta, 1964; Talisuna et al., 2015). These gains were lost during two decades of civil strife and war from the 1970s, which caused the health system to collapse, until the Ministry of Health set up a Malaria Control Unit in 1995 and raised it to a National Malaria Control Programme (NMCP) in 2001 (Dodge, 1986; MoH, 2014). First-line treatment moved from chloroquine to chloroquine plus sulfadoxine–pyrimethamine in 2000 and then to artemether–lumefantrine in 2004, while long-lasting insecticidal nets, expanded IRS, rapid diagnostic tests (RDT) under a 2011 test-before-treatment policy, and nationwide DHIS2 reporting from 2012 were scaled up (MoH., 2011; MoH., 2014; Kiberu et al., 2014). More recently, seasonal malaria chemoprevention was launched in Karamoja in 2022, and the R21/Matrix-M vaccine was introduced in 105 districts in April 2025 (FCU-GF, 2022; WHO AFRO, 2025). In April 2026, the Ministry of Health launched the Uganda Malaria Radication and Elimination Strategic Plan (UMRESP) 2026–2030, formally shifting the programme from control to elimination with a goal of zero malaria deaths by 2030 (MoH., 2026; NMED, 2026).
+
+```{r}
+#| include: false
+txt_timeline <- with_root(fig_timeline_text("uganda"))
+```
+
+```{r}
+#| label: fig-timeline
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_timeline$caption
+#| fig-width: 12
+#| fig-height: !expr with_root(fig_timeline_height("uganda"))
+with_root(fig_timeline("uganda"))
+```
+
+**Source:** `r italicise_species(txt_timeline$source)`
+
+```{r}
+#| echo: false
+#| results: asis
+cat("<details><summary>Timeline sources</summary>\n\n")
+print(knitr::kable(with_root(timeline_sources("uganda"))))
+cat("\n\n</details>\n")
+```
+
+
+---
+
+
+
+## 6. Malaria Indicator Summary
+
+### 6a. DHIS2-derived indicators
+
+<!-- YOU WRITE: 2 to 3 sentences interpreting the routine data (trend,
+     completeness, anything unusual). No table.
+     DET BUILDS: the table from the Data tab (rows with Types = DHIS2). -->
+
+The section presents malaria surveillance indicators reported through the District Health Information System 2 (DHIS2) up to 2022, as compiled in the U.S. President's Malaria Initiative (PMI) Uganda Malaria Profile. The indicators are all-cause outpatient consultations, suspected malaria cases, patients receiving a diagnostic test, confirmed and presumed malaria cases, malaria cases in children under five years, severe malaria cases, malaria deaths, and the number of community health workers (CHWs).
+
+
+
+```{r}
+#| echo: false
+#| message: false
+suppressPackageStartupMessages({ library(dplyr); library(openxlsx); library(kableExtra) })
+
+epi_data <- read.xlsx("../submissions/uganda/epi_table_uganda.xlsx", sheet = "Data")
+disp <- read.csv("../config/display_dhis2.csv", stringsAsFactors = FALSE, na.strings = "")
+
+esc <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+fmt <- function(v) {
+  n <- suppressWarnings(as.numeric(v))
+  out <- as.character(v)
+  whole <- !is.na(n) & abs(n - round(n)) < 1e-9
+  dec <- !is.na(n) & !whole
+  out[whole] <- formatC(n[whole], format = "f", digits = 0, big.mark = ",")
+  out[dec] <- formatC(round(n[dec], 1), format = "f", digits = 1, big.mark = ",")
+  out
+}
+key <- function(x) tolower(trimws(x))
+
+d <- epi_data %>%
+  filter(Types == "DHIS2", Country == "Uganda", as.character(Year) == "2022")
+
+# Group, label and order come from the display list. Anything not on the
+# list goes to the end under 'Other'; rows marked 'hidden' are left out.
+pos <- match(key(d$Metric), key(disp$Metric))
+d$Group <- ifelse(is.na(pos), "Other", disp$Group[pos])
+d$Label <- ifelse(is.na(pos) | is.na(disp$Label[pos]), d$Metric, disp$Label[pos])
+d$Order <- ifelse(is.na(pos), 1e6 + seq_len(nrow(d)), pos)
+d <- d[d$Group != "hidden", ]
+group_levels <- unique(c(disp$Group[disp$Group != "hidden"], "Other"))
+d <- d[order(match(d$Group, group_levels), d$Order), ]
+
+# One shared source? Then say it once under the table.
+base <- trimws(sub(",?\\s*Table\\s+\\d+\\s*$", "", d$Source))
+ref  <- ifelse(grepl("Table\\s+\\d+\\s*$", d$Source), sub("^.*(Table\\s+\\d+)\\s*$", "\\1", d$Source), "")
+lnk  <- ifelse(is.na(d$Link), "", d$Link)
+one_source <- length(unique(base)) == 1 && length(unique(lnk)) == 1 &&
+  length(unique(d$Retrieved_via)) == 1
+
+tbl <- data.frame(Indicator = esc(d$Label), Value = fmt(d$Value),
+                  Unit = ifelse(d$Unit == "text", "", esc(d$Unit)),
+                  stringsAsFactors = FALSE)
+if (one_source) {
+  if (any(ref != "")) tbl$`Table in source` <- ref
+} else {
+  tbl$Source <- ifelse(lnk == "", esc(d$Source), paste0("<a href='", lnk, "'>", esc(d$Source), "</a>"))
+  tbl$`Retrieved via` <- esc(d$Retrieved_via)
+}
+tbl[is.na(tbl)] <- ""
+
+idx <- table(factor(d$Group, levels = unique(d$Group)))
+k <- kbl(tbl, escape = FALSE) %>%
+  kable_styling(bootstrap_options = c("hover", "condensed"), full_width = TRUE, font_size = 13) %>%
+  row_spec(0, bold = TRUE, background = "#1F3A5F", color = "white") %>%
+  pack_rows(index = setNames(as.integer(idx), names(idx)),
+            label_row_css = "background-color: #EEF2F7; color: #1F3A5F; font-weight: 600;")
+
+note <- ""
+if (one_source) {
+  src <- if (lnk[1] == "") esc(base[1]) else paste0("<a href='", lnk[1], "'>", esc(base[1]), "</a>")
+  note <- paste0("<p class='det-source'><strong>Source:</strong> ", src, " (2022 data). Retrieved via: ",
+                 esc(d$Retrieved_via[1]), ".",
+                 if (any(ref != "")) " The column 'Table in source' gives the table number in the source report, not a table on this page." else "",
+                 "</p>")
+}
+knitr::asis_output(paste0(as.character(k), note))
+```
+
+### 6b. Survey-derived indicators
+
+<!-- YOU WRITE: 2 to 3 sentences interpreting the survey results (what changed
+     between surveys). No table.
+     DET BUILDS: the survey table from your raw StatCompiler export. -->
+
+The section presents national malaria indicators from nationally representative household surveys: the Uganda Demographic and Health Surveys (UDHS) of 2006 and 2011, and the Uganda Malaria Indicator Surveys (UMIS) of 2009, 2014–15, 2018–19 and 2024–25. Unlike routine facility data, these surveys capture malaria in the whole population, so they show changes in parasite prevalence, intervention coverage and child mortality over time.
+
+---
+
+
+```{r}
+#| echo: false
+#| message: false
+source("../R/statcompiler.R")
+survey_table("../submissions/uganda/STATcompilerExport.xlsx", "Uganda", "../config/display_survey.csv", n_rounds = 6)
+```
+
+
+
+
+## 7. Health System
+
+<!-- YOU WRITE: 3 to 5 sentences. How the health system is organised:
+     administrative levels, service levels and referral. Use the same level
+     names as in the Health_system tab. Then, if you wish, one short
+     paragraph on community health workers.
+     DET BUILDS: the health system pyramid (from the Health_system tab) and
+     the facility chart and map (from the Facilities tab), with their captions
+     and the sentences about facility numbers. -->
+
+Uganda, there are 7143 health facilities established under unique administrative units, running a mixed health system of public, private and traditional providers, with six levels of care. At the top are 9 National Referral Hospitals and 16 Regional Referral Hospitals (Uganda National Health Facility Registry (UNHFR), 2026). The district health system beneath them (UMRESP, 2021-2025). Management runs through the same levels, from the Ministry of Health through the regional, district and health sub-district teams to the VHTs, while patients are referred upward from community-level care to the higher facilities.
+
+```{r}
+#| include: false
+txt_health_system <- with_root(fig_health_system_text("uganda"))
+```
+
+```{r}
+#| label: fig-health-system
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_health_system$caption
+#| fig-width: 12.4
+#| fig-height: !expr with_root(fig_health_system_height("uganda"))
+with_root(fig_health_system("uganda"))
+```
+
+**Source:** `r italicise_species(txt_health_system$source)`
+
+
+**Community health workers:** Health data in Uganda start at the community level, where Community Health Workers (CHWs), known as Village Health Teams (VHTs), record the malaria cases they test and treat through integrated Community Case Management (iCCM) and report monthly to their supervising health facility. Facilities compile these with their own records into weekly surveillance (IDSR) and monthly HMIS reports, which districts validate in DHIS2 before the Ministry of Health's Division of Health Information hosts them and the National Malaria Control Division (NMCD) extracts the malaria data into its national data repository (MoH, 2021). The analysed information flows back down to districts, facilities and communities through reports, bulletins and review meetings to guide decisions.
+
+
+### Geographic location of health facilities
+
+```{r}
+#| echo: false
+#| results: asis
+#| message: false
+#| warning: false
+cat(with_root(facility_text_map("uganda")))
+```
+
+```{r}
+#| include: false
+txt_facility_map <- with_root(fig_facility_map_text("uganda"))
+```
+
+```{r}
+#| label: fig-facility-map
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_facility_map$caption
+#| fig-width: 9
+#| fig-height: 7
+with_root(fig_facility_map("uganda"))
+```
+
+**Source:** `r italicise_species(txt_facility_map$source)`
+
+
+```{r}
+#| echo: false
+#| results: asis
+#| message: false
+#| warning: false
+cat(with_root(facility_text_rank("uganda")))
+```
+
+```{r}
+#| include: false
+txt_facility_rank <- with_root(fig_facility_rank_text("uganda"))
+```
+
+```{r}
+#| label: fig-facility-rank
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-cap: !expr txt_facility_rank$caption
+#| fig-width: 9
+#| fig-height: !expr with_root(fig_facility_rank_height("uganda"))
+with_root(fig_facility_rank("uganda"))
+```
+
+**Source:** `r italicise_species(txt_facility_rank$source)`
+
+
+---
+
+
+
+## 8. Stratification Maps / SNT
+
+<!-- YOU WRITE: 2 to 3 sentences. How stratification has changed over time,
+     the variable and level used (for example incidence per 1,000 at district
+     level), and which intervention package is currently in use.
+     YOU SEND: the stratification or intervention package map(s) as images,
+     using the three-line figure block described at the top of this file. -->
+
+Uganda's malaria stratification began with the INFORM map, which classified all 135 districts into five bands based only on modelled parasite prevalence in children aged 2–10 years (PfPR₂₋₁₀) (Alegana et al., 2021). For the UMRESP 2021–2025, the NMCD used the WHO High Burden to High Impact method in two steps: it first stratified districts by parasite prevalence (MIS, 2018), malaria incidence (HMIS, 2019), and under-5 mortality (2017), and then overlaid seasonality, urbanisation and access to care to assign an intervention mix to each district using WHO decision criteria (MoH, 2020). At the end of that plan, the 2025 Malaria Programme Review combined four district indicators into a single composite risk score: adjusted incidence from routine DHIS2 data, parasite prevalence, severe-malaria admissions and under-5 mortality. It then grouped districts into five equal-width bands; very low (≤11), low (11–22), moderate (22–33), high (33–44), and very high (>44) (MoH/NMED, 2025). The Elimination Strategic Plan 2026–2030 adopted this five-category map and added a three-tier intervention layer that groups all 146 districts and cities by incidence and prevalence into Zone 1 (high burden, northern Uganda), Zone 2 (moderate, central belt) and Zone 3 (low, south-west and Kampala). It also commits to updating the stratification every two years and moving to sub-county, parish, and village levels (MoH/NMED, 2026).
+
+![Malaria Epidemiological Stratification Map](../submissions/uganda/Images/uganda_risk_strata_combined.png){#fig-r1}
+
+
+::: {.det-source}
+**Source:** A. UMRESP (2021-2025), B. Malaria Programme Review Report-2025
+:::
+
+
+---
+
+
+
+## 9. Environment and Seasonality
+
+<!-- YOU WRITE: 3 to 4 sentences. The ecological drivers, the transmission
+     season (months) and what causes it, including extreme weather.
+     YOU SEND: the rainfall, temperature or seasonality figures as images,
+     using the three-line figure block at the top of this file. -->
+
+The equatorial climate features temperatures (20–30 °C) and rainfall (500–2,800 mm) that sustain stable malaria transmission across ~95% of the country, while the highlands and semi-arid areas are increasingly prone to epidemics (Malaria Program Review, 2025). About 95% of Uganda has stable, year-round malaria transmission, sustained by wetlands, lakes and river systems in lowlands below about 1,200 m that provide perennial breeding sites for *Anopheles* mosquitoes; the remaining 5%, chiefly the cooler south-western highlands, has unstable transmission and is prone to epidemics (UMRESP, 2021–2025; PMI Uganda Malaria Profile 2023; UMESP, 2026–2030). *Figure 14* Shows mean monthly rainfall throughout the regions from 2001 to 2020.
+
+![Mean monthly rainfall (mm) by region, Uganda, 2001–2020](../submissions/uganda/Images/uganda_rainfall_seasonality.png){#fig-r2}
+
+
+::: {.det-source}
+**Source:** CHIRPS v3.0 (Climate Hazards Center, UC Santa Barbara), 0.05°, monthly totals Jan 2001–Dec 2020, averaged over each region's land area (lakes excluded); https://www.chc.ucsb.edu/data/chirps3
+:::
+
+
+Temperature permits transmission almost everywhere: mean annual temperature ranges from 21.1 °C in Ankole to 25.7 °C in Madi and falls to 18–19 °C only in the highland sub-regions of Sebei, Kigezi and Bugisu *(Figure 15)*.
+
+![Mean monthly temperature (°C) by region, Uganda, 2001–2020](../submissions/uganda/Images/uganda_temperature_seasonality.png){#fig-r3}
+
+
+::: {.det-source}
+**Source:** ERA5-Land monthly averaged reanalysis, 2 m temperature (Copernicus Climate Change Service), 0.1°, Jan 2001–Dec 2020, averaged over each region's land area; https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means (doi:10.24381/cds.68d2bb30)
+:::
+
+
+Rainfall therefore sets the timing: the Central, Eastern and Western regions have two rainy seasons, March–May and September–December, with a transmission peak after each, while the north has a single rainy season, running from April to October in the far north-east, and Northern Region rainfall rises from 18 mm in January to 176 mm in August (UMRESP, 2021–2025; UMESP, 2026–2030; *Figure 16*). Increasingly erratic rainfall, floods, and rising temperatures are pushing malaria into areas of historically low or unstable transmission, particularly the highlands, as in the 2021–2022 epidemic that affected 40 districts, including Kigezi and indoor residual spraying (IRS) districts in the east (PMI Uganda Malaria Profile, 2023; UMESP, 2026–2030).
+
+
+![Climate zones, mean annual rainfall and temperature by sub-region, Uganda](../submissions/uganda/Images/uganda_climate_maps.png){#fig-r4}
+
+
+::: {.det-source}
+**Source:** Rainfall: CHIRPS v3.0 (Climate Hazards Center, UC Santa Barbara), 0.05°; temperature: ERA5-Land (Copernicus Climate Change Service), 0.1°; monthly data Jan 2001–Dec 2020, sub-region land-area means with lakes excluded
+:::
+
+
+---
+
+
+
+## 10. Vector Profile
+
+<!-- YOU WRITE: 3 to 4 sentences on the main vector species, where each one
+     occurs, and insecticide resistance. Cite every study (Author et al., Year).
+     DET BUILDS: the vector distribution maps (from MAP surfaces).
+     YOU TYPE: the two tables below, one row per finding. Use a public link
+     or DOI for every source. A standard Excel format for these tables is
+     being prepared by DET; until then, type them here. -->
+
+Malaria in Uganda is transmitted mainly by *Anopheles gambiae* s.s., *An. arabiensis* and *An. funestus* in *Figure 18* Vector Atlas models give *An. gambiae* s.s. the highest probability of occurrence in 11 of the 17 sub-regions and *An. arabiensis* in the other six (the five Eastern sub-regions and Karamoja) (Ryan et al., 2026), a balance that vector control can shift, as in Tororo, where LLINs and indoor residual spraying turned a vector population that was 77% *An. gambiae* s.s. into one that was 99.5% *An. arabiensis* (Musiime et al., 2019). 
+
+```{r}
+#| echo: false
+#| message: false
+suppressPackageStartupMessages(library(kableExtra))
+kableExtra::kbl(with_root(tbl_vector_summary("uganda")), format = "html", escape = FALSE, align = "l") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = TRUE, font_size = 13) %>%
+  row_spec(0, bold = TRUE, background = "#1F3A5F", color = "white") %>%
+  column_spec(1, bold = TRUE)
+```
+
+<!-- DET-FIGURE: vectors -->
+
+### Table 9a. Insecticide susceptibility of malaria vectors
+
+| Year of collection | Species | Insecticide (class) | Result | Sites | Source |
+|:---|:---|:---|:---|:---|:---|
+| [2021-22] | [*An. funestus* s.l.] | [Deltamethrin (pyrethroid)] | [14% mortality, resistant] | [District, Province] | [Author et al. (Year)] |
+
+### Table 9b. Resistance mechanisms
+
+Insecticide resistance in Uganda's malaria vectors works through two mechanisms: *kdr mutations* that alter the insecticide's target site, and metabolic resistance, in which over-expressed enzymes such as *cytochrome P450s* break the insecticide down (Table 5). *An. gambiae* s.s. carries both, with the kdr mutation Vgsc-L1014S near fixation, whereas resistance in *An. funestus* is metabolic and driven by P450 genes (Lynd et al., 2019; Mulamba et al., 2014; Oruni et al., 2024). PBO only partly restores susceptibility at some sites, and the first Ugandan detection of Ace1 and Rdl resistance alleles in 2021–23 signals emerging resistance to other insecticide classes (Okia et al., 2018; Oruni et al., 2024)
+
+**Table 1:** Insecticide resistance mechanisms in Ugandan malaria vectors, 2009–2023 ·
+
+| Year | Species | Finding | Sites | Source |
+|---|---|---|---|---|
+| 2009 | *An. funestus* | No L1014F *kdr* mutation detected; target-site resistance not the cause | Tororo | Morgan et al. (2010) |
+| 2009 | *An. funestus* | Elevated GST, P450 and esterase activity; *CYP6P9b* over-expressed 12-fold | Tororo | Morgan et al. (2010) |
+| 2011–12 | *An. funestus* | No resistance-associated *kdr* mutation (F1021C present but not linked to resistance) | Bulambuli, Jinja, Lira, Tororo | Mulamba et al. (2014) |
+| 2011–12 | *An. funestus* | Synergist assays and qRT-PCR: pyrethroid resistance driven by elevated cytochrome P450 expression | Arua, Bulambuli, Jinja, Lira, Masindi, Tororo | Mulamba et al. (2014) |
+| 2011–12 | *An. funestus* | L119F-*GSTe2* explains only a small share of DDT resistance | Arua, Bulambuli, Jinja, Lira, Masindi, Tororo | Mulamba et al. (2014) |
+| 2015 | *An. gambiae* s.l. | PBO pre-exposure restored permethrin and deltamethrin efficacy (oxidase-mediated) | Soroti, Tororo | Okia et al. (2018) |
+| 2015 | *An. gambiae* s.l. | PBO only partly restored susceptibility (deltamethrin in Lira, permethrin in Apac): oxidases plus other mechanisms | Apac, Lira | Okia et al. (2018) |
+| 2017–18 | *An. gambiae* s.s. | *kdr* Vgsc-L1014S at very high frequency, L1014F low, wild-type allele virtually absent | 104 health sub-districts, 48 districts | Lynd et al. (2019) |
+| 2017–18 | *An. arabiensis* | Wild-type (susceptible) Vgsc allele predominant | 104 health sub-districts, 48 districts | Lynd et al. (2019) |
+| 2017–18 | *An. gambiae* s.s. | *Cyp4j5*-L43F (P450) allele frequency 0.60 and *Coeae1d* (esterase) 0.54 overall, varying by site; Vgsc-N1575Y absent | 104 health sub-districts, 48 districts | Lynd et al. (2019) |
+| 2017–19 | *An. gambiae* s.s. | Pyrethroid-resistance marker frequencies rose during LLIN deployment; Vgsc-995S (L1014S) declined as Vgsc-995F (L1014F) increased, suggesting 995F is spreading into Uganda | 104 health sub-districts, 48 districts | Lynd et al. (2024) |
+| 2021–23 | *An. funestus* s.s. | PBO pre-exposure gave only partial recovery of pyrethroid susceptibility | Mayuge | Oruni et al. (2024) |
+| 2021–23 | *An. funestus* s.s. | *CYP9K1* resistance allele at consistently very high frequency; *CYP6P9a/b* alleles very low | Mayuge | Oruni et al. (2024) |
+| 2021–23 | *An. funestus* s.s. | *CYP9K1*, *CYP6P9a*, *CYP6P9b*, *CYP6P5* and *CYP6M7* consistently over-expressed; *GSTe2* expression low | Mayuge | Oruni et al. (2024) |
+| 2021–23 | *An. funestus* s.s. | First detection in Uganda of *Ace1* (RS ≈ 13%) and *Rdl* (RS ≈ 21%, RR ≈ 4%) resistance alleles | Mayuge | Oruni et al. (2024) |
+
+---
+
+
+
+## 11. References
+
+<!-- YOU WRITE: one row per reference. DET groups them by Tag, numbers them and
+     adds the data sources it used for its own figures.
+       Title:       include the first author and year for papers, for example
+                    "Kiuru et al. (2025) Multiple insecticide resistance in *Anopheles funestus*"
+       URL:         a public link or DOI. Not a private Google Drive link.
+       Description: one plain sentence on what you used it for.
+       Tag:         one of Epidemiology, Intervention, Policy/Strategic Plan,
+                    Health System, Vector Bionomics, Resistance
+     Do not list the boundary data, facility list or vector maps here. DET adds
+     those. -->
+
+```{r}
+#| echo: false
+#| results: asis
+cat(with_root(render_references("uganda", c("boundaries", "facilities"))), sep = "\n")
+```
+
+---
+
+## Anything else DET should know
+
+<!-- Optional: local names of the administrative levels, data gaps, doubts
+     about a number, questions. -->
+
+[ ]
+
+
+
+
+## Abbreviations
+
+| Abbreviation | Meaning |
+|---|---|
+| Coeae1d | Carboxylesterase gene Coeae1d |
+| CWHs | Community Health Workers |
+| Cyp4j5 | Cytochrome P450 4J5 gene |
+| CYP6M7 | Cytochrome P450 6M7 gene |
+| CYP6P5 | Cytochrome P450 6P5 gene |
+| CYP6P9a | Cytochrome P450 6P9a gene |
+| CYP6P9b | Cytochrome P450 6P9b gene |
+| CYP9K1 | Cytochrome P450 9K1 gene |
+| DDT | Dichlorodiphenyltrichloroethane (insecticide) |
+| DHIS2 | District Health Information Software 2 |
+| DHS | Demographic and Health Survey |
+| F1021C | Phenylalanine-to-cysteine substitution at codon 1021 (sodium channel mutation) |
+| FCU-GF | Funds Coordination Unit – Global Fund (Ministry of Health) |
+| FY | Fiscal Year |
+| GDP | Gross Domestic Product |
+| GST | Glutathione S-transferase |
+| GSTe2 | Glutathione S-transferase epsilon 2 gene |
+| IDSR | Integrated Disease Surveillance and Response |
+| IRS | Indoor Residual Spraying |
+| ITN | Insecticide-Treated Net |
+| kdr | Knockdown resistance |
+| L43F (P450) | Leucine-to-phenylalanine substitution at codon 43 of the Cyp4j5 P450 gene |
+| MDA | Mass Drug Administration |
+| MESA | Malaria Eradication Scientific Alliance |
+| MIS | Malaria Indicator Survey |
+| MoH | Ministry of Health |
+| NMCD | National Malaria Control Division |
+| NMCP | National Malaria Control Programme |
+| NMED | National Malaria Elimination Division |
+| PBO | Piperonyl Butoxide (synergist used in PBO nets) |
+| PfPR | Plasmodium falciparum Parasite Rate (prevalence) |
+| PMI | U.S. President's Malaria Initiative |
+| qRT-PCR | Quantitative Reverse Transcription Polymerase Chain Reaction |
+| R21/Matrix-M | R21 malaria vaccine with Matrix-M adjuvant |
+| Rdl | Resistance to dieldrin (GABA receptor gene) |
+| RDT | Rapid Diagnostic Test |
+| RS | Resistant/Susceptible (heterozygous genotype) |
+| UBOS | Uganda Bureau of Statistics |
+| UDHS | Uganda Demographic and Health Survey |
+| UMIS | Uganda Malaria Indicator Survey |
+| UMPR | Uganda Malaria Programme Review |
+| UMRESP | Uganda Malaria Reduction and Elimination Strategic Plan |
+| Vgsc-L1014S | Voltage-gated sodium channel L1014S mutation (leucine-to-serine at codon 1014; kdr-east) |
+| VHT | Village Health Team |
+| WHO | World Health Organization |
+| WHO-AFRO | World Health Organization Regional Office for Africa |
+

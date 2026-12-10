@@ -2,22 +2,44 @@
 title: "Data Sources"
 ---
 
-Each country profile draws on the sources below. Because profiles are
-submitted by individual country teams, not every profile cites every
-source — check a profile's own **References** section (section 11) for
-what was actually used there.
+Each country profile draws on the sources below. Because profiles are submitted by individual country teams, not every profile cites every source. Check a profile's own **References** section (section 11) for what was actually used there.
 
-- **DHS StatCompiler / DHS surveys** — household survey indicators such
-  as prevalence, mortality, and intervention coverage.
-- **MICS** — Multiple Indicator Cluster Surveys, used alongside DHS for
-  survey-derived indicators where available.
-- **DHIS2** — routine health information system data behind the
-  incidence and health-system indicators.
-- **Malaria Atlas Project (MAP)** — modeled surfaces and administrative
-  boundary layers used in stratification and admin-boundary maps.
-- **Natural Earth** — the boundary data behind this site's own Africa
-  map on the homepage.
+## Which source is used for what
 
-Questions about a specific number or map in a profile belong with that
-country's own team — see the profile's References section for citations
-and contacts.
+| Source | What it provides | Used in sections | Typical coverage |
+|---|---|---|---|
+| [WHO World Malaria Report](https://www.who.int/teams/global-malaria-programme/reports) | Estimated cases, deaths, incidence, funding, policy adoption and commodity coverage | 2 Summary Statistics, 4 Malaria Situation | Annual, national |
+| [DHS Program STATcompiler](http://www.statcompiler.com) and DHS surveys | Household survey indicators: prevalence, mortality, net use, treatment-seeking | 6 Indicator Summary | Survey years, national and regional |
+| [MICS](https://mics.unicef.org) | Survey indicators alongside DHS, where available | 6 Indicator Summary | Survey years, national and regional |
+| DHIS2 (national routine reporting) | Routine incidence, testing and health-system indicators | 7 Health System | Annual, district level where available |
+| Malaria Atlas Project (MAP) | Modelled surfaces and administrative boundary layers | 3 Admin Boundaries, 8 Stratification / SNT, 10 Vector Profile | Varies by layer |
+| Published vector distribution maps (*An. arabiensis*, Sinka et al. 2010; *An. funestus*, *An. gambiae s.s.* and *An. merus*, Wiebe et al. 2017) | Long-term modelled vector distributions | 10 Vector Profile | Long-term surfaces, not a single year |
+| [[CONFIRM: climate and environment source, e.g. MERRA-2]] | Rainfall, temperature and other climate variables | 9 Environment | [[CONFIRM]] |
+| [[CONFIRM: population source and year, e.g. WorldPop or UN WPP]] | Population denominators | 2 Summary Statistics | [[CONFIRM]] |
+| National strategic plans, Global Fund and PMI documents | Policy, funding and programme history | 5 History | Varies by country |
+| [Natural Earth](https://www.naturalearthdata.com) | Boundary data behind this site's Africa map on the home page | Home page only | Static |
+
+## How we handle sources
+
+- **One source per number.** Each indicator is shown once, from the chosen source. If sources disagree, the profile says which one was chosen.
+- **Headline figures** use the most recent WHO estimate. Routine DHIS2 data appears only in the health-system section and is labelled.
+- **Survey citations** follow the DHS Program's recommended wording for STATcompiler, and the survey's own final report for each round.
+- **Every table and figure** has a source line. A dash means the indicator was not measured in that survey.
+
+## Things to keep in mind
+
+- **Years differ between sources.** Check the year beside each figure before comparing.
+- **Modelled surfaces are not single-year estimates.** Vector and environmental layers show long-term patterns.
+- **Some sources change over time.** WHO estimates are revised between reports, and DHIS2 data can be updated retrospectively.
+- **Licences and terms differ.** Check each source's terms before reusing its data. [[CONFIRM: add a line on the reuse terms for figures on this site.]]
+
+## Where to find the original data
+
+- **WHO:** the World Malaria Report and its annexes
+- **DHS:** STATcompiler and the DHS Program website
+- **MAP:** the Malaria Atlas Project website
+- **National data:** the country's malaria programme or ministry of health
+
+Questions about a specific number or map belong with that country's team. See the profile's References section for citations and contacts.
+
+*Data sources last reviewed: [[CONFIRM DATE]].*

@@ -2,20 +2,99 @@
 title: "Help"
 ---
 
+Find your situation below. If your question is not covered, see **Something wrong on a page?** at the end.
+
 ## For modelers using these profiles
 
-Each profile follows the same 11-section template, so if you're looking
-for something specific, jump straight to its section: **3. Administrative
-Boundaries**, **6. Malaria Indicator Summary**, **8. Stratification Maps
-/ SNT**, and **11. References** are usually the fastest way in.
+### Where do I start?
+
+Each profile has the same 11 sections, so you always know where to look.
+
+| If you need | Go to |
+|---|---|
+| The boundaries used for mapping or joining data | **3. Administrative Boundaries** |
+| Survey coverage and prevalence over time | **6. Indicator Summary** |
+| How the country targets interventions by area | **8. Stratification / SNT** |
+| The original source of any number | **11. References** |
+
+### Common questions
+
+**Why does a number differ from the one I saw elsewhere?**
+Headline figures use the most recent WHO estimate. Routine surveillance (DHIS2) figures appear only in the health-system section and are labelled. Different sources, years and population denominators give different values. Each table says which source and year it uses.
+
+**What does a dash in a table mean?**
+The indicator was not measured in that survey. It does not mean zero.
+
+**Which year does a figure refer to?**
+The year is stated beside the figure or in its source line. Modelled surfaces, such as vector distributions, show long-term patterns, not a single year.
+
+**Can I download the data behind a table or figure?**
+[[CONFIRM: say how, for example the download link under each table, or the Data Sources page. Remove this question if downloads are not available yet.]]
+
+**How do I cite a profile?**
+See **How to cite** on the About page. Please also cite the original sources listed in the profile's References section.
+
+**A profile I need is marked "Soon".**
+It is still being prepared or reviewed. Contact us if you need it urgently, and tell us what you need it for.
 
 ## For country teams submitting a profile
 
-See the [submission guide](https://github.com/map-data-engineering/COUNTRIES-PROFILES/tree/main/submissions)
-for how to package and upload your country's profile — no git experience
-needed, just a GitHub account.
+You do not need git experience, only a GitHub account. The full steps are in the [submission guide](https://github.com/map-data-engineering/COUNTRIES-PROFILES/blob/main/submissions/README.md){target="_blank"}.
+
+### What to send
+
+- The content file (profile text)
+- The epidemiology workbook, with all tabs filled in
+- The DHS StatCompiler export, if surveys are used
+- Images and maps, if you have them
+- A list of references, with links where they exist
+
+### Before you submit, check that
+
+- The **Country** name in the workbook is spelled the same way everywhere.
+- Every row in the timeline and every figure has a **source**. Rows marked "Source needed" will be sent back.
+- Cells are either filled or **left blank**. Please do not type "N/A" or "-" unless you mean "not measured".
+- Every reference cited in the text appears in the reference list.
+- The workbook is **closed** before you send it.
+- You use one population source and year throughout.
+
+### What happens next
+
+1. The DET runs automated checks and sends you a list of questions.
+2. You answer, and we generate a draft page.
+3. A researcher from your team reviews the draft. Please reply with comments in one list, referring to section numbers.
+4. After sign-off, the page is published.
+
+We aim to return the first draft within 7 working days.
+
+### Common reasons a submission is sent back
+
+- Country name does not match
+- Missing sources or broken links
+- Abbreviations used but not explained
+- Two different figures for the same indicator, with no explanation
+- Text copied from another country's profile
 
 ## Something wrong on a page?
 
-Open an issue on the [GitHub repo](https://github.com/map-data-engineering/COUNTRIES-PROFILES/issues)
-or contact the MAP Data Engineering Team directly.
+Please tell us. The fastest way is to open an issue on the [GitHub repo](https://github.com/map-data-engineering/COUNTRIES-PROFILES/issues), or contact the MAP Data Engineering Team at [[To be shared]].
+
+Please include:
+
+- The country and the section number
+- What you saw, and what you expected
+- A link to the source, if you know the correct value
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| DET | Data Engineering Team, MAP Dar Node |
+| DHIS2 | District Health Information Software 2, the national routine reporting system |
+| DHS | Demographic and Health Surveys |
+| IRS | Indoor residual spraying |
+| ITN | Insecticide-treated net |
+| MAP | Malaria Atlas Project |
+| SMC | Seasonal malaria chemoprevention |
+| SNT | Subnational tailoring of malaria interventions |
+| WHO | World Health Organization |

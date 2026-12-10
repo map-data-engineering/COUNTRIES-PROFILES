@@ -25,10 +25,10 @@ library(dplyr)
 library(openxlsx)
 
 # ---------- 1. Settings: the only lines to change for another country ----------
-country_name <- "Mozambique"
-slug         <- "mozambique"   # folder name under submissions/
+country_name <- "Uganda"
+slug         <- "uganda"   # folder name under submissions/
 dhis2_year   <- "2022"         # year shown in Section 6a. Must match the year in the .md caption.
-survey_rounds <- 5             # most recent survey rounds shown in Section 6b
+survey_rounds <- 6             # most recent survey rounds shown in Section 6b
 
 sub_dir     <- file.path("submissions", slug)
 output_path <- file.path("countries", paste0(slug, "_TEST.qmd"))
