@@ -2,6 +2,8 @@
 title: "Madagascar Malaria Epidemiology Summary"
 format: html
 anchor-sections: true
+execute:
+  warning: false
 ---
 
 ```{r}

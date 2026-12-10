@@ -21,8 +21,9 @@ suppressPackageStartupMessages({ library(sf) })
 
 ## Update these two lists when a country's status on the homepage changes.
 live <- c(TZA = "tanzania", CMR = "cameroon", BEN = "benin", BFA = "burkina-faso",
-          NGA = "nigeria", MOZ = "mozambique", AGO = "angola", UGA = "uganda")
-soon <- c("COD", "GHA", "KEN", "ZMB", "MWI", "MLI", "NER", "RWA", "SEN", "SLE", "MDG")
+          NGA = "nigeria", MOZ = "mozambique", AGO = "angola", UGA = "uganda",
+          MDG = "madagascar")
+soon <- c("COD", "GHA", "KEN", "ZMB", "MWI", "MLI", "NER", "RWA", "SEN", "SLE")
 
 africa <- rnaturalearth::ne_countries(scale = "small", continent = "Africa", returnclass = "sf")
 africa <- sf::st_make_valid(africa)[, c("name", "iso_a3", "geometry")]
