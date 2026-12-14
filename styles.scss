@@ -268,20 +268,29 @@ main.content:has(.hero-dark) #title-block-header {
 
 .africa-ring {
   position: absolute;
-  border: 1px solid rgba(235, 188, 64, 0.18);
+  border: 1.5px dashed rgba(235, 188, 64, 0.22);
   border-radius: 50%;
   pointer-events: none;
+  animation: ring-spin 48s linear infinite;
 }
 
 .africa-ring--outer {
   width: 130%;
   height: 130%;
+  animation-duration: 60s;
 }
 
 .africa-ring--inner {
   width: 112%;
   height: 112%;
-  border-color: rgba(235, 188, 64, 0.28);
+  border-color: rgba(235, 188, 64, 0.34);
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+
+@keyframes ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
 .africa-badge {
@@ -289,6 +298,12 @@ main.content:has(.hero-dark) #title-block-header {
   width: clamp(18rem, 24vw, 27rem);
   height: clamp(18.9rem, 25.2vw, 28.4rem);
   flex-shrink: 0;
+  animation: badge-pop 7s ease-in-out infinite;
+}
+
+@keyframes badge-pop {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.045); }
 }
 
 .africa-badge svg {
@@ -300,14 +315,33 @@ main.content:has(.hero-dark) #title-block-header {
   fill: #3a3a38;
   stroke: #1b1b1b;
   stroke-width: 0.5;
+  transition: fill 0.15s ease, stroke-width 0.15s ease;
 }
 
 .africa-country--soon {
   fill: #5a5240;
+  cursor: pointer;
+}
+
+.africa-country--soon:hover {
+  fill: lighten(#5a5240, 10%);
 }
 
 .africa-country--live {
   fill: $map-gold;
+  cursor: pointer;
+}
+
+.africa-country--live:hover {
+  fill: lighten(#ebbc40, 10%);
+  stroke-width: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .africa-ring,
+  .africa-badge {
+    animation: none;
+  }
 }
 
 .hero-wave {
@@ -392,6 +426,12 @@ a.country-tile:hover {
 
 .country-tile--soon {
   opacity: 0.6;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.country-tile--pulse {
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(235, 188, 64, 0.55);
 }
 
 .soon-pill {

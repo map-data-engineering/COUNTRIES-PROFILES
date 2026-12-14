@@ -20,10 +20,20 @@ for (p in c("sf", "rnaturalearth")) {
 suppressPackageStartupMessages({ library(sf) })
 
 ## Update these two lists when a country's status on the homepage changes.
+## Scope: the DET's current country set (live = published profile,
+## soon = submission received / in progress, not yet published).
 live <- c(TZA = "tanzania", CMR = "cameroon", BEN = "benin", BFA = "burkina-faso",
           NGA = "nigeria", MOZ = "mozambique", AGO = "angola", UGA = "uganda",
           MDG = "madagascar")
-soon <- c("COD", "GHA", "KEN", "ZMB", "MWI", "MLI", "NER", "RWA", "SEN", "SLE")
+soon <- c(COD = "dr-congo", NAM = "namibia")
+
+## Display names for SVG <title> tooltips (native hover tooltip, no JS needed).
+country_names <- c(
+  tanzania = "Tanzania", cameroon = "Cameroon", benin = "Benin",
+  "burkina-faso" = "Burkina Faso", nigeria = "Nigeria", mozambique = "Mozambique",
+  angola = "Angola", uganda = "Uganda", madagascar = "Madagascar",
+  "dr-congo" = "DR Congo", namibia = "Namibia"
+)
 
 africa <- rnaturalearth::ne_countries(scale = "small", continent = "Africa", returnclass = "sf")
 africa <- sf::st_make_valid(africa)[, c("name", "iso_a3", "geometry")]
@@ -57,14 +67,17 @@ for (i in seq_len(nrow(africa))) {
   d <- poly_to_path(africa[i, ])
   if (nchar(d) == 0) next
   cls <- "africa-country"
-  slug_attr <- ""
+  slug <- NA_character_
   if (iso %in% names(live)) {
     cls <- paste0(cls, " africa-country--live")
-    slug_attr <- paste0(' data-country="', live[[iso]], '"')
-  } else if (iso %in% soon) {
+    slug <- live[[iso]]
+  } else if (iso %in% names(soon)) {
     cls <- paste0(cls, " africa-country--soon")
+    slug <- soon[[iso]]
   }
-  lines <- c(lines, sprintf('<path class="%s" d="%s"%s></path>', cls, d, slug_attr))
+  slug_attr <- if (!is.na(slug)) paste0(' data-country="', slug, '"') else ""
+  title_tag <- if (!is.na(slug)) paste0("<title>", country_names[[slug]], "</title>") else ""
+  lines <- c(lines, sprintf('<path class="%s" d="%s"%s>%s</path>', cls, d, slug_attr, title_tag))
 }
 
 svg <- paste0(
