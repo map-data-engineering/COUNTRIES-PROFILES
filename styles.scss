@@ -268,10 +268,16 @@ main.content:has(.hero-dark) #title-block-header {
 
 .africa-ring {
   position: absolute;
-  border: 1.5px dashed rgba(235, 188, 64, 0.22);
-  border-radius: 50%;
   pointer-events: none;
+  overflow: visible;
   animation: ring-spin 48s linear infinite;
+}
+
+.africa-ring circle {
+  fill: none;
+  stroke: rgba(235, 188, 64, 0.22);
+  stroke-width: 1.1;
+  stroke-dasharray: 18 16;
 }
 
 .africa-ring--outer {
@@ -283,9 +289,12 @@ main.content:has(.hero-dark) #title-block-header {
 .africa-ring--inner {
   width: 112%;
   height: 112%;
-  border-color: rgba(235, 188, 64, 0.34);
   animation-duration: 40s;
   animation-direction: reverse;
+}
+
+.africa-ring--inner circle {
+  stroke: rgba(235, 188, 64, 0.34);
 }
 
 @keyframes ring-spin {
