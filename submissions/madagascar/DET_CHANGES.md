@@ -90,7 +90,7 @@ Items marked **CHECK** need the researcher's confirmation before the page goes l
 
 **New `Abbreviations` tab**
 
-- 43 entries. **CHECK:** the full form of "DNRS" (strata DNRS1–DNRS4) was not found. Please supply it.
+- 43 entries. ~~**CHECK:** the full form of "DNRS" (strata DNRS1–DNRS4) was not found.~~ **Resolved 2026-12-14:** the researcher confirmed DNRS = *districts à niveau de risque* (surveillance), from DNRS1 (very low risk) to DNRS4 (high risk). The Abbreviations tab and the Section 9 text were updated.
 
 ## 4. Team-side setup (not part of the submission)
 
