@@ -136,7 +136,7 @@ Community health volunteers carry rapid diagnostic tests and artemisinin-based c
 
 ## 8. Stratification Maps / SNT
 
-The National Malaria Strategic Plan 2023-2027 stratifies all 114 health districts into 4 levels, DNRS1 to DNRS4, and assigns a different intervention package to each (PNLP, 2023). The stratification is built on reported incidence per 1,000 at district level, and it replaces an earlier approach in which interventions were applied uniformly across the country. Indoor residual spraying and next-generation nets are reserved for the districts with proven resistance and the highest transmission.
+The National Malaria Strategic Plan 2023-2027 stratifies all 114 health districts into 4 risk levels (*districts à niveau de risque*, DNRS), from DNRS1 (very low risk) to DNRS4 (high risk), and assigns a different intervention package to each (PNLP, 2023). The stratification is built on reported incidence per 1,000 at district level, and it replaces an earlier approach in which interventions were applied uniformly across the country. Indoor residual spraying and next-generation nets are reserved for the districts with proven resistance and the highest transmission.
 
 ![](Images/madagascar_snt_stratification.png)
 **Figure:** Subnational tailoring strata DNRS1 to DNRS4 across the 114 health districts, with the number of districts in each stratum, 2023 to 2027.

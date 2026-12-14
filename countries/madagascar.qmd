@@ -408,7 +408,7 @@ with_root(fig_facility_rank("madagascar"))
 
 ## 8. Stratification Maps / SNT
 
-The National Malaria Strategic Plan 2023-2027 stratifies all 114 health districts into 4 levels, DNRS1 to DNRS4, and assigns a different intervention package to each (PNLP, 2023). The stratification is built on reported incidence per 1,000 at district level, and it replaces an earlier approach in which interventions were applied uniformly across the country. Indoor residual spraying and next-generation nets are reserved for the districts with proven resistance and the highest transmission.
+The National Malaria Strategic Plan 2023-2027 stratifies all 114 health districts into 4 risk levels (*districts à niveau de risque*, DNRS), from DNRS1 (very low risk) to DNRS4 (high risk), and assigns a different intervention package to each (PNLP, 2023). The stratification is built on reported incidence per 1,000 at district level, and it replaces an earlier approach in which interventions were applied uniformly across the country. Indoor residual spraying and next-generation nets are reserved for the districts with proven resistance and the highest transmission.
 
 ![Subnational tailoring strata DNRS1 to DNRS4 across the 114 health districts, with the number of districts in each stratum, 2023 to 2027.](../submissions/madagascar/Images/madagascar_snt_stratification.png){#fig-r1}
 
@@ -532,7 +532,7 @@ cat(with_root(render_references("madagascar", c("boundaries", "facilities", "vec
 | DDT | Dichlorodiphenyltrichloroethane |
 | DHIS2 | District Health Information Software 2 |
 | DHS | Demographic and Health Survey |
-| DNRS | Strata of the subnational tailoring in the National Malaria Strategic Plan 2023-2027 (DNRS1 to DNRS4). Full form to be confirmed by the researcher. |
+| DNRS | Districts à niveau de risque (surveillance): district risk levels of the subnational tailoring in the National Malaria Strategic Plan 2023-2027, from DNRS1 (very low risk) and DNRS2 (low) to DNRS3 (moderate) and DNRS4 (high risk). |
 | DRSP | Direction Régionale de la Santé Publique (regional health directorate) |
 | EDS-MICS | Enquête Démographique et de Santé et à Indicateurs Multiples (the 2021 DHS) |
 | GPS | Global Positioning System |
