@@ -73,6 +73,15 @@ render_references <- function(slug, used = character(0)) {
       src <- c(src, paste0("Vector distribution surfaces: Malaria Atlas Project (https://data.malariaatlas.org), retrieved ",
                            mm$retrieved_date[1], "."))
     }
+    o <- file.path("data", "vectors", slug, "occurrence.csv")
+    if (file.exists(o)) {
+      oo <- utils::read.csv(o, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+      note <- unique(oo$source_note[nzchar(oo$source_note)])
+      src <- c(src, paste0("Vector field records (", paste(unique(sub("^Anopheles\\s+", "An. ", trimws(oo$species))), collapse = ", "), "): ",
+                           if (length(note)) paste0(note[1], " (https://vectoratlas.icipe.org)") else "field studies",
+                           ", ", nrow(oo), " records from ",
+                           length(unique(paste(oo$author, oo$publication_year))), " studies."))
+    }
   }
   if (length(src)) out <- c(out, "### Data and map sources used for the figures on this page", "", paste0("- ", src), "")
   italicise_species(out)

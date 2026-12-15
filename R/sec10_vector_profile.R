@@ -141,9 +141,50 @@ read_vectors <- function(slug) {
   utils::read.csv(f, check.names = FALSE, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
 }
 
+## --------------------------------------------------------------------------
+##  Optional: field records for a species MAP has no surface for (for example
+##  An. mascarensis in Madagascar). data/vectors/<slug>/occurrence.csv, columns:
+##  species, site, lon, lat, year, present (1/0), author, publication_year, doi.
+##  Shown as an extra panel of points in fig_vectors(); no file, no panel.
+##  One time per country (DET), from the researcher's extract:
+##    import_vector_occurrence("madagascar", "submissions/madagascar/<file>.xlsx",
+##                             source_note = "Vector Atlas, full data release 2026-06-18")
+## --------------------------------------------------------------------------
+import_vector_occurrence <- function(slug, path, source_note = "") {
+  x <- as.data.frame(readxl::read_excel(path))
+  names(x)[names(x) == "espece"] <- "species"          # French header in the template extract
+  need <- c("species", "site", "lon", "lat", "year", "present", "author", "publication_year", "citation_doi")
+  miss <- setdiff(need, names(x))
+  if (length(miss)) stop("Occurrence file is missing column(s): ", paste(miss, collapse = ", "))
+  x <- x[, need]; names(x)[names(x) == "citation_doi"] <- "doi"
+  x$present <- as.integer(x$present)
+  if (anyNA(x$lon) || anyNA(x$lat)) stop("Every record needs lon and lat.")
+  if (!all(x$present %in% 0:1)) stop("present must be 1 or 0.")
+  x$source_note <- source_note
+  x$source_file <- basename(path)
+  od <- file.path("data", "vectors", slug); dir.create(od, recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(x, file.path(od, "occurrence.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+  message("Saved ", nrow(x), " records (", sum(x$present == 1), " present, ", sum(x$present == 0),
+          " absent) to ", file.path(od, "occurrence.csv"))
+  invisible(x)
+}
+
+read_vector_occurrence <- function(slug) {
+  f <- file.path("data", "vectors", slug, "occurrence.csv")
+  if (!file.exists(f)) return(NULL)
+  x <- utils::read.csv(f, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+  x$label <- paste0("An. ", sub("^Anopheles\\s+", "", trimws(x$species)))
+  x
+}
+
+vec_panels <- function(slug) {
+  occ <- read_vector_occurrence(slug)
+  c(setdiff(names(read_vectors(slug)), c("name_1", "name_2")), if (!is.null(occ)) unique(occ$label))
+}
+
 fig_vectors_height <- function(slug) {
-  n <- ncol(read_vectors(slug)) - 2
-  ceiling(n / 4) * 4.6 + 1.4
+  n <- length(vec_panels(slug))
+  ceiling(n / if (n == 5) 5 else 4) * 4.6 + 1.4
 }
 
 fig_vectors <- function(slug) {
@@ -159,13 +200,34 @@ fig_vectors <- function(slug) {
     x$species <- s
     x[, c("value", "species")]
   }))
-  long$species <- factor(long$species, levels = sp)
   if (anyNA(long$value)) message(sum(is.na(long$value)), " district values are missing (shown grey).")
+
+  ## Field records (optional extra panel): present = filled dot, absent = open circle
+  occ <- read_vector_occurrence(slug)
+  panels <- c(sp, if (!is.null(occ)) unique(occ$label))
+  long$species <- factor(long$species, levels = panels)
+  occ_layers <- NULL
+  if (!is.null(occ)) {
+    occ <- occ[order(occ$present), ]                         # presences drawn on top
+    pts <- sf::st_as_sf(occ, coords = c("lon", "lat"), crs = 4326)
+    pts <- sf::st_transform(pts, sf::st_crs(adm1))
+    pts$species  <- factor(pts$label, levels = panels)
+    pts$Recorded <- factor(ifelse(pts$present == 1, "Present", "Absent"), levels = c("Present", "Absent"))
+    base <- do.call(rbind, lapply(unique(occ$label), function(s) {
+      b <- adm1[, 0]; b$species <- factor(s, levels = panels); b }))
+    occ_layers <- list(
+      geom_sf(data = base, fill = "grey96", colour = NA),
+      geom_sf(data = pts, aes(shape = Recorded), size = 1.9, stroke = 0.6,
+              colour = det_cols$ink, fill = det_cols$ink),
+      scale_shape_manual(values = c(Present = 21, Absent = 1), name = "Field records",
+                         guide = guide_legend(title.position = "top", override.aes = list(size = 2.6))))
+  }
 
   ggplot() +
     geom_sf(data = long, aes(fill = value), colour = NA) +
+    occ_layers +
     geom_sf(data = adm1, fill = NA, colour = det_cols$border1, linewidth = 0.25) +
-    facet_wrap(~species, ncol = min(length(sp), 4)) +
+    facet_wrap(~species, ncol = if (length(panels) == 5) 5 else min(length(panels), 4), drop = FALSE) +
     scale_fill_viridis_c(option = "mako", direction = -1, end = 0.85, limits = c(0, 1), na.value = "grey85",
                          name = "Relative probability\nof occurrence",
                          guide = guide_colourbar(barwidth = 12, barheight = 0.6, title.position = "top")) +
@@ -199,15 +261,36 @@ fig_vectors_text <- function(slug) {
   by_yr <- if (length(yrs) > 1)
     paste0(" Publication year by species: ",
            paste0(m$species, " (", ifelse(is.na(yr), "year not recorded", yr), ")", collapse = ", "), ".") else ""
+  occ <- read_vector_occurrence(slug)
+  occ_src <- occ_source(occ)
   list(
     caption = paste0("Modelled relative probability of occurrence of ", n, " dominant malaria vector species by ",
                      tolower(s$admin2_label), ", ", s$country_name, ".", yr_txt,
-                     if (anyNA(d[, setdiff(names(d), c("name_1", "name_2")), drop = FALSE])) " Grey areas have no data in the surface." else ""),
+                     if (anyNA(d[, setdiff(names(d), c("name_1", "name_2")), drop = FALSE])) " Grey areas have no data in the surface." else "",
+                     occ_caption(occ)),
     source  = paste0("Malaria Atlas Project (malariaAtlas package, retrieved ", m$retrieved_date[1], "): ",
                      paste(unique(fix_utf8(m$title[nzchar(m$title)])), collapse = "; "), ".", by_yr,
                      " Each ", tolower(s$admin2_label), " shows the mean of the surface within it. ",
-                     boundary_source(slug))
+                     occ_src, boundary_source(slug))
   )
+}
+
+## Caption and source sentences for the optional field-records panel
+occ_caption <- function(occ) {
+  if (is.null(occ)) return("")
+  yrs <- range(occ$year, na.rm = TRUE)
+  paste0(" The last panel is not modelled: it shows field records of *", unique(occ$label)[1],
+         "*, for which MAP has no surface, at sites where it was found (filled) or looked for and not found (open), ",
+         yrs[1], " to ", yrs[2], ". Areas without points were not sampled, not shown to be free of the species.")
+}
+occ_source <- function(occ) {
+  if (is.null(occ)) return("")
+  note <- unique(occ$source_note[nzchar(occ$source_note)])
+  paste0("*", unique(occ$label)[1], "* records: ", nrow(occ), " records at ",
+         nrow(unique(occ[c("lon", "lat")])), " sites from ",
+         length(unique(paste(occ$author, occ$publication_year))), " studies, ",
+         if (length(note)) paste0(note[1], " (https://vectoratlas.icipe.org)") else "field studies",
+         ", extracted by the researcher. ")
 }
 
 ## --------------------------------------------------------------------------

@@ -100,6 +100,10 @@ Items marked **CHECK** need the researcher's confirmation before the page goes l
 
 ## 5. Open items for the team
 
-- **Mosquito map (Figure 8).** The shared script maps *An. funestus*, *An. arabiensis*, *An. gambiae* s.s. and *An. merus*. It does not show *An. mascarensis*, which the text calls the main vector on the east coast. Decide whether to add a Madagascar species set, if MAP has a surface for it.
+- ~~**Mosquito map (Figure 8).** The shared script maps *An. funestus*, *An. arabiensis*, *An. gambiae* s.s. and *An. merus*. It does not show *An. mascarensis*, which the text calls the main vector on the east coast.~~ **Resolved 2026-12-15:**
+  - MAP has no surface and no occurrence records for *An. mascarensis*. The researcher sent `mascarensis-presence-absence.xlsx`: 66 records (59 present, 7 absent) at 57 sites, 1997–2018, from 18 studies, extracted from the Vector Atlas full data release of 2026-06-18.
+  - Checked against that release: all 66 rows are in it (Vector Atlas holds 133 *An. mascarensis* rows from the same 18 sources; her file has one row per site and sampling year). All points fall inside Madagascar. Two sites have both a presence and an absence record (different sampling years); both are shown.
+  - Her file is kept unedited. `R/sec10_vector_profile.R` gained `import_vector_occurrence()`, which writes `data/vectors/madagascar/occurrence.csv`; `fig_vectors()` now adds a field-records panel (filled = present, open = absent) when that file exists. Other countries are unchanged.
+  - The caption says the panel is not modelled and that areas without points were not sampled. The source line and the "Data and map sources" list cite Vector Atlas.
 - **Researcher's own figures.** The stratification and faciès maps (Figures 6–7) use geoBoundaries with the 2018 regions; the rest of the page uses MAP boundaries. The maps are kept as submitted.
 - **Going live.** Rename `countries/madagascar_TEST.qmd` to `countries/madagascar.qmd`, add Madagascar to the Countries menu in `_quarto.yml`, and render. `step3_generate_qmd.R` was run with `country_name = "Madagascar"`, `slug = "madagascar"` and `dhis2_year = "2021"`.
