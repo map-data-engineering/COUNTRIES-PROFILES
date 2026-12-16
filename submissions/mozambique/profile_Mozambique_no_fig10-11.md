@@ -37,7 +37,7 @@ Mozambique sits in southeastern Africa within the WHO African Region, among the 
 | Statistic | Value | Year | Source |
 |:---|:---|:---|:---|
 | Population | 35631653 | 2025 | World Bank World Development Indicators, retrieved 5 Sep 2026.|
-| Population at risk | 34631766 | 2024 | WHO World Malaria Report 2025 (published 4 Dec 2025).|
+| Population at risk | 35631653 | 2025 | WHO World Malaria Report 2026.|
 | Prevalence | 32.3% | 2023 | STATcompiler, indicator|
 | Incidence | 295.1 per 1000 | 2024 | WHO World Malaria Report 2025 (published 4 Dec 2025).|
 | Mortality | 51.8 per 100,000 | 2024 | WHO World Malaria Report 2025 (published 4 Dec 2025).|
@@ -58,28 +58,13 @@ Mozambique lies between latitudes 10°S to 27°S and longitudes 30°E to 41°E, 
 
 ## 4. Malaria Situation
 
-Mozambique contributes to more than 3.6% of estimated global malaria cases annually, one of five countries (alongside Nigeria, DRC, Ethiopia, and Uganda) that together account for over half of all global cases, and one of 11 high-burden African countries that account for roughly two-thirds of global cases and deaths (WHO, 2025). WHO estimates about 10.2 million malaria cases and 17,946 deaths in Mozambique in 2024 (WHO, 2025). The national programme's routine reports for the same year are higher for cases, about 11.5 million, and far lower for deaths, 358 in-hospital deaths, because routine data count only the cases and deaths seen at health facilities (WHO, 2025). Efforts to reduce transmission have resulted in some improvements: cases fell 12% and deaths 1% between 2023 and 2024, but cyclones and extremist-group activity remain the greatest threats to this progress, as the resulting displacement, deaths, and breaks in service provision often leave societies vulnerable (WHO, 2024; WHO, 2025).
+Mozambique contributes to more than 3.8% of estimated global malaria cases annually, one of five countries (alongside Nigeria, DRC, Ethiopia, and Uganda) that together account for over half of all global cases (WHO, 2026). WHO estimates about 12,842,310 malaria comfirmed cases and 496 deaths in Mozambique in 2024 (WHO, 2026). The national programme's routine reports for the same year are higher for cases, about 11.5 million, and far lower for deaths, 358 in-hospital deaths, because routine data count only the cases and deaths seen at health facilities (WHO, 2025). Efforts to reduce transmission have resulted in some improvements: cases fell 12% and deaths 1% between 2023 and 2024, but cyclones and extremist-group activity remain the greatest threats to this progress, as the resulting displacement, deaths, and breaks in service provision often leave societies vulnerable (WHO, 2024; WHO, 2025).
 
 ---
 
 ## 5. History of Malaria
 
-Mozambique's modern programme dates to the re-establishment of the NMCP in 1982, 
-but the decisive shift came in the mid-2000s, when failing monotherapies gave way to 
-artemisinin-based combination therapy and intermittent preventive treatment in 
-pregnancy began nationally (MISAU, 2006). 
-Over the following decade the programme built out universal coverage: vector control and 
-parasitological diagnosis, mass insecticide-treated net campaigns, indoor residual spraying in selected high-burden districts and 
-rapid diagnostic tests extended to community level under successive strategic plans in 
-2012, 2017 and 2023, with nationwide DHIS2 reporting from 2015 giving district-level 
-routine data for the first time; since 2020 the emphasis has moved from 
-uniform national coverage to subnational tailoring, with intervention packages 
-assigned by stratum (MISAU, 2023). 
-The current mix combines pyrethroid chlorfenapyr nets deployed against widespread pyrethroid resistance, 
-targeted IRS, IPTp, seasonal malaria chemoprevention in Nampula (introduced in 2022; the 2024–25 campaign was cancelled in January 2025 amid post-election unrest), universal testing with RDTs followed by artemether-lumefantrine and 
-the R21 vaccine introduced in Zambézia in 2024 though cyclones, COVID-19 and post election unrest have repeatedly interrupted delivery 
-and the 2023-2030 plan remains costed well beyond secured financing (Gavi, the Vaccine Alliance, 2024; 
-Malaria Consortium, 2025; GiveWell, 2025; MISAU, 2023; OCHA, 2026).
+Mozambique's modern programme dates to the re-establishment of the NMCP in 1982, but the decisive shift came in the mid-2000s, when failing monotherapies gave way to artemisinin-based combination therapy and intermittent preventive treatment in pregnancy began nationally (MISAU, 2006). Over the following decade the programme built out universal coverage: vector control and parasitological diagnosis, mass insecticide-treated net campaigns, indoor residual spraying in selected high-burden districts and rapid diagnostic tests extended to community level under successive strategic plans in 2012, 2017 and 2023, with nationwide DHIS2 reporting from 2015 giving district-level routine data for the first time; since 2020 the emphasis has moved from uniform national coverage to subnational tailoring, with intervention packages assigned by stratum (MISAU, 2023). The current mix combines pyrethroid chlorfenapyr nets deployed against widespread pyrethroid resistance, targeted IRS, IPTp, seasonal malaria chemoprevention in Nampula (introduced in 2022; the 2024–25 campaign was cancelled in January 2025 amid post-election unrest), universal testing with RDTs followed by artemether-lumefantrine and the R21 vaccine introduced in Zambézia in 2024 though cyclones, COVID-19 and post election unrest have repeatedly interrupted delivery and the 2023-2030 plan remains costed well beyond secured financing (Gavi, the Vaccine Alliance, 2024; Malaria Consortium, 2025; GiveWell, 2025; MISAU, 2023; OCHA, 2026).
 
 ![**Figure:**](<C:/Users/HP/Desktop/Map's_Project/Country_Profile/country-submission-template/Images/figure_04_timeline.png>)
 **Figure 2:** Timeline of malaria policy changes and intervention milestones, Mozambique, 1982-2026.
@@ -99,7 +84,7 @@ Malaria Consortium, 2025; GiveWell, 2025; MISAU, 2023; OCHA, 2026).
 | Suspected malaria cases | 23,225,241 | 2022 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
 | Patients receiving a diagnostic test | 23,206,871 | 2022 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
 | Total malaria cases | 12,405,868 | 2022 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
-| Confirmed cases | 12,387,459 | 2022 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
+| Confirmed cases | 12,842,310 | 2026 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
 | Presumed cases | 18,409 | 2022 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
 | Cases confirmed | 99.9% | 2022 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
 | Test positive rate | 53.4% | 2022 | SIS-MA (DHIS2), via [PMI Mozambique Malaria Profile FY 2024](https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf), Table 4 |
