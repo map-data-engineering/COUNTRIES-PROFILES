@@ -48,7 +48,7 @@ Mozambique sits in southeastern Africa within the WHO African Region, among the 
 
 ## 3. Administrative Boundaries
 
-Mozambique lies between latitudes 10°S to 27°S and longitudes 30°E to 41°E, occupying 799,380 km² along the south-east African coast. The country is organised into nested administrative levels: the national boundary (level 0), 11 provinces (level 1), 161 districts (level 2), 457 administrative posts (postos administrativos, level 3) and 1,712 localities (localidades, level 4) (OCHA, 2026). Health districts, managed by the District Health, Women and Social Action Services (SDSMAS), match the administrative districts. This makes the district a practical unit for stratifying malaria risk and planning interventions.
+Mozambique lies between latitudes 10°S to 27°S and longitudes 30°E to 41°E, occupying 799,380 km² along the south-east African coast. The country is organised into nested administrative levels including the national boundary (level 0), 11 provinces (level 1), 161 districts (level 2), 457 administrative posts (postos administrativos, level 3) and 1,712 localities (localidades, level 4) (OCHA, 2026). Health districts, managed by the District Health, Women and Social Action Services (SDSMAS), match the administrative districts. This makes the district a practical unit for stratifying malaria risk and planning interventions.
 
 ![**Figure:**](<C:/Users/HP/Desktop/Map's_Project/Country_Profile/country-submission-template/Images/Mozambique_StudyArea_Map.png>)
 **Figure 1:**Administrative geography of Mozambique: 11 provinces and 161 district-level units  
