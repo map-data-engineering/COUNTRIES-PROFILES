@@ -11,7 +11,7 @@
 ## ==========================================================================
 
 sp_epithets <- c("funestus", "gambiae", "arabiensis", "coluzzii", "merus", "melas", "stephensi",
-                 "nili", "moucheti", "pharoensis", "rivulorum", "leesoni", "parensis", "vaneedeni",
+                 "nili", "moucheti", "mascarensis", "pharoensis", "rivulorum", "leesoni", "parensis", "vaneedeni",
                  "coustani", "squamosus", "ziemanni", "culicifacies", "minimus", "dirus", "albimanus",
                  "sinensis", "maculatus", "darlingi", "labranchiae", "sergentii", "demeilloni", "longipalpis",
                  "falciparum", "vivax", "malariae", "ovale", "knowlesi")
