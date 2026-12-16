@@ -48,29 +48,17 @@ Mozambique sits in southeastern Africa within the WHO African Region, among the 
 
 ## 3. Administrative Boundaries
 
-Mozambique lies between latitudes 10°S to 27°S and longitudes 30°E to 41°E, occupying 799,380 km² along the south-east African coast. 
-It is divided into eleven provinces, 154 statutory districts, 457 postos administrativos and 1,712 localidades, alongside a separate elected structure of 65 municipalities (OCHA, 2025). 
-OCHA's Common Operational Dataset renders 161 admin-2 units because it treats Maputo City's seven distritos municipais as districts; 
-use 161 for any geospatial work, since the DHIS2 organisation units, the facility registry and the SNT layers are all built on it. 
-Health districts follow the administrative districts, which is what makes district-level stratification operationally tractable. The maps on this page use the Malaria Atlas Project boundary set, which also has 161 district-level units.
+Mozambique lies between latitudes 10°S to 27°S and longitudes 30°E to 41°E, occupying 799,380 km² along the south-east African coast. The country is organised into nested administrative levels: the national boundary (level 0), 11 provinces (level 1), 161 districts (level 2), 457 administrative posts (postos administrativos, level 3) and 1,712 localities (localidades, level 4) (OCHA, 2026). Health districts, managed by the District Health, Women and Social Action Services (SDSMAS), match the administrative districts. This makes the district a practical unit for stratifying malaria risk and planning interventions.
 
 ![**Figure:**](<C:/Users/HP/Desktop/Map's_Project/Country_Profile/country-submission-template/Images/Mozambique_StudyArea_Map.png>)
 **Figure 1:**Administrative geography of Mozambique: 11 provinces and 161 district-level units  
-**Source:** OCHA Common Operational Dataset, 2025; Subnational Administrative Boundaries (COD-AB): https://data.humdata.org/dataset/cod-ab-moz
+**Source:** OCHA Common Operational Dataset, 2026; Subnational Administrative Boundaries (COD-AB): https://data.humdata.org/dataset/cod-ab-moz
 
 ---
 
 ## 4. Malaria Situation
 
-Mozambique contributes to more than 3.6% of estimated global malaria cases annually, 
-one of five countries (alongside Nigeria, DRC, Ethiopia, and Uganda) that together account for over half of all global cases, 
-and one of 11 high-burden African countries that account for roughly two-thirds of global cases and deaths (WHO, 2025). 
-WHO estimates about 10.2 million malaria cases and 17,946 deaths in Mozambique in 2024 (WHO, 2025). 
-The national programme's routine reports for the same year are higher for cases, about 11.5 million, 
-and far lower for deaths, 358 in-hospital deaths, because routine data count only the cases and deaths seen at health facilities (WHO, 2025). 
-Efforts to reduce transmission have resulted in some improvements: cases fell 12% and deaths 1% between 2023 and 2024, 
-but cyclones and extremist-group activity remain the greatest threats to this progress, as the resulting displacement, 
-deaths, and breaks in service provision often leave societies vulnerable (WHO, 2024; WHO, 2025).
+Mozambique contributes to more than 3.6% of estimated global malaria cases annually, one of five countries (alongside Nigeria, DRC, Ethiopia, and Uganda) that together account for over half of all global cases, and one of 11 high-burden African countries that account for roughly two-thirds of global cases and deaths (WHO, 2025). WHO estimates about 10.2 million malaria cases and 17,946 deaths in Mozambique in 2024 (WHO, 2025). The national programme's routine reports for the same year are higher for cases, about 11.5 million, and far lower for deaths, 358 in-hospital deaths, because routine data count only the cases and deaths seen at health facilities (WHO, 2025). Efforts to reduce transmission have resulted in some improvements: cases fell 12% and deaths 1% between 2023 and 2024, but cyclones and extremist-group activity remain the greatest threats to this progress, as the resulting displacement, deaths, and breaks in service provision often leave societies vulnerable (WHO, 2024; WHO, 2025).
 
 ---
 
