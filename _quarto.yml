@@ -58,6 +58,8 @@ format:
     include-in-header:
       - includes/fonts.html
       - includes/vendor-shims.html
+    filters:
+      - includes/linkify-citations.lua
     toc: false
     anchor-sections: false
     link-external-newwindow: true

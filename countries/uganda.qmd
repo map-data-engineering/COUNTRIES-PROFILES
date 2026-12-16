@@ -117,6 +117,8 @@ with_root(fig_admin_map("uganda"))
 
 **Source:** `r italicise_species(txt_admin_map$source)`
 
+`r download_link("uganda", "fig-admin-map")`
+
 
 ---
 
@@ -158,6 +160,8 @@ with_root(fig_timeline("uganda"))
 ```
 
 **Source:** `r italicise_species(txt_timeline$source)`
+
+`r download_link("uganda", "fig-timeline")`
 
 ```{r}
 #| echo: false
@@ -307,6 +311,8 @@ with_root(fig_health_system("uganda"))
 ```
 
 **Source:** `r italicise_species(txt_health_system$source)`
+
+`r download_link("uganda", "fig-health-system")`
 
 
 **Community health workers:** Health data in Uganda start at the community level, where Community Health Workers (CHWs), known as Village Health Teams (VHTs), record the malaria cases they test and treat through integrated Community Case Management (iCCM) and report monthly to their supervising health facility. Facilities compile these with their own records into weekly surveillance (IDSR) and monthly HMIS reports, which districts validate in DHIS2 before the Ministry of Health's Division of Health Information hosts them and the National Malaria Control Division (NMCD) extracts the malaria data into its national data repository (MoH, 2021). The analysed information flows back down to districts, facilities and communities through reports, bulletins and review meetings to guide decisions.

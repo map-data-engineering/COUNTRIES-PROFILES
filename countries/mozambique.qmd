@@ -117,6 +117,8 @@ with_root(fig_admin_map("mozambique"))
 
 **Source:** `r italicise_species(txt_admin_map$source)`
 
+`r download_link("mozambique", "fig-admin-map")`
+
 
 ---
 
@@ -174,6 +176,8 @@ with_root(fig_timeline("mozambique"))
 ```
 
 **Source:** `r italicise_species(txt_timeline$source)`
+
+`r download_link("mozambique", "fig-timeline")`
 
 ```{r}
 #| echo: false
@@ -322,6 +326,8 @@ with_root(fig_health_system("mozambique"))
 ```
 
 **Source:** `r italicise_species(txt_health_system$source)`
+
+`r download_link("mozambique", "fig-health-system")`
 
 
 ### Community Health Workers (CHWs)

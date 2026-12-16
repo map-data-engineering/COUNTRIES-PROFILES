@@ -28,7 +28,7 @@ fig_facility_rank <- function(slug) {
   tab$tier   <- factor(tab$tier, levels = rev(fac_tier_levels))
   tot$name_1 <- factor(tot$name_1, levels = tot$name_1)
 
-  ggplot(tab, aes(x = name_1, y = Freq, fill = tier)) +
+  p <- ggplot(tab, aes(x = name_1, y = Freq, fill = tier)) +
     geom_col(width = 0.7) +
     geom_text(data = tot, aes(x = name_1, y = Freq, label = format(Freq, big.mark = ","), fill = NULL),
               hjust = -0.15, size = 3.3, colour = det_cols$ink) +
@@ -42,6 +42,7 @@ fig_facility_rank <- function(slug) {
           axis.text.y = element_text(colour = det_cols$ink, size = 10),
           axis.text.x = element_text(colour = det_cols$muted),
           axis.title.x = element_text(colour = det_cols$muted, margin = margin(t = 6)))
+  interactive_fig(p, height_in = fig_facility_rank_height(slug), filename = paste0(slug, "-facility-rank"))
 }
 
 fig_facility_rank_text <- function(slug) {

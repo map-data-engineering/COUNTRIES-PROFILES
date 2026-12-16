@@ -20,7 +20,7 @@ fig_facility_map <- function(slug) {
   adm1$name_1 <- tidy_names(adm1$name_1)
   lab  <- sf::st_point_on_surface(adm1)           # province names, placed inside each province
 
-  ggplot() +
+  p <- ggplot() +
     geom_sf(data = adm2, fill = "#F7F8FA", colour = det_cols$border2, linewidth = 0.1) +
     geom_sf(data = adm1, fill = NA, colour = det_cols$border1, linewidth = 0.4) +
     geom_sf(data = f, aes(fill = tier, shape = tier, size = tier),
@@ -35,6 +35,7 @@ fig_facility_map <- function(slug) {
     theme_det() +
     det_map_grid() +
     theme(legend.position = "bottom")
+  interactive_fig(p, height_in = 7, filename = paste0(slug, "-facility-map"))
 }
 
 fig_facility_map_text <- function(slug) {

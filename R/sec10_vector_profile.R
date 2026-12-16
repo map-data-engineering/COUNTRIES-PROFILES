@@ -223,7 +223,7 @@ fig_vectors <- function(slug) {
                          guide = guide_legend(title.position = "top", override.aes = list(size = 2.6))))
   }
 
-  ggplot() +
+  p <- ggplot() +
     geom_sf(data = long, aes(fill = value), colour = NA) +
     occ_layers +
     geom_sf(data = adm1, fill = NA, colour = det_cols$border1, linewidth = 0.25) +
@@ -237,6 +237,7 @@ fig_vectors <- function(slug) {
           strip.background = element_blank(),
           strip.text = element_text(face = "italic", hjust = 0.5, size = 11, margin = margin(t = 4, b = 8)),
           panel.spacing = grid::unit(0.8, "lines"))
+  interactive_fig(p, height_in = fig_vectors_height(slug), filename = paste0(slug, "-vectors"))
 }
 
 fix_utf8 <- function(x) {          # repairs "DÃ¶nitz" style text

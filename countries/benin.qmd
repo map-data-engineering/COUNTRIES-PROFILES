@@ -113,6 +113,8 @@ with_root(fig_admin_map("benin"))
 
 **Source:** `r italicise_species(txt_admin_map$source)`
 
+`r download_link("benin", "fig-admin-map")`
+
 
 
 

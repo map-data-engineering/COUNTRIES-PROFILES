@@ -35,10 +35,30 @@ read_references <- function(slug) {
   need <- c("title", "url", "description", "tag")
   if (!all(need %in% hdr))
     stop("The references table needs columns: Title, URL, Description, Tag. Found: ", paste(cells[[1]], collapse = ", "))
+  ## "Cite" is optional: the short author/org-year key (e.g. "WHO, 2025") that
+  ## write_citation_map() uses to turn matching in-text citations into links.
+  has_cite <- "cite" %in% hdr
   rows <- lapply(cells[-1], function(r) { length(r) <- length(hdr); r[is.na(r)] <- ""; r })
   df <- as.data.frame(do.call(rbind, rows), stringsAsFactors = FALSE)
   names(df) <- hdr
-  df[nzchar(df$title), need]
+  df <- df[nzchar(df$title), c(need, if (has_cite) "cite")]
+  if (!has_cite) df$cite <- ""
+  df$url <- normalize_url(df$url)
+  df
+}
+
+## "—" / blank / prose notes like "Not yet published online" mean no URL;
+## a bare domain (who.int/..., data.worldbank.org) is not a link without a
+## scheme -- without this it renders as a dead relative link
+## (e.g. countries/who.int/...) instead of https://who.int/...
+normalize_url <- function(url) {
+  url <- trimws(url)
+  looks_like_domain <- grepl("^[A-Za-z0-9.-]+\\.[A-Za-z]{2,}([/?#].*)?$", url)
+  has_scheme <- grepl("^https?://", url)
+  url[!has_scheme & !looks_like_domain] <- ""   # not a URL at all (e.g. "Not yet published online")
+  needs_scheme <- nzchar(url) & !has_scheme
+  url[needs_scheme] <- paste0("https://", url[needs_scheme])
+  url
 }
 
 ## used = which DET-built figures are on the page: "boundaries", "facilities", "vectors"
@@ -84,7 +104,27 @@ render_references <- function(slug, used = character(0)) {
     }
   }
   if (length(src)) out <- c(out, "### Data and map sources used for the figures on this page", "", paste0("- ", src), "")
+  write_citation_map(slug, r)
   italicise_species(out)
+}
+
+## Writes <slug>.json (Cite key -> URL) to _citation_map/, read at render time
+## by includes/linkify-citations.lua so every "(Author, Year)" in the prose
+## that matches a Cite key becomes a link to that reference, with no further
+## markup needed in the .qmd. Rows with no Cite or no URL are skipped; a page
+## with nothing to link just gets an empty map, and the filter leaves it alone.
+write_citation_map <- function(slug, r = NULL, dir = "_citation_map") {
+  if (is.null(r)) r <- read_references(slug)
+  r <- r[nzchar(r$cite) & nzchar(r$url), c("cite", "url")]
+  ## A row's Cite cell may list more than one key for the same source
+  ## (e.g. "PMI, 2024; SIS-MA, via PMI, 2024"), each separated by ";".
+  keys <- strsplit(r$cite, "\\s*;\\s*")
+  map <- setNames(rep(r$url, lengths(keys)), trimws(unlist(keys)))
+  map <- as.list(map[nzchar(names(map))])
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  writeLines(jsonlite::toJSON(map, auto_unbox = TRUE, pretty = TRUE),
+             file.path(dir, paste0(slug, ".json")))
+  invisible(map)
 }
 
 ## Console report, printed when the page is generated
@@ -109,5 +149,15 @@ reference_checks <- function(slug) {
   miss <- m[!vapply(m, function(s) any(grepl(tolower(s), hay, fixed = TRUE)), logical(1))]
   if (length(miss)) cat("  Cited in the text but the reference list does not mention the first author: ",
                         paste(miss, collapse = ", "), ". Put the author and year in the reference title.\n", sep = "")
+
+  ## "(Author/Org, Year; ...)" citations with no matching Cite key: these
+  ## won't be hyperlinked by linkify-citations.lua. Either give the matching
+  ## row a Cite value, or add the missing reference.
+  parens <- unlist(regmatches(txt, gregexpr("\\([A-Z][^()]{2,80}[0-9]{4}[a-z]?\\)", txt, perl = TRUE)))
+  keys <- unique(trimws(unlist(strsplit(gsub("^\\(|\\)$", "", parens), ";\\s*"))))
+  cites <- trimws(unlist(strsplit(r$cite[nzchar(r$cite)], "\\s*;\\s*")))
+  uncited <- sort(keys[!(keys %in% cites)])
+  if (length(uncited)) cat("  Not linked (no matching Cite key in the references table): ",
+                           paste(uncited, collapse = "; "), "\n", sep = "")
   invisible(r)
 }

@@ -122,6 +122,8 @@ with_root(fig_admin_map("madagascar"))
 
 **Source:** `r italicise_species(txt_admin_map$source)`
 
+`r download_link("madagascar", "fig-admin-map")`
+
 
 ---
 
@@ -181,6 +183,8 @@ with_root(fig_timeline("madagascar"))
 ```
 
 **Source:** `r italicise_species(txt_timeline$source)`
+
+`r download_link("madagascar", "fig-timeline")`
 
 ```{r}
 #| echo: false
@@ -340,6 +344,8 @@ with_root(fig_health_system("madagascar"))
 ```
 
 **Source:** `r italicise_species(txt_health_system$source)`
+
+`r download_link("madagascar", "fig-health-system")`
 
 
 ### Community health workers (CHWs)

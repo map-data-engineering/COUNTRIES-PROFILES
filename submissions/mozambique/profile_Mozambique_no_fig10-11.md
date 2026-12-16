@@ -347,31 +347,31 @@ because it identifies cytochrome P450 monooxygenases as the mechanism and is the
 
 ## 11. References
 
-| Title | URL | Description | Tag |
-|:---|:---|:---|:---|
-| PMI MOP | https://www.pmi.gov/wp-content/uploads/2024/04/FY-2024-Mozambique-MOP-1.pdf | Planned PMI activities, commodity quantities and budget by intervention | Intervention |
-| National Strategic Plan 2023 | https://drive.google.com/file/d/1pwltiFoG4WESYsBspG4SR4nTJyyrmaE_/view | Targets, stratification method, costed intervention packages, funding gap | Policy/Strategic Plan |
-| DHS STATcompiler | https://www.statcompiler.com/ | Survey indicators: prevalence, ITN use, IPTp, care-seeking, by province and survey | Epidemiology |
-| RHIS | https://drive.google.com/file/d/1_qfr-xuowp4cPTpSH28I695BYzwLDtKe/view | Structure and indicator definitions of the routine reporting system | Health System |
-| PNCM, INFORM and LSHTM. Epidemiology and control profile of malaria in Mozambique (2015, version 2 2017) | https://web-archive.lshtm.ac.uk/www.linkmalaria.org/sites/link/files/content/country/profiles/Mozambique-profile-web.pdf | Earlier country profile; historical baseline for burden, vectors and control | Epidemiology |
-| Harp RD et al. Interannual Climate Variability and Malaria in Mozambique (2021) | https://agupubs.onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2020GH000322 | Rainfall–case lag and interannual climate effects on transmission | Epidemiology |
-| End Malaria Global Community Health Dashboard | https://dashboards.endmalaria.org/en/global-community-health | CHW coverage and community case management indicators | Health System |
-| WHO World Malaria Report 2025 annexes | https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025 | Burden 2000–2024, routine surveillance, commodities, financing, policy adoption | Epidemiology |
-| World Bank, World Development Indicators | https://data.worldbank.org/country/mozambique | Urban population and employment in agriculture | Epidemiology |
-| PMI Mozambique Malaria Profile FY 2024 | https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf | DHIS2/SIS-MA indicator table for 2022, explicitly attributed; SNT stratification and district incidence maps | Epidemiology |
-| SIS-MA national DHIS2 instance | https://sisma.misau.gov.mz/ | Source of all routine malaria indicators | Health System |
-| Strategic plan for malaria control in Mozambique 2006–2009 | https://afro.who.int/sites/default/files/2017-06/Strategic%20plan%20for%20malaria%20control%20in%20Mozambique.pdf | Dates treatment policy changes: AQ+SP 2002, artesunate+SP late 2004, IPTp 2006 | Policy/Strategic Plan |
-| R21/Matrix-M malaria vaccine introduction, August 2024 | https://www.gavi.org/news/media-room/mozambique-introduces-malaria-vaccines-routine-immunization | Dates and geography of vaccine roll out (Zambézia, 22 districts) | Intervention |
-| Malaria Consortium SMC in Mozambique | https://www.malariaconsortium.org/country/mozambique | SMC pilot, scale-up and the 2024–25 Nampula cancellation | Intervention |
-| GiveWell: Malaria Consortium renewal grant for SMC in Nampula Province (2025) | https://www.givewell.org/node/4238 | Records the January 2025 cancellation of the 2024–25 Nampula SMC campaign | Intervention |
-| Kiuru et al. Multiple insecticide resistance in Anopheles funestus, Mopeia (2025) | https://doi.org/10.1186/s12936-025-05321-w | Phenotypic and molecular resistance, 2021–22; rationale for dual AI nets | Resistance |
-| Casimiro S et al. Insecticide resistance in Anopheles funestus from Mozambique (2006) | https://doi.org/10.1093/jmedent/43.2.267 | National baseline, 19 districts 2000–02; the start of the resistance trajectory | Resistance |
-| Abílio AP et al. Emergence of insecticide resistance in central Mozambique (2011) | https://doi.org/10.1186/1475-2875-10-110 | Zambézia 2006–10; the middle point showing resistance spreading north from the south | Resistance |
-| Wiebe A et al. Geographical distributions of African malaria vector sibling species (2017) | https://doi.org/10.1186/s12936-017-1734-y | Source of the An. funestus, An. gambiae s.s. and An. merus distribution surfaces; CC BY 4.0 attribution is a licence condition | Vector Bionomics |
-| Sinka ME et al. The dominant Anopheles vectors of human malaria in Africa (2010) | https://doi.org/10.1186/1756-3305-3-117 | Source of the An. arabiensis distribution surface; bionomic précis per species | Vector Bionomics |
-| Malaria Atlas Project | https://data.malariaatlas.org/ | Portal from which the vector rasters and occurrence points were downloaded | Vector Bionomics |
-| OCHA- Administrative boundaries (COD-AB) Mozambique v02 | https://data.humdata.org/dataset/cod-ab-moz | Province, district and posto boundaries; P-codes for joining | Health System |
-| OCHA- Mozambique health facilities / Master Health Facility List | https://data.humdata.org/dataset/mozambique-health-facilities | Geolocated health facilities; source of the facility map (2017 vintage, CC0) | Health System |
-| NASA POWER climatology (PRECTOTCORR, T2M), 1991–2020 | https://power.larc.nasa.gov/ | Rainfall and temperature by zone and province, MERRA-2 reanalysis; basis of the seasonality figure | Epidemiology |
+| Title | URL | Description | Tag | Cite |
+|:---|:---|:---|:--- | :--- |
+| PMI MOP | https://www.pmi.gov/wp-content/uploads/2024/04/FY-2024-Mozambique-MOP-1.pdf | Planned PMI activities, commodity quantities and budget by intervention | Intervention |  |
+| National Strategic Plan 2023 | https://drive.google.com/file/d/1pwltiFoG4WESYsBspG4SR4nTJyyrmaE_/view | Targets, stratification method, costed intervention packages, funding gap | Policy/Strategic Plan | MISAU, 2023 |
+| DHS STATcompiler | https://www.statcompiler.com/ | Survey indicators: prevalence, ITN use, IPTp, care-seeking, by province and survey | Epidemiology |  |
+| RHIS | https://drive.google.com/file/d/1_qfr-xuowp4cPTpSH28I695BYzwLDtKe/view | Structure and indicator definitions of the routine reporting system | Health System |  |
+| PNCM, INFORM and LSHTM. Epidemiology and control profile of malaria in Mozambique (2015, version 2 2017) | https://web-archive.lshtm.ac.uk/www.linkmalaria.org/sites/link/files/content/country/profiles/Mozambique-profile-web.pdf | Earlier country profile; historical baseline for burden, vectors and control | Epidemiology |  |
+| Harp RD et al. Interannual Climate Variability and Malaria in Mozambique (2021) | https://agupubs.onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2020GH000322 | Rainfall–case lag and interannual climate effects on transmission | Epidemiology | Harp et al., 2021 |
+| End Malaria Global Community Health Dashboard | https://dashboards.endmalaria.org/en/global-community-health | CHW coverage and community case management indicators | Health System |  |
+| WHO World Malaria Report 2025 annexes | https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025 | Burden 2000–2024, routine surveillance, commodities, financing, policy adoption | Epidemiology | WHO, 2025 |
+| World Bank, World Development Indicators | https://data.worldbank.org/country/mozambique | Urban population and employment in agriculture | Epidemiology |  |
+| PMI Mozambique Malaria Profile FY 2024 | https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf | DHIS2/SIS-MA indicator table for 2022, explicitly attributed; SNT stratification and district incidence maps | Epidemiology | PMI, 2024; SIS-MA, via PMI, 2024 |
+| SIS-MA national DHIS2 instance | https://sisma.misau.gov.mz/ | Source of all routine malaria indicators | Health System |  |
+| Strategic plan for malaria control in Mozambique 2006–2009 | https://afro.who.int/sites/default/files/2017-06/Strategic%20plan%20for%20malaria%20control%20in%20Mozambique.pdf | Dates treatment policy changes: AQ+SP 2002, artesunate+SP late 2004, IPTp 2006 | Policy/Strategic Plan | MISAU, 2006 |
+| R21/Matrix-M malaria vaccine introduction, August 2024 | https://www.gavi.org/news/media-room/mozambique-introduces-malaria-vaccines-routine-immunization | Dates and geography of vaccine roll out (Zambézia, 22 districts) | Intervention | Gavi, the Vaccine Alliance, 2024 |
+| Malaria Consortium SMC in Mozambique | https://www.malariaconsortium.org/country/mozambique | SMC pilot, scale-up and the 2024–25 Nampula cancellation | Intervention | Malaria Consortium, 2025 |
+| GiveWell: Malaria Consortium renewal grant for SMC in Nampula Province (2025) | https://www.givewell.org/node/4238 | Records the January 2025 cancellation of the 2024–25 Nampula SMC campaign | Intervention | GiveWell, 2025 |
+| Kiuru et al. Multiple insecticide resistance in Anopheles funestus, Mopeia (2025) | https://doi.org/10.1186/s12936-025-05321-w | Phenotypic and molecular resistance, 2021–22; rationale for dual AI nets | Resistance | Kiuru et al., 2025 |
+| Casimiro S et al. Insecticide resistance in Anopheles funestus from Mozambique (2006) | https://doi.org/10.1093/jmedent/43.2.267 | National baseline, 19 districts 2000–02; the start of the resistance trajectory | Resistance | Casimiro et al., 2006 |
+| Abílio AP et al. Emergence of insecticide resistance in central Mozambique (2011) | https://doi.org/10.1186/1475-2875-10-110 | Zambézia 2006–10; the middle point showing resistance spreading north from the south | Resistance | Abílio et al., 2011 |
+| Wiebe A et al. Geographical distributions of African malaria vector sibling species (2017) | https://doi.org/10.1186/s12936-017-1734-y | Source of the An. funestus, An. gambiae s.s. and An. merus distribution surfaces; CC BY 4.0 attribution is a licence condition | Vector Bionomics | Wiebe et al., 2017 |
+| Sinka ME et al. The dominant Anopheles vectors of human malaria in Africa (2010) | https://doi.org/10.1186/1756-3305-3-117 | Source of the An. arabiensis distribution surface; bionomic précis per species | Vector Bionomics | Sinka et al., 2010 |
+| Malaria Atlas Project | https://data.malariaatlas.org/ | Portal from which the vector rasters and occurrence points were downloaded | Vector Bionomics |  |
+| OCHA- Administrative boundaries (COD-AB) Mozambique v02 | https://data.humdata.org/dataset/cod-ab-moz | Province, district and posto boundaries; P-codes for joining | Health System | OCHA, 2025 |
+| OCHA- Mozambique health facilities / Master Health Facility List | https://data.humdata.org/dataset/mozambique-health-facilities | Geolocated health facilities; source of the facility map (2017 vintage, CC0) | Health System |  |
+| NASA POWER climatology (PRECTOTCORR, T2M), 1991–2020 | https://power.larc.nasa.gov/ | Rainfall and temperature by zone and province, MERRA-2 reanalysis; basis of the seasonality figure | Epidemiology | NASA Langley Research Center, 2025 |
 
 ---

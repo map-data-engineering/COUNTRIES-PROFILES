@@ -94,6 +94,35 @@ save_fig <- function(p, file, width = 9, height = 6.5, dpi = 300) {
   invisible(file)
 }
 
+## ---- interactive, downloadable figures ----------------------------------------
+## Wraps a ggplot in a plotly widget: hover tooltips, zoom/pan, and a one-click
+## PNG export (plotly's built-in camera button), with no extra markup needed on
+## the profile page. Only safe for plots that survive the ggplot->plotly
+## translation (choropleths, points, bars) — custom text-positioned diagrams
+## (the timeline, the health-system chart) and cowplot composites (the admin
+## map's inset) render wrong under ggplotly, so those stay static; see
+## download_link() for giving those a plain PNG download instead.
+## height_in is in the same "inches" unit the fig-height chunk option used,
+## converted at a standard 96 px/inch so panel proportions don't change.
+interactive_fig <- function(p, height_in = 6, filename = "det-figure") {
+  if (!requireNamespace("plotly", quietly = TRUE)) stop("install.packages('plotly')")
+  plotly::ggplotly(p, height = round(height_in * 96)) %>%
+    plotly::config(
+      displaylogo = FALSE,
+      responsive = TRUE,
+      modeBarButtonsToRemove = c("lasso2d", "select2d"),
+      toImageButtonOptions = list(format = "png", filename = filename, scale = 2)
+    )
+}
+
+## Plain "download this figure" link for the figures kept static (see above).
+## Relies on Quarto/knitr's deterministic chunk-figure filename: a chunk
+## labelled fig-xxx in countries/<slug>.qmd always saves to
+## <slug>_files/figure-html/fig-xxx-1.png, right alongside the rendered page.
+download_link <- function(slug, chunk_label, text = "Download figure (PNG)") {
+  sprintf("[⬇ %s](%s_files/figure-html/%s-1.png)", text, slug, chunk_label)
+}
+
 ## ---- helpers shared by the diagram scripts -----------------------------------
 ## Read one sheet of the researcher's epi workbook
 read_epi_sheet <- function(slug, sheet, path = NULL) {

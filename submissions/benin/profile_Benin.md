@@ -171,33 +171,33 @@ Table 4: Resistance profile
 
 ## 11. References
 
-| Title | URL | Description | Tag |
-|---|---|---|---|
-| World Malaria Report 2024 / WHO Global Health Observatory | who.int/teams/global-malaria-programme | Estimated incidence, mortality, population-at-risk | Epidemiology |
-| PMI Benin Malaria Profile | — | Prevalence, indicator survey data | Epidemiology |
-| PMI Benin Malaria Profile (2023) | — | HMIS indicators, health system, vector composition data | Health System |
-| PMI Benin Malaria Profile (2018) | — | Consultation/hospitalization burden shares (verify edition) | Epidemiology |
-| Annuaire des statistiques sanitaires, Benin MoH | — | Routine incidence data | Epidemiology |
-| Severe Malaria Observatory (2024/2026) | severemalaria.org/countries/benin | Global/regional burden share | Epidemiology |
-| Alohoutade SV, et al. (2026) | — | RTS,S vaccine impact modelling | Intervention |
-| Benin Integrated NSP for Elimination (2024–2030) | — | National targets | Policy/Strategic Plan |
-| WHO-AFRO (2012) | — | NSP development manual | Policy/Strategic Plan |
-| WHO-AFRO (2021) | — | World Malaria Day Benin | Policy/Strategic Plan |
-| Omumbo JA, et al. (2013) — *How Well Are Malaria Maps Used to Design and Finance Malaria Control in Africa?* | https://doi.org/10.1371/journal.pone.0053198 | Malaria map use in African programmes | Policy/Strategic Plan |
-| Exemplars in Global Health (2024) | exemplars.health/topics/malaria | SNT methodology context | Policy/Strategic Plan |
-| MARA/ARMA, updated with 2021 case data | — | Transmission-season stratification map (Figure 4); zone/seasonality data | Policy/Strategic Plan |
-| DHIS2.org (2020) | dhis2.org | DHIS2 adoption (2015) and data system context | Health System |
-| Carte Sanitaire Bénin | dev.cartesanitaire-benin.org | Geolocated facility database | Health System |
-| Global Community Health Dashboard | dashboards.endmalaria.org | CHW figures | Health System |
-| Malaria HIS Portals | malariaportal.org | RHIS country profiles | Health System |
-| Mappemonde (2026) | mappemonde.net | Geographic/demographic context | Epidemiology |
-| Britannica (2026) | britannica.com/place/Benin | Capital, general country data | Epidemiology |
-| OpenFactBook/World Factbook (2025) | openfactbook.org/countries/benin | Geography | Epidemiology |
-| Africa.com (2026) | africa.com | Economic activity | Epidemiology |
-| World Bank (2024) | data.worldbank.org | Population | Epidemiology |
-| Merle CS, RTS,S-SMC working group (2023) — *Implementation strategies for the introduction of the RTS,S/AS01 (RTS,S) malaria vaccine in countries with areas of highly seasonal transmission: workshop meeting report* | https://doi.org/10.1186/s12936-023-04657-5 | SMC eligibility, seasonality | Policy/Strategic Plan |
-| Djègbè et al. (2011) — *Dynamics of insecticide resistance in malaria vectors in Benin: first evidence of the presence of L1014S kdr mutation in Anopheles gambiae from West Africa* | https://link.springer.com/article/10.1186/1475-2875-10-261 | First evidence of L1014S kdr mutation in *An. gambiae*, West Africa; nationwide pyrethroid/DDT resistance | Resistance |
-| Salako et al. (2018) — *Baseline entomologic data on malaria transmission in prelude to an indoor residual spraying intervention in the regions of Alibori and Donga, Northern Benin, West Africa* | https://doi.org/10.1186/s12936-018-2507-y | L1014F kdr and ace-1 G119S frequencies, PBO restoration, bendiocarb/pirimiphos-methyl susceptibility, northern Benin | Resistance |
-| Yadouleton et al. (2023) — *Impacts of agricultural insecticide pressure on L1014F/G119S mutations in An. gambiae s.l. in Benin* | https://zenodo.org/records/17934936 | Agricultural pesticide use vs. kdr frequency | Resistance |
-| Snow RW & Marsh K (2002) — *The consequences of reducing transmission of Plasmodium falciparum in Africa* | https://doi.org/10.1016/S0065-308X(02)52013-3 | Rationale for transmission-reduction profiling | Epidemiology |
-| Akpodji S, Agbangla C, Akogbéto M, et al. (2025) — *Spatial and temporal distribution of four malaria vector species and their relative contributions to Plasmodium falciparum transmission along the south–north transect of Benin, West Africa* | https://doi.org/10.1186/s41182-025-00822-5 | Spatial and temporal distribution of four malaria vector species and their relative contributions to *Plasmodium falciparum* transmission along the south–north transect of Benin | Epidemiology |
+| Title | URL | Description | Tag | Cite |
+|---|---|---|--- | --- |
+| World Malaria Report 2024 / WHO Global Health Observatory | who.int/teams/global-malaria-programme | Estimated incidence, mortality, population-at-risk | Epidemiology | WHO World Malaria Report, 2024; WHO, 2024 |
+| PMI Benin Malaria Profile | — | Prevalence, indicator survey data | Epidemiology |  |
+| PMI Benin Malaria Profile (2023) | — | HMIS indicators, health system, vector composition data | Health System | PMI, 2023 |
+| PMI Benin Malaria Profile (2018) | — | Consultation/hospitalization burden shares (verify edition) | Epidemiology | PMI, 2018 |
+| Annuaire des statistiques sanitaires, Benin MoH | — | Routine incidence data | Epidemiology |  |
+| Severe Malaria Observatory (2024/2026) | severemalaria.org/countries/benin | Global/regional burden share | Epidemiology | Severe Malaria Observatory, 2024 |
+| Alohoutade SV, et al. (2026) | — | RTS,S vaccine impact modelling | Intervention | Alohoutade et al., 2026 |
+| Benin Integrated NSP for Elimination (2024–2030) | — | National targets | Policy/Strategic Plan |  |
+| WHO-AFRO (2012) | — | NSP development manual | Policy/Strategic Plan |  |
+| WHO-AFRO (2021) | — | World Malaria Day Benin | Policy/Strategic Plan |  |
+| Omumbo JA, et al. (2013) — *How Well Are Malaria Maps Used to Design and Finance Malaria Control in Africa?* | https://doi.org/10.1371/journal.pone.0053198 | Malaria map use in African programmes | Policy/Strategic Plan |  |
+| Exemplars in Global Health (2024) | exemplars.health/topics/malaria | SNT methodology context | Policy/Strategic Plan |  |
+| MARA/ARMA, updated with 2021 case data | — | Transmission-season stratification map (Figure 4); zone/seasonality data | Policy/Strategic Plan | MARA/ARMA, 2021 |
+| DHIS2.org (2020) | dhis2.org | DHIS2 adoption (2015) and data system context | Health System |  |
+| Carte Sanitaire Bénin | dev.cartesanitaire-benin.org | Geolocated facility database | Health System |  |
+| Global Community Health Dashboard | dashboards.endmalaria.org | CHW figures | Health System |  |
+| Malaria HIS Portals | malariaportal.org | RHIS country profiles | Health System |  |
+| Mappemonde (2026) | mappemonde.net | Geographic/demographic context | Epidemiology |  |
+| Britannica (2026) | britannica.com/place/Benin | Capital, general country data | Epidemiology |  |
+| OpenFactBook/World Factbook (2025) | openfactbook.org/countries/benin | Geography | Epidemiology |  |
+| Africa.com (2026) | africa.com | Economic activity | Epidemiology |  |
+| World Bank (2024) | data.worldbank.org | Population | Epidemiology | World Bank, 2024 |
+| Merle CS, RTS,S-SMC working group (2023) — *Implementation strategies for the introduction of the RTS,S/AS01 (RTS,S) malaria vaccine in countries with areas of highly seasonal transmission: workshop meeting report* | https://doi.org/10.1186/s12936-023-04657-5 | SMC eligibility, seasonality | Policy/Strategic Plan | Merle et al., 2023 |
+| Djègbè et al. (2011) — *Dynamics of insecticide resistance in malaria vectors in Benin: first evidence of the presence of L1014S kdr mutation in Anopheles gambiae from West Africa* | https://link.springer.com/article/10.1186/1475-2875-10-261 | First evidence of L1014S kdr mutation in *An. gambiae*, West Africa; nationwide pyrethroid/DDT resistance | Resistance |  |
+| Salako et al. (2018) — *Baseline entomologic data on malaria transmission in prelude to an indoor residual spraying intervention in the regions of Alibori and Donga, Northern Benin, West Africa* | https://doi.org/10.1186/s12936-018-2507-y | L1014F kdr and ace-1 G119S frequencies, PBO restoration, bendiocarb/pirimiphos-methyl susceptibility, northern Benin | Resistance |  |
+| Yadouleton et al. (2023) — *Impacts of agricultural insecticide pressure on L1014F/G119S mutations in An. gambiae s.l. in Benin* | https://zenodo.org/records/17934936 | Agricultural pesticide use vs. kdr frequency | Resistance |  |
+| Snow RW & Marsh K (2002) — *The consequences of reducing transmission of Plasmodium falciparum in Africa* | https://doi.org/10.1016/S0065-308X(02)52013-3 | Rationale for transmission-reduction profiling | Epidemiology |  |
+| Akpodji S, Agbangla C, Akogbéto M, et al. (2025) — *Spatial and temporal distribution of four malaria vector species and their relative contributions to Plasmodium falciparum transmission along the south–north transect of Benin, West Africa* | https://doi.org/10.1186/s41182-025-00822-5 | Spatial and temporal distribution of four malaria vector species and their relative contributions to *Plasmodium falciparum* transmission along the south–north transect of Benin | Epidemiology |  |
