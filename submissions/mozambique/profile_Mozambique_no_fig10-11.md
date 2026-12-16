@@ -26,14 +26,7 @@
 
 ## 1. Introduction
 
-Mozambique sits in southeastern Africa within the WHO African Region, 
-among the five highest-burden malaria countries globally, with roughly 34.6 million people at risk (WHO, 2024). 
-What sets Mozambique apart is that malaria control here is not a targeted, 
-geographically bounded effort: the entire population is classified as at high risk, 
-with no low-risk or malaria-free zones anywhere in the country. This universal exposure, 
-combined with perennial transmission and a north-east to south-west burden gradient, 
-makes malaria control central to the country's health system,
-with malaria cases equivalent to about a quarter of all outpatient consultations in 2022 (SIS-MA, via PMI, 2024).
+Mozambique sits in southeastern Africa within the WHO African Region, among the five highest-burden malaria countries globally, contributing 3.8% of all 287 million malaria cases in 80 malaria endemic countries  with 35,631,653 people at risk (WHO, 2026). According to Mozambique's National Malaria Strategic Plan 2023–2030, Plasmodium falciparum causes 99.7% of malaria cases in the country, while P. ovale and P. malariae account for 0.19% and 0.09%, respectively. These parasites are transmitted mainly by Anopheles gambiae s.s., An. arabiensis and An. funestus s.s. Malaria parasite prevalence among children aged 6–59 months fell from 39% in 2018 to 32% in 2022–23. However, it rose in Nampula and Sofala provinces, and it remains highest in the northern and central regions, peaking at 54.7% in Nampula (MISAU, 2023).  What sets Mozambique apart is that malaria control here is not a targeted, geographically bounded effort: the entire population is classified as at high risk, with no low-risk or malaria-free zones anywhere in the country. This universal exposure, combined with perennial transmission and a north-east to south-west burden gradient, makes malaria control central to the country's health system, with malaria cases equivalent to about a quarter of all outpatient consultations in 2022 (SIS-MA, via PMI, 2024).
 
 ---
 
