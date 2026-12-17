@@ -21,12 +21,17 @@ with_root({
 
 ## 1. Introduction
 
-Mozambique sits in southeastern Africa within the WHO African Region, 
-among the five highest-burden malaria countries globally, with roughly 34.6 million people at risk (WHO, 2024). 
-What sets Mozambique apart is that malaria control here is not a targeted, 
-geographically bounded effort: the entire population is classified as at high risk, 
-with no low-risk or malaria-free zones anywhere in the country. This universal exposure, 
-combined with perennial transmission and a north-east to south-west burden gradient, 
+Mozambique sits in southeastern Africa within the WHO African Region,
+among the five highest-burden malaria countries globally, contributing an estimated 3.8% of the 287 million malaria cases
+recorded across 80 malaria-endemic countries in 2025, with 35,631,653 people at risk (WHO, 2026).
+Under the National Malaria Strategic Plan 2023–2030, *Plasmodium falciparum* causes 99.7% of cases, with *P. ovale* and *P. malariae*
+accounting for 0.19% and 0.09% respectively, transmitted mainly by *Anopheles gambiae* s.s., *An. arabiensis* and *An. funestus* s.s. (MISAU, 2023).
+Parasite prevalence among children aged 6–59 months fell from 39% in 2018 to 32% in 2022–23, though it rose in Nampula and Sofala provinces
+and remains highest in the northern and central regions, peaking at 54.7% in Nampula (MISAU, 2023).
+What sets Mozambique apart is that malaria control here is not a targeted,
+geographically bounded effort: the entire population is classified as at high risk,
+with no low-risk or malaria-free zones anywhere in the country. This universal exposure,
+combined with perennial transmission and a north-east to south-west burden gradient,
 makes malaria control central to the country's health system,
 with malaria cases equivalent to about a quarter of all outpatient consultations in 2022 (SIS-MA, via PMI, 2024).
 
@@ -93,11 +98,14 @@ kbl(tbl, escape = FALSE) %>%
 
 ## 3. Administrative Boundaries
 
-Mozambique lies between latitudes 10°S to 27°S and longitudes 30°E to 41°E, occupying 799,380 km² along the south-east African coast. 
-It is divided into eleven provinces, 154 statutory districts, 457 postos administrativos and 1,712 localidades, alongside a separate elected structure of 65 municipalities (OCHA, 2025). 
-OCHA's Common Operational Dataset renders 161 admin-2 units because it treats Maputo City's seven distritos municipais as districts; 
-use 161 for any geospatial work, since the DHIS2 organisation units, the facility registry and the SNT layers are all built on it. 
-Health districts follow the administrative districts, which is what makes district-level stratification operationally tractable. The maps on this page use the Malaria Atlas Project boundary set, which also has 161 district-level units.
+Mozambique lies between latitudes 10°S to 27°S and longitudes 30°E to 41°E, occupying 799,380 km² along the south-east African coast.
+It is organised into nested administrative levels: the national boundary (level 0), 11 provinces (level 1), 161 districts (level 2),
+457 administrative posts (postos administrativos, level 3) and 1,712 localities (localidades, level 4), alongside a separate elected
+structure of 65 municipalities (OCHA, 2026).
+OCHA's Common Operational Dataset renders 161 admin-2 units because it treats Maputo City's seven distritos municipais as districts,
+against 154 statutory districts; use 161 for any geospatial work, since the DHIS2 organisation units, the facility registry and the SNT layers are all built on it.
+Health districts, managed by the District Health, Women and Social Action Services (SDSMAS), match the administrative districts,
+which is what makes district-level stratification operationally tractable. The maps on this page use the Malaria Atlas Project boundary set, which also has 161 district-level units.
 
 ```{r}
 #| include: false
@@ -126,15 +134,23 @@ with_root(fig_admin_map("mozambique"))
 
 ## 4. Malaria Situation
 
-Mozambique contributes to more than 3.6% of estimated global malaria cases annually, 
-one of five countries (alongside Nigeria, DRC, Ethiopia, and Uganda) that together account for over half of all global cases, 
-and one of 11 high-burden African countries that account for roughly two-thirds of global cases and deaths (WHO, 2025). 
-WHO estimates about 10.2 million malaria cases and 17,946 deaths in Mozambique in 2024 (WHO, 2025). 
-The national programme's routine reports for the same year are higher for cases, about 11.5 million, 
-and far lower for deaths, 358 in-hospital deaths, because routine data count only the cases and deaths seen at health facilities (WHO, 2025). 
-Efforts to reduce transmission have resulted in some improvements: cases fell 12% and deaths 1% between 2023 and 2024, 
-but cyclones and extremist-group activity remain the greatest threats to this progress, as the resulting displacement, 
-deaths, and breaks in service provision often leave societies vulnerable (WHO, 2024; WHO, 2025).
+Mozambique remains one of the countries most affected by malaria, with an estimated 10.9 million cases (95% CI 7.98–14.7 million) and
+16,300 deaths (95% CI 13,000–21,200) in 2025 — 3.8% of global cases and 2.6% of global deaths, ranking the country fifth worldwide
+after Nigeria, the Democratic Republic of the Congo, Ethiopia and Uganda, which together account for just over half of all cases (WHO, 2026).
+Estimated incidence was 306.8 cases per 1,000 population at risk and mortality 45.8 deaths per 100,000, about 17% and 32% below 2015
+levels respectively — progress, but far short of the 75% reduction set as the Global Technical Strategy's 2025 milestone (WHO, 2026).
+Routine data show a recent setback: the NMCP recorded 12.8 million cases and 496 deaths in 2025, up from 11.6 million cases and
+358 deaths in 2024 (increases of 11% and 39%), reversing the declines seen between 2023 and 2024 (WHO, 2026).
+Reported and estimated figures differ because WHO derives Mozambique's case estimate from parasite-prevalence surveys rather than
+routine counts, and because routine death data capture only in-hospital deaths.
+*Plasmodium falciparum* causes more than 99% of infections, with occasional *P. ovale* and *P. malariae* (MISAU, 2023; WHO, 2026).
+The burden is concentrated in the north and along the coast: in 2022–23, parasite prevalence among children aged 6–59 months was 32%
+nationally, reaching 54.7% in Nampula and 34% in Zambézia and Sofala, against 0% in Maputo City, and more than three times higher in
+rural than in urban areas (39.9% vs 12.0%) (MISAU, 2023).
+Three threats stand out: extreme weather such as cyclones and floods, which trigger malaria surges and disrupt services, as does
+insecurity in Cabo Delgado; widespread pyrethroid resistance in the main vectors; and heavy dependence on external funding, with
+partners providing about 95% of malaria funding and two-thirds of the 2023–2030 strategic plan (around US$1.05 billion) still
+unfunded (WHO, 2026; MISAU, 2023).
 
 ---
 
@@ -332,21 +348,18 @@ with_root(fig_health_system("mozambique"))
 
 ### Community Health Workers (CHWs)
 
-CHWs, locally known as Agentes Polivalentes Elementares (APEs) play a critical role in healthcare delivery, 
-especially in remote areas. There are 17,648 deployed out of 18,000 planned and 5,595 of these are 
-involved in diagnosing and treating uncomplicated malaria as well as promoting preventive measures, 
-and referring severe cases (End Malaria Global Community Health Dashboard). APEs are keystone for malaria control in rural and remote areas.
-
-Mozambique transitioned from paper based reporting that was aggregated at district, provincial and national level to a DHIS2 based system in 2015. 
-While the initial approach was reliable and consistent, the quality of data did not meet malaria control management needs. 
-Currently a full information M&E system based on the DHIS2 platform collects malaria data. 
-This includes outpatient attendance, testing, and confirmed cases, with disaggregation by age and gender. 
-Facilities with electronic systems fill data directly to the system and paper based records are entered into the system by district health teams.
-Efforts are underway to strengthen real-time data availability for decision-making.
-
-Routine indicators in DHIS2 include outpatient visits for suspected malaria and laboratory-confirmed cases by rapid diagnostic test (RDT), 
-with age-disaggregated data on positive cases. Periodic household surveys such as IMASIDA (the 2015 Immunization, Malaria and HIV Indicators Survey) 
-add population-based data on treatment-seeking behaviour, bed-net coverage and use, and coverage of interventions.
+Community health workers (CHWs), known locally as Agentes Polivalentes de Saúde (APS) and formerly as Agentes Polivalentes
+Elementares (APEs), are central to malaria control in rural and remote areas, where access to health facilities is very limited
+(MISAU, 2012; MISAU, 2023). The 2012–2016 strategic plan made the revitalised APE programme a pillar of community case management:
+APE kits already contained the first-line treatment, and the plan set out to extend rapid diagnostic tests to all APEs so that every
+suspected case could be tested in the community (MISAU, 2012). Today APS are expected to spend about 80% of their time on health
+promotion and prevention and 20% on curative care, including testing with rapid tests, treating uncomplicated malaria with
+artemisinin-based combination therapy, giving rectal artesunate before referring severe cases, and promoting prevention (MISAU, 2023).
+Their share of malaria care has grown steadily: between 2017 and 2022 they diagnosed on average 11% of all malaria cases each year,
+and community testing rose from 8% of all malaria tests in 2019 to 12.6% in 2021 (MISAU, 2023). The quality of their work is high —
+about 98% of the cases they treat are first confirmed by a rapid test, and 99.7% receive appropriate treatment — though shortages of
+supplies in APE kits continue to limit their work (MISAU, 2023). The number of CHWs has also grown, from 3,380 trained and active in
+2018 to 8,300 in 2022 (World Bank, 2025).
 
 ### Geographic location of health facilities
 

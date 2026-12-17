@@ -264,6 +264,7 @@ fully susceptible to DDT and to the organophosphate malathion everywhere tested 
 | Harp RD et al. Interannual Climate Variability and Malaria in Mozambique (2021) | https://agupubs.onlinelibrary.wiley.com/doi/pdfdirect/10.1029/2020GH000322 | Rainfall–case lag and interannual climate effects on transmission | Epidemiology | Harp et al., 2021 |
 | End Malaria Global Community Health Dashboard | https://dashboards.endmalaria.org/en/global-community-health | CHW coverage and community case management indicators | Health System |  |
 | WHO World Malaria Report 2025 annexes | https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025 | Burden 2000–2024, routine surveillance, commodities, financing, policy adoption | Epidemiology | WHO, 2025 |
+| WHO World Malaria Report 2026 annexes | https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2026 | Burden 2000–2025, routine surveillance, commodities, financing, policy adoption | Epidemiology | WHO, 2026 |
 | World Bank, World Development Indicators | https://data.worldbank.org/country/mozambique | Urban population and employment in agriculture | Epidemiology |  |
 | PMI Mozambique Malaria Profile FY 2024 | https://mesamalaria.org/wp-content/uploads/2025/04/MOZAMBIQUE-Malaria-Profile-PMI-FY-2024.pdf | DHIS2/SIS-MA indicator table for 2022, explicitly attributed; SNT stratification and district incidence maps | Epidemiology | PMI, 2024; SIS-MA, via PMI, 2024 |
 | SIS-MA national DHIS2 instance | https://sisma.misau.gov.mz/ | Source of all routine malaria indicators | Health System |  |
@@ -277,7 +278,7 @@ fully susceptible to DDT and to the organophosphate malathion everywhere tested 
 | Wiebe A et al. Geographical distributions of African malaria vector sibling species (2017) | https://doi.org/10.1186/s12936-017-1734-y | Source of the An. funestus, An. gambiae s.s. and An. merus distribution surfaces; CC BY 4.0 attribution is a licence condition | Vector Bionomics | Wiebe et al., 2017 |
 | Sinka ME et al. The dominant Anopheles vectors of human malaria in Africa (2010) | https://doi.org/10.1186/1756-3305-3-117 | Source of the An. arabiensis distribution surface; bionomic précis per species | Vector Bionomics | Sinka et al., 2010 |
 | Malaria Atlas Project | https://data.malariaatlas.org/ | Portal from which the vector rasters and occurrence points were downloaded | Vector Bionomics |  |
-| OCHA- Administrative boundaries (COD-AB) Mozambique v02 | https://data.humdata.org/dataset/cod-ab-moz | Province, district and posto boundaries; P-codes for joining | Health System | OCHA, 2025 |
+| OCHA- Administrative boundaries (COD-AB) Mozambique v02 | https://data.humdata.org/dataset/cod-ab-moz | Province, district, posto and localidade boundaries; P-codes for joining | Health System | OCHA, 2025; OCHA, 2026 |
 | OCHA- Mozambique health facilities / Master Health Facility List | https://data.humdata.org/dataset/mozambique-health-facilities | Geolocated health facilities; source of the facility map (2017 vintage, CC0) | Health System |  |
 | NASA POWER climatology (PRECTOTCORR, T2M), 1991–2020 | https://power.larc.nasa.gov/ | Rainfall and temperature by zone and province, MERRA-2 reanalysis; basis of the seasonality figure | Epidemiology | NASA Langley Research Center, 2025 |
 
