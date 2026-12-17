@@ -177,21 +177,8 @@ Public health services reach an estimated 60% of the population, while the priva
 
 ### Community Health Workers (CHWs)
 
-CHWs, locally known as Agentes Polivalentes Elementares (APEs) play a critical role in healthcare delivery, 
-especially in remote areas. There are 17,648 deployed out of 18,000 planned and 5,595 of these are 
-involved in diagnosing and treating uncomplicated malaria as well as promoting preventive measures, 
-and referring severe cases (End Malaria Global Community Health Dashboard). APEs are keystone for malaria control in rural and remote areas.
+Community health workers (CHWs), known locally as Agentes Polivalentes de Saúde (APS) and formerly as Agentes Polivalentes Elementares (APEs), are central to malaria control in rural and remote areas, where access to health facilities is very limited (MISAU, 2012; MISAU, 2023). The 2012–2016 strategic plan made the revitalised APE programme a pillar of community case management. APE kits already contained the first-line treatment, and the plan set out to extend rapid diagnostic tests to all APEs so that every suspected case could be tested in the community (MISAU, 2012). Today APS are expected to spend about 80% of their time on health promotion and prevention and 20% on curative care. That care includes testing with rapid tests, treating uncomplicated malaria with artemisinin-based combination therapy, giving rectal artesunate before referring severe cases, and promoting prevention (MISAU, 2023). Their share of malaria care has grown steadily, between 2017 and 2022 they diagnosed on average 11% of all malaria cases each year, and community testing rose from 8% of all malaria tests in 2019 to 12.6% in 2021 (MISAU, 2023). The quality of their work is high for about 98% of the cases they treat are first confirmed by a rapid test, and 99.7% receive appropriate treatment. However, shortages of supplies in APE kits continue to limit their work (MISAU, 2023). The number of CHWs has also grown, from 3,380 trained and active in 2018 to 8,300 in 2022 (World Bank, 2025).
 
-Mozambique transitioned from paper based reporting that was aggregated at district, provincial and national level to a DHIS2 based system in 2015. 
-While the initial approach was reliable and consistent, the quality of data did not meet malaria control management needs. 
-Currently a full information M&E system based on the DHIS2 platform collects malaria data. 
-This includes outpatient attendance, testing, and confirmed cases, with disaggregation by age and gender. 
-Facilities with electronic systems fill data directly to the system and paper based records are entered into the system by district health teams.
-Efforts are underway to strengthen real-time data availability for decision-making.
-
-Routine indicators in DHIS2 include outpatient visits for suspected malaria and laboratory-confirmed cases by rapid diagnostic test (RDT), 
-with age-disaggregated data on positive cases. Periodic household surveys such as IMASIDA (the 2015 Immunization, Malaria and HIV Indicators Survey) 
-add population-based data on treatment-seeking behaviour, bed-net coverage and use, and coverage of interventions.
 
 ### Geographic location of health facilities
 
@@ -201,14 +188,7 @@ add population-based data on treatment-seeking behaviour, bed-net coverage and u
 
 ## 8. Stratification Maps / SNT
 
-Mozambique uses maps to inform decision making and planning. 
-A structured approach to optimizing malaria interventions in Mozambique involves using complementary analytical methods. 
-It begins with spatial analysis of malaria burden to prioritize high-impact areas. 
-Empirical data analysis and mathematical models help refine intervention targeting by evaluating past interventions and predicting optimal strategies. 
-Cost-effectiveness analysis ensures interventions maximize case reductions within a fixed budget over five years. 
-Finally, operational feasibility adjustments account for logistical and geographic constraints, ensuring interventions are practical and effectively implemented. 
-This multi-faceted approach enhances the impact and efficiency of malaria control efforts. In addition to prevalence and incidence maps, 
-risk maps and vulnerability to epidemics are mapped at district level. This aids with tailoring of interventions.
+Mozambique uses maps to inform decision making and planning. A structured approach to optimizing malaria interventions in Mozambique involves using complementary analytical methods. It begins with spatial analysis of malaria burden to prioritize high-impact areas. Empirical data analysis and mathematical models help refine intervention targeting by evaluating past interventions and predicting optimal strategies. Cost-effectiveness analysis ensures interventions maximize case reductions within a fixed budget over five years. Finally, operational feasibility adjustments account for logistical and geographic constraints, ensuring interventions are practical and effectively implemented. This multi-faceted approach enhances the impact and efficiency of malaria control efforts. In addition to prevalence and incidence maps, risk maps and vulnerability to epidemics are mapped at district level. This aids with tailoring of interventions.
 
 ![**Figure:**](<C:/Users/HP/Desktop/Map's_Project/Country_Profile/country-submission-template/Images/incidencemza.jpg>)
 **Figure 7:** Malaria incidence trend at district level 
@@ -225,29 +205,13 @@ risk maps and vulnerability to epidemics are mapped at district level. This aids
 
 **Source:** National Malaria Strategic Plan (NMSP) of Mozambique: 2023 – 2030 https://mesamalaria.org/resource-hub/national-malaria-strategic-plan-nmsp-of-mozambique-2023-2030/
 
-Parasite prevalence by RDT in children aged 6–59 months follows a steep north–south gradient, 
-exceeding 33% across the northern and central provinces and peaking at 54.7% in Nampula, 
-falling to 10–20% in Tete, Inhambane and Manica, and approaching zero in the far south (5.7% 
-in Gaza, 0.3% in Maputo Province and 0.0% in Cidade de Maputo; 2022–23 DHS, IDS).
+Parasite prevalence by RDT in children aged 6–59 months follows a steep north–south gradient, exceeding 33% across the northern and central provinces and peaking at 54.7% in Nampula, falling to 10–20% in Tete, Inhambane and Manica, and approaching zero in the far south (5.7% in Gaza, 0.3% in Maputo Province and 0.0% in Cidade de Maputo; 2022–23 DHS, IDS).
   
 ---
 
 ## 9. Environment and Seasonality
 
-Transmission is sustained year-round by warm temperatures: mean monthly temperature stays above 18 ℃ 
-in every province except the Manica highlands, so the thermal threshold for sporogonic development of 
-Plasmodium falciparum is rarely a constraint, while low-lying coastal and riverine terrain and 
-abundant surface water provide continuous Anopheles breeding habitat 
-(MISAU, 2023; NASA Langley Research Center, 2025). Intensity follows a north-south ecological gradient, 
-from the wet, densely populated northern provinces to the drier south, 
-with mean annual rainfall falling from 1,403 mm in Nampula to 605 mm in Gaza and mean annual temperature 
-ranging from 25.4 ℃ in Zambezia down to 21.2 ℃ on the Manica plateau, 
-the one area cool enough in June-August (16.3 ℃ in July) to slow the parasite's development materially 
-(NASA Langley Research Center, 2025). Because temperature is permissive almost everywhere, 
-rainfall sets the timing: a single wet season from December to April concentrates precipitation (362 mm in 
-January in the north against 128 mm in the south) and, with cases lagging rainfall by roughly six to ten weeks (Harp et al., 2021), 
-transmission peaks from December to April (PMI, 2024), earlier and sharper in the north and centre than in the south, 
-where transmission is lower and more seasonal (MISAU, 2023).
+Transmission is sustained year-round by warm temperatures: mean monthly temperature stays above 18 ℃ in every province except the Manica highlands, so the thermal threshold for sporogonic development of Plasmodium falciparum is rarely a constraint, while low-lying coastal and riverine terrain and abundant surface water provide continuous Anopheles breeding habitat (MISAU, 2023; NASA Langley Research Center, 2025). Intensity follows a north-south ecological gradient, from the wet, densely populated northern provinces to the drier south, with mean annual rainfall falling from 1,403 mm in Nampula to 605 mm in Gaza and mean annual temperature ranging from 25.4 ℃ in Zambezia down to 21.2 ℃ on the Manica plateau, the one area cool enough in June-August (16.3 ℃ in July) to slow the parasite's development materially (NASA Langley Research Center, 2025). Because temperature is permissive almost everywhere, rainfall sets the timing: a single wet season from December to April concentrates precipitation (362 mm in January in the north against 128 mm in the south) and, with cases lagging rainfall by roughly six to ten weeks (Harp et al., 2021), transmission peaks from December to April (PMI, 2024), earlier and sharper in the north and centre than in the south, where transmission is lower and more seasonal (MISAU, 2023).
 
 ![**Figure:**](<C:/Users/HP/Desktop/Map's_Project/Country_Profile/country-submission-template/Images/11_rainfall_climatology.png>)
 **Figure 10:** Mean Monthly Rainfall (mm), 1991-2020
@@ -263,13 +227,8 @@ where transmission is lower and more seasonal (MISAU, 2023).
 
 ## 10. Vector Profile
 
-Malaria transmission in Mozambique is sustained by three primary vectors Anopheles funestus, 
-An. arabiensis and An. gambiae sensu stricto with the saltwater breeding An. merus contributing along the southern and central coast; 
-species-distribution models place An. funestus and An. arabiensis across virtually the whole country, 
-while An. gambiae s.s. is concentrated in the wetter north and centre and An. merus is restricted to the 
-coastal strip (Sinka et al., 2010; Wiebe et al., 2017). Recent entomological work documents multiple insecticide resistance in An. funestus (Kiuru et al., 2025); 
-the monitoring record is summarised in Table 5 and described below. 
-P450-mediated pyrethroid resistance, shown by the restoration of deltamethrin mortality with piperonyl butoxide (PBO), is the operational rationale for the shift to dual-active-ingredient and PBO nets and for rotating IRS products away from pyrethroids.
+Malaria transmission in Mozambique is sustained by three primary vectors Anopheles funestus, An. arabiensis and An. gambiae sensu stricto with the saltwater breeding An. merus contributing along the southern and central coast; species-distribution models place An. funestus and An. arabiensis across virtually the whole country, while An. gambiae s.s. is concentrated in the wetter north and centre and An. merus is restricted to the 
+coastal strip (Sinka et al., 2010; Wiebe et al., 2017). Recent entomological work documents multiple insecticide resistance in An. funestus (Kiuru et al., 2025); the monitoring record is summarised in Table 5 and described below. P450-mediated pyrethroid resistance, shown by the restoration of deltamethrin mortality with piperonyl butoxide (PBO), is the operational rationale for the shift to dual-active-ingredient and PBO nets and for rotating IRS products away from pyrethroids.
 
 ![**Figure:**](<C:/Users/HP/Desktop/Map's_Project/Country_Profile/country-submission-template/Images/15_vector_distribution.png>)
 **Figure 13:** Distribution of the major malaria vectors by district, Mozambique
@@ -277,23 +236,14 @@ P450-mediated pyrethroid resistance, shown by the restoration of deltamethrin mo
 
 ### Vector and parasite species
 
-Malaria in Mozambique is primarily caused by Plasmodium falciparum, the most virulent malaria parasite. 
-The vector species are described above, and Table 4 summarises the parasite and vector facts.
+Malaria in Mozambique is primarily caused by Plasmodium falciparum, the most virulent malaria parasite. The vector species are described above, and Table 4 summarises the parasite and vector facts.
 
 **Table 4:**  Vectors and Parasite species summary.
 
 <!-- DET-TABLE: vector-summary -->
 
-Insecticide resistance in Mozambique has followed a clear trajectory over twenty-five years of monitoring. 
-In collections from 2000–02, Anopheles funestus s.s. was already pyrethroid-resistant in the far south but 
-fully susceptible to DDT and to the organophosphate malathion everywhere tested (Casimiro et al., 2006). 
-By 2006–10 the same pyrethroid resistance had reached central Mozambique, appearing in An. funestus in Mocuba, Zambézia, 
-while DDT and deltamethrin still killed 100% of mosquitoes (Abílio et al., 2011). In collections from 2021–22 in Mopeia, 
-also Zambézia, An. funestus s.l. was resistant to all four classes tested: 14% mortality to deltamethrin, 
-37% to bendiocarb, 67% to pirimiphos-methyl and 79% to DDT with piperonyl butoxide restoring deltamethrin 
-mortality from 8% (deltamethrin alone in the synergist assay, a separate batch of wild-caught females) to 80% (Kiuru et al., 2025). Two features of that last result matter operationally: the organophosphate reading, 
-because pirimiphos-methyl is a mainstay IRS product, and the PBO restoration, 
-because it identifies cytochrome P450 monooxygenases as the mechanism and is the direct evidence base for PBO and dual-active-ingredient nets.
+Insecticide resistance in Mozambique has followed a clear trajectory over twenty-five years of monitoring. In collections from 2000–02, Anopheles funestus s.s. was already pyrethroid-resistant in the far south but 
+fully susceptible to DDT and to the organophosphate malathion everywhere tested (Casimiro et al., 2006). By 2006–10 the same pyrethroid resistance had reached central Mozambique, appearing in An. funestus in Mocuba, Zambézia, while DDT and deltamethrin still killed 100% of mosquitoes (Abílio et al., 2011). In collections from 2021–22 in Mopeia, also Zambézia, An. funestus s.l. was resistant to all four classes tested: 14% mortality to deltamethrin, 37% to bendiocarb, 67% to pirimiphos-methyl and 79% to DDT with piperonyl butoxide restoring deltamethrin mortality from 8% (deltamethrin alone in the synergist assay, a separate batch of wild-caught females) to 80% (Kiuru et al., 2025). Two features of that last result matter operationally: the organophosphate reading, because pirimiphos-methyl is a mainstay IRS product, and the PBO restoration, because it identifies cytochrome P450 monooxygenases as the mechanism and is the direct evidence base for PBO and dual-active-ingredient nets.
 
 
 **Table 5:**  Insecticide susceptibility of malaria vectors, Mozambique, 2000–2022.
