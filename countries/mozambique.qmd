@@ -118,14 +118,10 @@ txt_admin_map <- with_root(fig_admin_map_text("mozambique"))
 #| message: false
 #| warning: false
 #| fig-cap: !expr txt_admin_map$caption
-#| fig-width: 9
-#| fig-height: 6.5
 with_root(fig_admin_map("mozambique"))
 ```
 
 **Source:** `r italicise_species(txt_admin_map$source)`
-
-`r download_link("mozambique", "fig-admin-map")`
 
 
 ---
@@ -476,7 +472,7 @@ January in the north against 128 mm in the south) and, with cases lagging rainfa
 transmission peaks from December to April (PMI, 2024), earlier and sharper in the north and centre than in the south, 
 where transmission is lower and more seasonal (MISAU, 2023).
 
-![Mean Monthly Rainfall (mm), 1991-2020](../submissions/mozambique/Images/11_rainfall_climatology.png){#fig-r4}
+![Mean Monthly Rainfall (mm), 1991-2020](../submissions/mozambique/Images/11_rainfall_climatology.png){#fig-r4 width="70%" fig-align="center"}
 
 
 ::: {.det-source}
@@ -484,7 +480,7 @@ where transmission is lower and more seasonal (MISAU, 2023).
 :::
 
 
-![Rainfall zones and mean annual rainfall by province, Mozambique](../submissions/mozambique/Images/12_rainfall_maps.png){#fig-r5}
+![Rainfall zones and mean annual rainfall by province, Mozambique](../submissions/mozambique/Images/12_rainfall_maps.png){#fig-r5 width="65%" fig-align="center"}
 
 
 ::: {.det-source}

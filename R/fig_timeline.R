@@ -129,15 +129,27 @@ fig_timeline <- function(slug, path = NULL) {
   })
 
   ## A responsive, page-width container can't give every column enough
-  ## room once there are more than about 8-9 of them, so rather than
-  ## cramming all of them into the initial view (pills start to overlap),
-  ## the default view shows the first stretch and the rest is one drag or
-  ## scroll-zoom away -- the same pan/zoom modebar tools as every other
-  ## interactive figure on the site.
-  n_tick <- length(yrs) + 1
-  init_end <- min(n_tick + 0.7, 8.5)
+  ## room once there are more than about 8-9 of them, so the chart opens on
+  ## the full span (so the eye sees the whole history), then eases -- the
+  ## "squeeze towards now" -- into showing just the most recent stretch,
+  ## where it settles; drag or scroll-zoom (same modebar tools as every
+  ## other interactive figure on the site) reach the rest from there.
+  n_tick     <- length(yrs) + 1
+  full_range <- c(0.3, n_tick + 0.7)
+  init_end   <- min(n_tick + 0.7, 8.5)
+  init_range <- c(0.3, init_end)
 
-  plotly::plot_ly(height = 460) %>%
+  ## One legend-only trace per lane: parked off the visible axis range (not
+  ## at NA -- plotly_build() silently drops an all-NA trace's name along
+  ## with its data), so nothing draws but the lane still gets a coloured
+  ## square and a name in the legend.
+  fig <- plotly::plot_ly(height = 500)
+  for (cat in timeline_categories)
+    fig <- plotly::add_markers(fig, x = -9999, y = -9999,
+      marker = list(size = 13, symbol = "square", color = timeline_cols[[cat]]),
+      name = cat, hoverinfo = "skip", showlegend = TRUE)
+
+  fig <- fig %>%
     plotly::add_markers(
       x = seq_len(n_tick), y = rep(spine_y, n_tick),
       marker = list(size = 11, color = c(rep(det_cols$muted, length(yrs)), det_cols$policy),
@@ -152,15 +164,44 @@ fig_timeline <- function(slug, path = NULL) {
     plotly::layout(
       shapes = c(list(spine_shape), band_shapes, guide_shapes),
       annotations = c(lane_labels, year_labels, list(now_label), pill_labels),
-      xaxis = list(visible = FALSE, range = c(0.3, init_end), fixedrange = FALSE,
+      xaxis = list(visible = FALSE, range = full_range, fixedrange = FALSE,
                   autorange = FALSE),
       yaxis = list(visible = FALSE, range = c(0.3, spine_y + 0.6), fixedrange = TRUE),
-      margin = list(l = 150, r = 20, t = 30, b = 10),
+      margin = list(l = 150, r = 20, t = 30, b = 54),
+      legend = list(orientation = "h", x = 0.5, xanchor = "center",
+                   y = -0.08, yanchor = "top", font = list(size = 11)),
       dragmode = "pan",
       plot_bgcolor = "white", paper_bgcolor = "white",
       hoverlabel = list(align = "left", font = list(size = 12))
     ) %>%
     det_plotly_chrome(paste0(slug, "-timeline"))
+
+  if (!requireNamespace("htmlwidgets", quietly = TRUE)) stop("install.packages('htmlwidgets')")
+  if (init_end < full_range[2]) {
+    fig <- htmlwidgets::onRender(fig, sprintf(
+      "function(el) {
+         var done = false;
+         var squeeze = function() {
+           if (done) return;
+           done = true;
+           Plotly.animate(el, {layout: {xaxis: {range: [%f, %f]}}},
+             {transition: {duration: 1800, easing: 'cubic-in-out'},
+              frame: {duration: 1800, redraw: false}});
+         };
+         // Fire when the chart actually scrolls into view, not on page
+         // load -- on a long profile page the two are rarely the same
+         // moment, and the point is for the visitor to see it happen.
+         if ('IntersectionObserver' in window) {
+           var obs = new IntersectionObserver(function(entries) {
+             entries.forEach(function(e) { if (e.isIntersecting) { squeeze(); obs.disconnect(); } });
+           }, {threshold: 0.4});
+           obs.observe(el);
+         } else {
+           setTimeout(squeeze, 700);
+         }
+       }", init_range[1], init_range[2]))
+  }
+  fig
 }
 
 ## Text for the profile: caption, source line, and a sources table

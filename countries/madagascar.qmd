@@ -115,14 +115,10 @@ txt_admin_map <- with_root(fig_admin_map_text("madagascar"))
 #| message: false
 #| warning: false
 #| fig-cap: !expr txt_admin_map$caption
-#| fig-width: 9
-#| fig-height: 6.5
 with_root(fig_admin_map("madagascar"))
 ```
 
 **Source:** `r italicise_species(txt_admin_map$source)`
-
-`r download_link("madagascar", "fig-admin-map")`
 
 
 ---
@@ -412,7 +408,7 @@ with_root(fig_facility_rank("madagascar"))
 
 The National Malaria Strategic Plan 2023-2027 stratifies all 114 health districts into 4 risk levels (*districts à niveau de risque*, DNRS), from DNRS1 (very low risk) to DNRS4 (high risk), and assigns a different intervention package to each (PNLP, 2023). The stratification is built on reported incidence per 1,000 at district level, and it replaces an earlier approach in which interventions were applied uniformly across the country. Indoor residual spraying and next-generation nets are reserved for the districts with proven resistance and the highest transmission.
 
-![Subnational tailoring strata DNRS1 to DNRS4 across the 114 health districts, with the number of districts in each stratum, 2023 to 2027.](../submissions/madagascar/Images/madagascar_snt_stratification.png){#fig-r1}
+![Subnational tailoring strata DNRS1 to DNRS4 across the 114 health districts, with the number of districts in each stratum, 2023 to 2027.](../submissions/madagascar/Images/madagascar_snt_stratification.png){#fig-r1 width="35%" fig-align="center"}
 
 ::: {.det-source}
 **Source:** Programme National de Lutte contre le Paludisme, 2023, Plan Stratégique National de lutte contre le paludisme 2023-2027, stratification pages 29 to 30 and district list Annexe 7. https://mesamalaria.org/resource-hub/national-malaria-strategic-plan-nmsp-of-madagascar-2023-2027/
@@ -436,7 +432,7 @@ constraints on the vector to be rarely binding. Cyclones are the main
 extreme weather event, and they interrupt services and displace people 
 during the transmission season.
 
-![The four bioclimatic transmission *faciès* and the highland fringes across the 114 health districts, with the number of districts in each, and the transmission pattern of each.](../submissions/madagascar/Images/madagascar_transmission_facies.png){#fig-r2}
+![The four bioclimatic transmission *faciès* and the highland fringes across the 114 health districts, with the number of districts in each, and the transmission pattern of each.](../submissions/madagascar/Images/madagascar_transmission_facies.png){#fig-r2 width="31%" fig-align="center"}
 
 ::: {.det-source}
 **Source:** Programme National de Lutte contre le Paludisme, 2023, Plan Stratégique National de lutte contre le paludisme 2023-2027, Annexe 6 page 85 and Annexe 7. https://mesamalaria.org/resource-hub/national-malaria-strategic-plan-nmsp-of-madagascar-2023-2027/

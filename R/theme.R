@@ -119,9 +119,21 @@ det_plotly_chrome <- function(p, filename = "det-figure", responsive = TRUE) {
   )
 }
 
-interactive_fig <- function(p, height_in = 6, filename = "det-figure") {
+interactive_fig <- function(p, height_in = 6, filename = "det-figure", tooltip = "all") {
   if (!requireNamespace("plotly", quietly = TRUE)) stop("install.packages('plotly')")
-  det_plotly_chrome(plotly::ggplotly(p, height = round(height_in * 96)), filename)
+  det_plotly_chrome(plotly::ggplotly(p, height = round(height_in * 96), tooltip = tooltip), filename)
+}
+
+## Render a ggplot to a base64 PNG data URI, for embedding as a plotly layout
+## image: a decorative panel (an inset, a zoom box) that rides alongside an
+## interactive main panel without needing its own interactivity. bg is
+## "transparent" by default so it sits cleanly over the plot's white background.
+ggplot_to_data_uri <- function(p, width_in = 1.6, height_in = 1.6, dpi = 220, bg = "transparent") {
+  if (!requireNamespace("base64enc", quietly = TRUE)) stop("install.packages('base64enc')")
+  tmp <- tempfile(fileext = ".png")
+  on.exit(unlink(tmp), add = TRUE)
+  ggplot2::ggsave(tmp, p, width = width_in, height = height_in, dpi = dpi, bg = bg)
+  paste0("data:image/png;base64,", base64enc::base64encode(tmp))
 }
 
 ## Plain "download this figure" link for the figures kept static (see above).

@@ -23,20 +23,10 @@ website:
         text: Home
       - text: Countries
         menu:
-          - href: countries/tanzania.qmd
-            text: Tanzania
-          - href: countries/cameroon.qmd
-            text: Cameroon
           - href: countries/benin.qmd
             text: Benin
-          - href: countries/burkina-faso.qmd
-            text: Burkina Faso
-          - href: countries/nigeria.qmd
-            text: Nigeria
           - href: countries/mozambique.qmd
             text: Mozambique
-          - href: countries/angola.qmd
-            text: Angola
           - href: countries/uganda.qmd
             text: Uganda
           - href: countries/madagascar.qmd

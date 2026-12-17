@@ -106,14 +106,10 @@ txt_admin_map <- with_root(fig_admin_map_text("benin"))
 #| message: false
 #| warning: false
 #| fig-cap: !expr txt_admin_map$caption
-#| fig-width: 9
-#| fig-height: 6.5
 with_root(fig_admin_map("benin"))
 ```
 
 **Source:** `r italicise_species(txt_admin_map$source)`
-
-`r download_link("benin", "fig-admin-map")`
 
 
 

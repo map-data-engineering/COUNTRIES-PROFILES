@@ -110,14 +110,10 @@ txt_admin_map <- with_root(fig_admin_map_text("uganda"))
 #| message: false
 #| warning: false
 #| fig-cap: !expr txt_admin_map$caption
-#| fig-width: 9
-#| fig-height: 6.5
 with_root(fig_admin_map("uganda"))
 ```
 
 **Source:** `r italicise_species(txt_admin_map$source)`
-
-`r download_link("uganda", "fig-admin-map")`
 
 
 ---
@@ -405,7 +401,7 @@ Uganda's malaria stratification began with the INFORM map, which classified all 
 
 The equatorial climate features temperatures (20–30 °C) and rainfall (500–2,800 mm) that sustain stable malaria transmission across ~95% of the country, while the highlands and semi-arid areas are increasingly prone to epidemics (Malaria Program Review, 2025). About 95% of Uganda has stable, year-round malaria transmission, sustained by wetlands, lakes and river systems in lowlands below about 1,200 m that provide perennial breeding sites for *Anopheles* mosquitoes; the remaining 5%, chiefly the cooler south-western highlands, has unstable transmission and is prone to epidemics (UMRESP, 2021–2025; PMI Uganda Malaria Profile 2023; UMESP, 2026–2030). *Figure 14* Shows mean monthly rainfall throughout the regions from 2001 to 2020.
 
-![Mean monthly rainfall (mm) by region, Uganda, 2001–2020](../submissions/uganda/Images/uganda_rainfall_seasonality.png){#fig-r2}
+![Mean monthly rainfall (mm) by region, Uganda, 2001–2020](../submissions/uganda/Images/uganda_rainfall_seasonality.png){#fig-r2 width="70%" fig-align="center"}
 
 
 ::: {.det-source}
@@ -415,7 +411,7 @@ The equatorial climate features temperatures (20–30 °C) and rainfall (500–2
 
 Temperature permits transmission almost everywhere: mean annual temperature ranges from 21.1 °C in Ankole to 25.7 °C in Madi and falls to 18–19 °C only in the highland sub-regions of Sebei, Kigezi and Bugisu *(Figure 15)*.
 
-![Mean monthly temperature (°C) by region, Uganda, 2001–2020](../submissions/uganda/Images/uganda_temperature_seasonality.png){#fig-r3}
+![Mean monthly temperature (°C) by region, Uganda, 2001–2020](../submissions/uganda/Images/uganda_temperature_seasonality.png){#fig-r3 width="70%" fig-align="center"}
 
 
 ::: {.det-source}
@@ -426,7 +422,7 @@ Temperature permits transmission almost everywhere: mean annual temperature rang
 Rainfall therefore sets the timing: the Central, Eastern and Western regions have two rainy seasons, March–May and September–December, with a transmission peak after each, while the north has a single rainy season, running from April to October in the far north-east, and Northern Region rainfall rises from 18 mm in January to 176 mm in August (UMRESP, 2021–2025; UMESP, 2026–2030; *Figure 16*). Increasingly erratic rainfall, floods, and rising temperatures are pushing malaria into areas of historically low or unstable transmission, particularly the highlands, as in the 2021–2022 epidemic that affected 40 districts, including Kigezi and indoor residual spraying (IRS) districts in the east (PMI Uganda Malaria Profile, 2023; UMESP, 2026–2030).
 
 
-![Climate zones, mean annual rainfall and temperature by sub-region, Uganda](../submissions/uganda/Images/uganda_climate_maps.png){#fig-r4}
+![Climate zones, mean annual rainfall and temperature by sub-region, Uganda](../submissions/uganda/Images/uganda_climate_maps.png){#fig-r4 width="58%" fig-align="center"}
 
 
 ::: {.det-source}
