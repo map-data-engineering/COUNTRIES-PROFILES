@@ -99,10 +99,7 @@ Mozambique's modern programme dates to the re-establishment of the NMCP in 1982,
 
 ### 6b. Survey-derived indicators (prevalence / mortality)
 
-Nationally representative household surveys provide the population-based measures that routine facility data cannot: 
-parasite prevalence in children, net ownership and use, chemoprevention in pregnancy, and care-seeking for childhood fever. 
-The table below draws on successive survey rounds (DHS, AIS and MIS), allowing each indicator to be read as a trajectory rather than a single point, 
-with gaps shown as a dash where an indicator was not measured in that round.
+Nationally representative household surveys provide the population-based measures that routine facility data cannot: parasite prevalence in children, net ownership and use, chemoprevention in pregnancy, and care-seeking for childhood fever. The table below draws on successive survey rounds (DHS, AIS and MIS), allowing each indicator to be read as a trajectory rather than a single point, with gaps shown as a dash where an indicator was not measured in that round.
 
 **Table 3:**  Malaria survey indicators.
 
@@ -168,13 +165,7 @@ with gaps shown as a dash where an indicator was not measured in that round.
 
 ## 7. Health System
 
-Public health services reach an estimated 60% of the population, while the private sector is largely limited to major cities (PMI, 2024).
-There has been progressive investment in health infrastructure, particularly rural healthcare.
-The health sector is coordinated nationally by the Ministry of Health (MISAU), 
-with implementation devolved to Provincial Health Directorates (DPS) and 
-District Health Services (SDSMAS). There are efforts to decentralise resources and 
-decision-making authority from central to provincial level.
-The healthcare system is hierarchically structured into four levels:
+Public health services reach an estimated 60% of the population, while the private sector is largely limited to major cities (PMI, 2024).There has been progressive investment in health infrastructure, particularly rural healthcare.The health sector is coordinated nationally by the Ministry of Health (MISAU), with implementation devolved to Provincial Health Directorates (DPS) and District Health Services (SDSMAS). There are efforts to decentralise resources and decision-making authority from central to provincial level.The healthcare system is hierarchically structured into four levels:
 
 - Levels I and II: primary care, peripheral facilities (health posts and rural clinics).
 - Levels III and IV: secondary and tertiary care with specialised services.
