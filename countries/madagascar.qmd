@@ -177,14 +177,10 @@ txt_timeline <- with_root(fig_timeline_text("madagascar"))
 #| message: false
 #| warning: false
 #| fig-cap: !expr txt_timeline$caption
-#| fig-width: 12
-#| fig-height: !expr with_root(fig_timeline_height("madagascar"))
 with_root(fig_timeline("madagascar"))
 ```
 
 **Source:** `r italicise_species(txt_timeline$source)`
-
-`r download_link("madagascar", "fig-timeline")`
 
 ```{r}
 #| echo: false

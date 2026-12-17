@@ -104,15 +104,24 @@ save_fig <- function(p, file, width = 9, height = 6.5, dpi = 300) {
 ## download_link() for giving those a plain PNG download instead.
 ## height_in is in the same "inches" unit the fig-height chunk option used,
 ## converted at a standard 96 px/inch so panel proportions don't change.
+## Shared plotly chrome for every interactive figure, whether it started as a
+## ggplot (converted with ggplotly) or was built directly with plot_ly() (for
+## layouts ggplotly can't translate, e.g. the timeline): no vendor logo, a
+## responsive size, and a one-click PNG download button. The lasso/box-select
+## tools are removed since nothing on this site uses selection.
+det_plotly_chrome <- function(p, filename = "det-figure", responsive = TRUE) {
+  if (!requireNamespace("plotly", quietly = TRUE)) stop("install.packages('plotly')")
+  plotly::config(p,
+    displaylogo = FALSE,
+    responsive = responsive,
+    modeBarButtonsToRemove = c("lasso2d", "select2d"),
+    toImageButtonOptions = list(format = "png", filename = filename, scale = 2)
+  )
+}
+
 interactive_fig <- function(p, height_in = 6, filename = "det-figure") {
   if (!requireNamespace("plotly", quietly = TRUE)) stop("install.packages('plotly')")
-  plotly::ggplotly(p, height = round(height_in * 96)) %>%
-    plotly::config(
-      displaylogo = FALSE,
-      responsive = TRUE,
-      modeBarButtonsToRemove = c("lasso2d", "select2d"),
-      toImageButtonOptions = list(format = "png", filename = filename, scale = 2)
-    )
+  det_plotly_chrome(plotly::ggplotly(p, height = round(height_in * 96)), filename)
 }
 
 ## Plain "download this figure" link for the figures kept static (see above).

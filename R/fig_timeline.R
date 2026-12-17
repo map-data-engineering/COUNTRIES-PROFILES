@@ -3,17 +3,32 @@
 ##  Timeline of malaria control, built from the Timeline tab of the epi
 ##  workbook (Year, Category, Event, Source, Link).
 ##    source("R/fig_timeline.R")
-##    p <- fig_timeline("mozambique")
-##    save_fig(p, "figures/mozambique/timeline_preview.png",
-##             width = 12, height = fig_timeline_height("mozambique"))
-##  Interventions are drawn on the left (WHO blue), policy and health
-##  systems on the right (vermillion). Sides, wrapping and spacing are automatic.
+##    fig_timeline("mozambique")
+##  Category is one of five themed lanes (timeline_categories, below); each
+##  lane is its own row, coloured consistently, with events placed by year
+##  along a shared horizontal spine. Built directly with plotly (not
+##  ggplot -> ggplotly: this layout's text-positioned pills don't survive
+##  that translation), so it's interactive out of the box: hover shows the
+##  full event and source, drag to pan through a long timeline, and the
+##  modebar has a one-click PNG download.
+##  Adding an event means adding a row to the Timeline tab; the chart
+##  reflows on its own, no code change needed.
 ## ==========================================================================
 
 source(file.path("R", "theme.R"))
 
-timeline_categories <- c("Interventions", "Policy and health systems")
-timeline_cols <- stats::setNames(c(det_cols$intervention, det_cols$policy), timeline_categories)
+timeline_categories <- c("Policy, strategy and funding", "Case management",
+                         "Vector control", "Surveillance and data",
+                         "Chemoprevention and vaccines")
+.tl_pal <- det_palette(12)
+timeline_cols <- stats::setNames(.tl_pal[c(1, 4, 2, 6, 7)], timeline_categories)
+## Top-to-bottom row order (first lane nearest the spine).
+timeline_lane_y <- stats::setNames(rev(seq_along(timeline_categories)), timeline_categories)
+
+.tl_alpha <- function(hex, a) {
+  rgb <- grDevices::col2rgb(hex) / 255
+  grDevices::rgb(rgb[1, ], rgb[2, ], rgb[3, ], a)
+}
 
 read_timeline <- function(slug, path = file.path("submissions", slug,
                                                  paste0("epi_table_", slug, ".xlsx"))) {
@@ -30,87 +45,133 @@ read_timeline <- function(slug, path = file.path("submissions", slug,
   bad <- setdiff(unique(x$Category), timeline_categories)
   if (length(bad))
     stop("Timeline tab: unknown Category '", paste(bad, collapse = "', '"),
-         "'. Use exactly: ", paste(timeline_categories, collapse = " | "))
+         "'. Use exactly one of: ", paste(timeline_categories, collapse = " | "))
   x[order(x$Year), ]
 }
 
-## One row per year, with the text for each side and the row height
-timeline_layout <- function(slug, path = NULL, wrap = 40) {
+## One column per distinct year (equally spaced, not to calendar scale, so a
+## 50-year gap takes no more room than a 1-year gap), one row per lane.
+## Events sharing a (year, lane) cell are merged into a single pill.
+timeline_layout <- function(slug, path = NULL, wrap = 22) {
   tl <- if (is.null(path)) read_timeline(slug) else read_timeline(slug, path)
-  if (nrow(tl) > 16)
-    warning("Timeline has ", nrow(tl), " events. More than about 16 will not fit one page. Ask the researcher to select.")
-  wrap_txt <- function(x) vapply(strwrap(x, width = wrap, simplify = FALSE),
-                                 paste, character(1), collapse = "\n")
-  tl$label <- wrap_txt(tl$Event)
-  ev <- do.call(rbind, lapply(sort(unique(tl$Year)), function(yr) {
-    d <- tl[tl$Year == yr, ]
-    data.frame(year  = yr,
-               left  = paste(d$label[d$Category == "Interventions"], collapse = "\n\n"),
-               right = paste(d$label[d$Category == "Policy and health systems"], collapse = "\n\n"),
-               stringsAsFactors = FALSE)
-  }))
-  nlines <- function(x) ifelse(x == "", 0L, lengths(regmatches(x, gregexpr("\n", x))) + 1L)
-  ev$h <- pmax(nlines(ev$left), nlines(ev$right), 1L) + 1.2     # row height, in text lines
-  ev$y <- -(cumsum(ev$h) - ev$h / 2)
-  list(ev = ev, total = sum(ev$h), tl = tl)
-}
+  if (nrow(tl) > 24)
+    warning("Timeline has ", nrow(tl), " events. More than about 24 will crowd the lanes. Ask the researcher to select.")
+  yrs   <- sort(unique(tl$Year))
+  x_of  <- stats::setNames(seq_along(yrs), as.character(yrs))
+  now_x <- length(yrs) + 1
 
-fig_timeline_height <- function(slug, path = NULL) {
-  0.2 * (timeline_layout(slug, path)$total + 3)    # inches; pair with width = 12
+  wrap_br <- function(x) gsub("\n", "<br>", wrap_to(x, wrap), fixed = TRUE)
+  src_txt <- function(s) ifelse(is.na(s) | !nzchar(trimws(s)), "", trimws(s))
+
+  cells <- tl
+  cells$x <- x_of[as.character(cells$Year)]
+  cells$y <- timeline_lane_y[cells$Category]
+  key <- paste(cells$x, cells$y)
+  pills <- do.call(rbind, lapply(split(seq_len(nrow(cells)), key, drop = TRUE), function(i) {
+    d <- cells[i, ]
+    data.frame(
+      x = d$x[1], y = d$y[1], Category = d$Category[1],
+      label = paste(wrap_br(d$Event), collapse = "<br><br>"),
+      hover = paste(sprintf("<b>%s</b> (%s)%s", d$Event, d$Year,
+                            ifelse(nzchar(src_txt(d$Source)), paste0("<br>Source: ", src_txt(d$Source)), "")),
+                   collapse = "<br><br>"),
+      stringsAsFactors = FALSE
+    )
+  }))
+  list(tl = tl, yrs = yrs, now_x = now_x, pills = pills)
 }
 
 fig_timeline <- function(slug, path = NULL) {
-  lay <- timeline_layout(slug, path)
-  ev <- lay$ev; total <- lay$total
+  if (!requireNamespace("plotly", quietly = TRUE)) stop("install.packages('plotly')")
+  lay   <- timeline_layout(slug, path)
+  pills <- lay$pills; yrs <- lay$yrs; now_x <- lay$now_x
+  spine_y <- length(timeline_categories) + 1.1
 
-  YEAR_X <- 0.45; TEXT_X <- 1.25
+  lane_rows <- data.frame(Category = timeline_categories,
+                          y = timeline_lane_y[timeline_categories],
+                          stringsAsFactors = FALSE)
 
-  ## diamonds: one per side that has an event in that year
-  pts <- do.call(rbind, lapply(seq_len(nrow(ev)), function(i) {
-    cats <- c(if (ev$left[i]  != "") timeline_categories[1],
-              if (ev$right[i] != "") timeline_categories[2])
-    data.frame(x = if (length(cats) == 2) c(-0.14, 0.14) else 0, y = ev$y[i],
-               Category = cats, stringsAsFactors = FALSE)
-  }))
-  pts$Category <- factor(pts$Category, levels = timeline_categories)
+  band_shapes <- lapply(seq_len(nrow(lane_rows)), function(i) {
+    list(type = "rect", xref = "x", yref = "y", layer = "below", line = list(width = 0),
+         x0 = 0.3, x1 = now_x + 0.7, y0 = lane_rows$y[i] - 0.46, y1 = lane_rows$y[i] + 0.46,
+         fillcolor = .tl_alpha(timeline_cols[[lane_rows$Category[i]]], 0.16))
+  })
+  guide_shapes <- lapply(seq_len(nrow(pills)), function(i) {
+    list(type = "line", xref = "x", yref = "y",
+         x0 = pills$x[i], x1 = pills$x[i], y0 = spine_y - 0.12, y1 = pills$y[i] + 0.46,
+         line = list(color = det_cols$spine, width = 1, dash = "dot"))
+  })
+  spine_shape <- list(type = "line", xref = "x", yref = "y",
+                      x0 = 0.3, x1 = now_x + 0.7, y0 = spine_y, y1 = spine_y,
+                      line = list(color = det_cols$spine, width = 1.5))
 
-  ## year label sits on the side of its event (left if both)
-  on_right <- ev$left == "" & ev$right != ""
-  yrs <- data.frame(x = ifelse(on_right, YEAR_X, -YEAR_X), y = ev$y,
-                    label = ev$year, hj = ifelse(on_right, 0, 1))
-  lft <- data.frame(y = ev$y, label = ev$left,  stringsAsFactors = FALSE)
-  rgt <- data.frame(y = ev$y, label = ev$right, stringsAsFactors = FALSE)
-  lft <- lft[lft$label != "", ]; rgt <- rgt[rgt$label != "", ]
+  lane_labels <- lapply(seq_len(nrow(lane_rows)), function(i) {
+    list(xref = "paper", x = -0.01, xanchor = "right",
+        yref = "y", y = lane_rows$y[i], yanchor = "middle",
+        text = gsub("\n", "<br>", wrap_to(lane_rows$Category[i], 16), fixed = TRUE),
+        showarrow = FALSE, align = "right",
+        font = list(size = 12, color = det_cols$ink))
+  })
+  year_labels <- lapply(seq_along(yrs), function(i) {
+    list(x = i, y = spine_y, xref = "x", yref = "y", yshift = 16,
+        text = paste0("<b>", yrs[i], "</b>"), showarrow = FALSE,
+        font = list(size = 11.5, color = det_cols$muted))
+  })
+  now_label <- list(x = now_x, y = spine_y, xref = "x", yref = "y", yshift = 16,
+                    text = "<b>NOW</b>", showarrow = FALSE,
+                    font = list(size = 12, color = det_cols$policy))
+  pill_labels <- lapply(seq_len(nrow(pills)), function(i) {
+    col <- timeline_cols[[pills$Category[i]]]
+    list(x = pills$x[i], y = pills$y[i], xref = "x", yref = "y",
+        text = pills$label[i], showarrow = FALSE, align = "center",
+        font = list(size = 11, color = text_on(col)),
+        bgcolor = col, bordercolor = col, borderwidth = 1, borderpad = 5)
+  })
 
-  ggplot() +
-    annotate("segment", x = 0, xend = 0, y = -0.3, yend = -(total + 0.3),
-             colour = det_cols$spine, linewidth = 0.9, lineend = "round") +
-    geom_point(data = pts, aes(x = x, y = y, fill = Category), shape = 23,
-               size = 4, colour = "white", stroke = 0.5) +
-    geom_text(data = yrs, aes(x = x, y = y, label = label, hjust = hj),
-              size = 3.3, colour = det_cols$muted, fontface = "bold") +
-    geom_text(data = lft, aes(x = -TEXT_X, y = y, label = label),
-              hjust = 1, size = 3.5, colour = det_cols$ink, lineheight = 1.1) +
-    geom_text(data = rgt, aes(x = TEXT_X, y = y, label = label),
-              hjust = 0, size = 3.5, colour = det_cols$ink, lineheight = 1.1) +
-    annotate("text", x = 0, y = -(total + 1.2), label = "NOW",
-             size = 4.4, colour = det_cols$muted, fontface = "bold") +
-    scale_fill_manual(values = timeline_cols, limits = timeline_categories,
-                      name = NULL, drop = FALSE) +
-    guides(fill = guide_legend(override.aes = list(size = 4))) +
-    scale_x_continuous(limits = c(-7, 7), expand = c(0, 0)) +
-    scale_y_continuous(limits = c(-(total + 2), 1), expand = c(0, 0)) +
-    theme_det() +
-    theme(legend.position = "top", legend.text = element_text(size = 10))
+  ## A responsive, page-width container can't give every column enough
+  ## room once there are more than about 8-9 of them, so rather than
+  ## cramming all of them into the initial view (pills start to overlap),
+  ## the default view shows the first stretch and the rest is one drag or
+  ## scroll-zoom away -- the same pan/zoom modebar tools as every other
+  ## interactive figure on the site.
+  n_tick <- length(yrs) + 1
+  init_end <- min(n_tick + 0.7, 8.5)
+
+  plotly::plot_ly(height = 460) %>%
+    plotly::add_markers(
+      x = seq_len(n_tick), y = rep(spine_y, n_tick),
+      marker = list(size = 11, color = c(rep(det_cols$muted, length(yrs)), det_cols$policy),
+                   line = list(color = "white", width = 1)),
+      hoverinfo = "skip", showlegend = FALSE
+    ) %>%
+    plotly::add_markers(
+      data = pills, x = ~x, y = ~y,
+      marker = list(size = 28, opacity = 0),
+      text = ~hover, hoverinfo = "text", showlegend = FALSE
+    ) %>%
+    plotly::layout(
+      shapes = c(list(spine_shape), band_shapes, guide_shapes),
+      annotations = c(lane_labels, year_labels, list(now_label), pill_labels),
+      xaxis = list(visible = FALSE, range = c(0.3, init_end), fixedrange = FALSE,
+                  autorange = FALSE),
+      yaxis = list(visible = FALSE, range = c(0.3, spine_y + 0.6), fixedrange = TRUE),
+      margin = list(l = 150, r = 20, t = 30, b = 10),
+      dragmode = "pan",
+      plot_bgcolor = "white", paper_bgcolor = "white",
+      hoverlabel = list(align = "left", font = list(size = 12))
+    ) %>%
+    det_plotly_chrome(paste0(slug, "-timeline"))
 }
 
 ## Text for the profile: caption, source line, and a sources table
 fig_timeline_text <- function(slug, path = NULL) {
   s  <- get_country_settings(slug)
   tl <- if (is.null(path)) read_timeline(slug) else read_timeline(slug, path)
+  more <- length(unique(tl$Year)) > 8
   list(
     caption = paste0("Timeline of key malaria interventions and policy milestones in ",
-                     s$country_name, ", ", min(tl$Year), " to ", max(tl$Year), "."),
+                     s$country_name, ", ", min(tl$Year), " to ", max(tl$Year), ".",
+                     if (more) " Drag to pan, or scroll to zoom, for the rest of the timeline." else ""),
     source  = "Compiled by the Data Engineering Team from the references listed in the table below."
   )
 }
