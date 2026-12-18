@@ -22,10 +22,11 @@ suppressPackageStartupMessages({ library(sf) })
 ## Update these two lists when a country's status on the homepage changes.
 ## Scope: the DET's current country set (live = published profile,
 ## soon = submission received / in progress, not yet published).
-live <- c(TZA = "tanzania", CMR = "cameroon", BEN = "benin", BFA = "burkina-faso",
-          NGA = "nigeria", MOZ = "mozambique", AGO = "angola", UGA = "uganda",
+live <- c(BEN = "benin", BFA = "burkina-faso",
+           MOZ = "mozambique", UGA = "uganda",
           MDG = "madagascar")
-soon <- c(COD = "dr-congo", NAM = "namibia")
+soon <- c(COD = "dr-congo", NAM = "namibia", CMR = "cameroon", AGO = "angola", 
+          NGA = "nigeria", TZA = "tanzania")
 
 ## Display names for SVG <title> tooltips (native hover tooltip, no JS needed).
 country_names <- c(

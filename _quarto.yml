@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - data/live/*.json
   render:
     - "*.qmd"
     - "countries/*.qmd"
@@ -25,12 +27,12 @@ website:
         menu:
           - href: countries/benin.qmd
             text: Benin
+          - href: countries/madagascar.qmd
+            text: Madagascar
           - href: countries/mozambique.qmd
             text: Mozambique
           - href: countries/uganda.qmd
             text: Uganda
-          - href: countries/madagascar.qmd
-            text: Madagascar
       - href: about.qmd
         text: About
       - href: data-sources.qmd
@@ -38,9 +40,8 @@ website:
       - href: help.qmd
         text: Help
   page-footer:
-    background: light
-    left: "© 2026 MAP Data Engineering Team"
-    right: "Better data. Better decisions. Healthier communities."
+    border: false
+    center: '<div class="site-footer"><div class="sf-cols"><div class="sf-col"><p class="sf-h">Explore</p><ul><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/index.html#countries">Country profiles</a></li><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/about.html">About this site</a></li><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/help.html">Help</a></li></ul></div><div class="sf-col"><p class="sf-h">Resources</p><ul><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/data-sources.html">Data sources</a></li><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/about.html#how-profiles-are-built-and-checked">How profiles are built and checked</a></li><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/about.html#how-to-cite">How to cite</a></li><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/data-sources.html#things-to-keep-in-mind">Limits and licences</a></li></ul></div><div class="sf-col"><p class="sf-h">Get involved</p><ul><li><a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES/blob/main/submissions/README.md" target="_blank" rel="noopener">Submission guide</a></li><li><a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/help.html#something-wrong-on-a-page">Report an error</a></li><li><a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES" target="_blank" rel="noopener">GitHub repository</a></li></ul></div></div><p class="sf-bottom">© 2026 MAP Data Engineering Team · Better data. Better decisions. Healthier communities.</p></div>'
 
 format:
   html:
@@ -48,6 +49,9 @@ format:
     include-in-header:
       - includes/fonts.html
       - includes/vendor-shims.html
+      - includes/footer-style.html
+      - includes/country-flag.html
+      - includes/live-data.html
     filters:
       - includes/linkify-citations.lua
     toc: false
