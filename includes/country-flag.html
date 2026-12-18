@@ -1,0 +1,27 @@
+<style>
+/* Country flag beside the page title on country profiles */
+h1.title img.title-flag{
+  display:inline-block;height:1.05em;width:auto;max-width:none;
+  margin:0 .55rem .12em 0;padding:0;background:none;border:1px solid #d0d7e2;
+  border-radius:3px;box-shadow:none;vertical-align:middle;
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/\/countries\/([a-z-]+?)(?:_TEST)?\.html$/);
+  if(!m) return;
+  var slug=m[1];
+  function add(){
+    var h=document.querySelector('h1.title');
+    if(!h||h.querySelector('.title-flag')) return;
+    var name=slug.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+    var img=document.createElement('img');
+    img.className='title-flag';
+    img.src='../images/flags/'+slug+'.png';
+    img.alt='Flag of '+name;
+    img.onerror=function(){img.remove();};
+    h.insertBefore(img,h.firstChild);
+  }
+  if(document.readyState!=='loading') add(); else document.addEventListener('DOMContentLoaded',add);
+})();
+</script>
