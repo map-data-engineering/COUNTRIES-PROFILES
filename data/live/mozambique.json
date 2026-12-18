@@ -1,0 +1,77 @@
+{
+  "generated": "2026-12-18",
+  "status": "Fetched 2026-12-18. WHO estimates for 2025 (107 countries in the global total).",
+  "values": {
+    "capital": {
+      "text": "Maputo",
+      "source": "Wikidata",
+      "retrieved": "2026-12-18",
+      "method": "fetched",
+      "link": "https://en.wikipedia.org/wiki/Maputo"
+    },
+    "who_year": {
+      "text": "2025",
+      "source": "WHO Global Health Observatory",
+      "retrieved": "2026-12-18",
+      "method": "fetched",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    },
+    "who_report_year": {
+      "text": "2026",
+      "source": "WHO World Malaria Report",
+      "retrieved": "2026-12-18",
+      "method": "derived",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    },
+    "who_cases": {
+      "text": "10,932,252",
+      "source": "WHO Global Health Observatory",
+      "retrieved": "2026-12-18",
+      "method": "fetched",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    },
+    "who_global_cases": {
+      "text": "287 million",
+      "source": "WHO World Malaria Report",
+      "retrieved": "2026-12-18",
+      "method": "manual",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    },
+    "who_cases_share": {
+      "text": "3.8%",
+      "source": "WHO Global Health Observatory",
+      "retrieved": "2026-12-18",
+      "method": "computed",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    },
+    "who_deaths": {
+      "text": "16,308",
+      "source": "WHO Global Health Observatory",
+      "retrieved": "2026-12-18",
+      "method": "fetched",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    },
+    "who_pop_at_risk": {
+      "text": "35,631,653",
+      "source": "WHO World Malaria Report",
+      "retrieved": "2026-12-18",
+      "method": "manual",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    },
+    "who_endemic_countries": {
+      "text": "80",
+      "source": "WHO World Malaria Report",
+      "retrieved": "2026-12-18",
+      "method": "manual",
+      "link": "https://www.who.int/teams/global-malaria-programme/reports",
+      "edition": "2026"
+    }
+  }
+}

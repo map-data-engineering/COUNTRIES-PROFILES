@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-77be90184c238be3082ad440c348b778.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-382cc747ec0260de6cd006e31a560399.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,6 +96,86 @@ if (typeof window.$ === 'undefined') {
   };
 }
 </script>
+<style>
+/* Site footer: charcoal like the hero, full width, outside the page content so page heading styles do not touch it */
+.nav-footer{background:#1f1f1f !important;background-image:linear-gradient(135deg,#1b1b1b 0%,#2b2b2b 55%,#1a1a1a 100%) !important;border-top:0;display:block;padding:1.2rem 1.5rem .8rem}
+.nav-footer .nav-footer-center{width:100%;text-align:left;color:#d4d4d4}
+.nav-footer .site-footer{max-width:110rem;margin:0 auto;padding:0 1rem;font-size:.98rem;line-height:1.4}
+.nav-footer .sf-desc{margin:0 0 1.1rem;max-width:62rem;color:#d4d4d4}
+.nav-footer .sf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2rem}
+.nav-footer .sf-h{margin:0 0 .4rem;font-size:1.2rem;font-weight:700;color:#ebbc40}
+.nav-footer ul{list-style:none;margin:0;padding:0}
+.nav-footer li{margin:0 0 .3rem}
+.nav-footer a{color:#fff;text-decoration:none}
+.nav-footer a:hover,.nav-footer a:focus{color:#ebbc40;text-decoration:underline}
+.nav-footer .sf-bottom{margin:.8rem 0 0;padding-top:.6rem;border-top:1px solid #444;color:#b3b3b3}
+@media (max-width:767px){.nav-footer .sf-cols{grid-template-columns:1fr}}
+</style>
+<style>
+/* Country flag beside the page title on country profiles */
+h1.title img.title-flag{
+  display:inline-block;height:1.05em;width:auto;max-width:none;
+  margin:0 .55rem .12em 0;padding:0;background:none;border:1px solid #d0d7e2;
+  border-radius:3px;box-shadow:none;vertical-align:middle;
+}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/\/countries\/([a-z-]+?)(?:_TEST)?\.html$/);
+  if(!m) return;
+  var slug=m[1];
+  function add(){
+    var h=document.querySelector('h1.title');
+    if(!h||h.querySelector('.title-flag')) return;
+    var name=slug.replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+    var img=document.createElement('img');
+    img.className='title-flag';
+    img.src='../images/flags/'+slug+'.png';
+    img.alt='Flag of '+name;
+    img.onerror=function(){img.remove();};
+    h.insertBefore(img,h.firstChild);
+  }
+  if(document.readyState!=='loading') add(); else document.addEventListener('DOMContentLoaded',add);
+})();
+</script>
+<style>
+/* Values that refresh automatically from WHO, Wikidata and Wikipedia */
+.live.live-ok{border-bottom:1px dotted #8a6d1f;cursor:help}
+a.live-link{color:inherit;text-decoration:none}
+a.live-link:hover .live{color:#8a6d1f}
+.live-note{font-size:.85rem;color:#5b6b80;margin-top:.5rem}
+</style>
+<script>
+(function(){
+  var m=location.pathname.match(/\/countries\/([a-z-]+?)(?:_TEST)?\.html$/);
+  if(!m) return;
+  var slug=m[1];
+  function run(){
+    var nodes=document.querySelectorAll('.live[data-live]');
+    if(!nodes.length) return;
+    fetch('../data/live/'+slug+'.json',{cache:'no-cache'})
+      .then(function(r){ if(!r.ok) throw new Error('no data'); return r.json(); })
+      .then(function(d){
+        var v=d.values||{};
+        nodes.forEach(function(n){
+          var e=v[n.getAttribute('data-live')];
+          if(!e||e.text==null) return;
+          n.textContent=e.text;
+          var tip=(e.source||'')+(e.edition?', '+e.edition:'')+(e.retrieved?'. Retrieved '+e.retrieved:'')+'. Updates automatically.';
+          n.title=tip;
+          n.classList.add('live-ok');
+          if(e.link){
+            var a=document.createElement('a');
+            a.href=e.link;a.target='_blank';a.rel='noopener';a.className='live-link';
+            n.parentNode.insertBefore(a,n);a.appendChild(n);
+          }
+        });
+      })
+      .catch(function(){ /* keep the text already on the page */ });
+  }
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();
+</script>
 <script src="../site_libs/kePrint-0.0.1/kePrint.js"></script>
 <link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 <script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
@@ -144,16 +224,16 @@ if (typeof window.$ === 'undefined') {
  <span class="dropdown-text">Benin</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../countries/madagascar.html">
+ <span class="dropdown-text">Madagascar</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../countries/mozambique.html">
  <span class="dropdown-text">Mozambique</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../countries/uganda.html">
  <span class="dropdown-text">Uganda</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../countries/madagascar.html">
- <span class="dropdown-text">Madagascar</span></a>
   </li>  
     </ul>
   </li>
@@ -1821,14 +1901,71 @@ Figure&nbsp;9: Climate zones, mean annual rainfall and temperature by sub-region
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 MAP Data Engineering Team</p>
-</div>   
+      &nbsp;
+    </div>   
     <div class="nav-footer-center">
+<div class="site-footer">
+<div class="sf-cols">
+<div class="sf-col">
+<p class="sf-h">
+Explore
+</p>
+<ul>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/index.html#countries">Country profiles</a>
+</li>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/about.html">About this site</a>
+</li>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/help.html">Help</a>
+</li>
+</ul>
+</div>
+<div class="sf-col">
+<p class="sf-h">
+Resources
+</p>
+<ul>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/data-sources.html">Data sources</a>
+</li>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/about.html#how-profiles-are-built-and-checked">How profiles are built and checked</a>
+</li>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/about.html#how-to-cite">How to cite</a>
+</li>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/data-sources.html#things-to-keep-in-mind">Limits and licences</a>
+</li>
+</ul>
+</div>
+<div class="sf-col">
+<p class="sf-h">
+Get involved
+</p>
+<ul>
+<li>
+<a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES/blob/main/submissions/README.md" target="_blank" rel="noopener">Submission guide</a>
+</li>
+<li>
+<a href="https://map-data-engineering.github.io/COUNTRIES-PROFILES/help.html#something-wrong-on-a-page">Report an error</a>
+</li>
+<li>
+<a href="https://github.com/map-data-engineering/COUNTRIES-PROFILES" target="_blank" rel="noopener">GitHub repository</a>
+</li>
+</ul>
+</div>
+</div>
+<p class="sf-bottom">
+© 2026 MAP Data Engineering Team · Better data. Better decisions. Healthier communities.
+</p>
+</div>
+</div>
+    <div class="nav-footer-right">
       &nbsp;
     </div>
-    <div class="nav-footer-right">
-<p>Better data. Better decisions. Healthier communities.</p>
-</div>
   </div>
 </footer>
 
